@@ -23,6 +23,64 @@ The build writes the complete site to the **`_site/`** folder.
 
 To deploy, upload the contents of `_site/`, or have the host build from this repository with the build command `npm run build` and the publish folder `_site`. This site is deployed on Netlify, which builds it from this repository with those same settings.
 
+## Adding work and updates
+
+Every piece of work lives in a data file in `_data/`. To add or change something, edit the data file, put any image in `images/`, and rebuild; you never edit the page templates.
+
+| What | File | Images go in |
+|------|------|--------------|
+| Tech projects (case-study cards, project pages, "Right now" on the home page) | `_data/projects.json` | `images/projects/<slug>/` |
+| Films (the film strip and each film's page) | `_data/films.json` | `images/films/` |
+| Photos and the gallery filters | `_data/photography.json` | `images/photography/` |
+| Jobs and internships (the Experience timeline on the About page) | `_data/experience.json` | — |
+| LinkedIn, GitHub, YouTube, Instagram (the contact card, the footer icons, and the "More on…" links on the Portfolio page) | `_data/social.json` | — |
+
+**Give a project a real cover** instead of the drawn placeholder. The cover shows on its card, on its project page, and (while it's in progress) as the picture beside it in the home page's "Right now" section:
+
+```json
+"cover": "images/projects/mivo/cover.jpg"
+```
+
+**Add a link to YouTube or Instagram:** fill in its `url` (and a short `handle` to show on the contact card) in `social.json`. A link with an empty `url` stays hidden everywhere, so nothing appears until it's filled in. The Instagram link also adds "More photos on Instagram" under the gallery, and the YouTube link adds "More films on YouTube" under the film strip:
+
+```json
+"youtube": { "name": "YouTube", "handle": "@yourchannel", "url": "https://www.youtube.com/@yourchannel" }
+```
+
+**Show a video of a finished tech project** (a demo or walkthrough): add its YouTube video id (the part after `watch?v=`) as `youtube`. The project page plays the video where the cover would be; the card keeps the cover. Films already work this way in `films.json`:
+
+```json
+"youtube": "VIDEO_ID"
+```
+
+**Add screenshots, stills, or behind-the-scenes photos** to a project or film page (they appear as a gallery):
+
+```json
+"gallery": [
+  { "src": "images/projects/mivo/onboarding.png", "alt": "MIVO's sign-up screen", "caption": "First pass at onboarding" }
+]
+```
+
+**Log what you're doing right now.** Add a dated entry to `updates`. The project page's progress log shows every entry newest first (the newest is marked "Latest"), and the home page's "Right now" section shows the three newest. `image`, `alt`, `link`, and `linkText` are optional:
+
+```json
+"updates": [
+  { "date": "2026-12-16", "text": "Redesigned the home page with a rotating craft carousel.", "image": "images/projects/portfolio-website/home.png", "alt": "The new home page" }
+]
+```
+
+**Finish a project:** change `"status": "In progress"` to `"status": "Complete"`. It leaves the "Right now" section on the home page but stays in the portfolio. Each project marked "In progress" gets its own row in "Right now", showing its three newest updates (or its "What I did" list if it has no updates yet).
+
+**Add a job or internship:** add an entry to the top of `experience.json`. `"current": true` marks a role you're in now; `type` (such as Internship) and `location` are optional:
+
+```json
+{ "role": "Software Engineering Intern", "org": "Company name", "type": "Internship", "location": "San Diego, CA", "when": "Dec. 2026 – Present", "current": true, "points": ["What you did", "Another thing you did"] }
+```
+
+**Feature a film:** every film rides the film strip unless it has `"featured": false`, which moves it to the "Other films" grid under the strip. When there are more featured films than fit on screen, the strip scrolls sideways and arrow buttons appear.
+
+**Add a photo:** add an entry to `photos` in `photography.json` with its `width` and `height` in pixels, and list the filters it belongs to in `tags`, for example `["graduation", "color"]`. Its `caption` is the description that slides up when you hover over the photo. To add a new filter button, such as Event Photography, add it to `filters` and use its `slug` in the photos' tags.
+
 ## Rebuild checks
 
 ### Part 1: Shared layout

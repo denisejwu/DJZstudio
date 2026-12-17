@@ -1,39 +1,235 @@
-/* Project case study page styles. Colors, fonts, header, nav, and footer live in main.css */
+/* Project and film page styles (one case study per page).
+   Colors, fonts, header, and footer live in main.css; the drawn cover art and gallery live in work.css. */
 
-/* Adjacent sibling combinator (+): the "Role | Timeline | Team" line right after the page title */
-main > h1 + p{
-    margin: 0 var(--space-lg) var(--space-lg);
-    color: var(--link);
-    font-style: italic;
-}
-
-/* Case study sections: a readable column width, centered on the page */
-main > section{
-    max-width: 50rem;
-    margin: 0 auto var(--space-xl);
-    padding: 0 var(--space-lg);
+/* Film pages use the film color wherever a project page uses its own first color */
+.case--film{
+    --c1: var(--film);
 }
 
-/* Descendant combinator: every screenshot on the page, centered */
-main img{
-    display: block;
-    margin: var(--space-md) auto;
+/* A readable column, centered on the page */
+.case__wrap{
+    max-width: 52rem;
+    padding-bottom: var(--space-xl);
 }
-/* The GitHub panel uses the site's form-field colors, so it matches both themes */
-repo-panel{
-    --repo-bg: var(--field-bg, #ffffff);
-    --repo-text: var(--field-text, #333333);
-    --repo-border: var(--field-border, #1F4C4C);
-    --repo-link: var(--link, #008080);
+.back{
+    margin: var(--space-xl) 0 var(--space-lg);
+}
+.back a{
+    font-weight: 500;
+    text-decoration: none;
+}
+.back a:hover{
+    text-decoration: underline;
 }
 
-#details-toggle{
-    background-color: transparent;
-    color: var(--link);
-    border: 2px solid var(--link);
-    padding: 0.5em 1em;
-    border-radius: 8px;
-    font: inherit;
-    cursor: pointer;
-    margin-bottom: var(--space-sm);
+/* Title block centered, like the Portfolio page head */
+.case__head{
+    text-align: center;
 }
+.case__head h1{
+    margin-top: var(--space-xs);
+}
+.case__summary{
+    max-width: 38rem;
+    margin-inline: auto;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+    line-height: 1.4;
+    color: var(--heading);
+}
+.case__meta{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+}
+.case__meta .tags{
+    justify-content: center;
+}
+.case__meta .status{
+    margin: 0;
+    color: var(--muted-text);
+}
+
+/* Cover: a screenshot, or the project's drawn panel until there is one */
+.case__cover,
+.case__video{
+    margin: var(--space-xl) 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+.case__cover{
+    aspect-ratio: 16 / 9;
+    background: var(--surface-2);
+}
+.case__cover img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.case__video{
+    aspect-ratio: 16 / 9;
+    background: var(--stock);
+}
+.case__video iframe{
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* The big divider (work.css) sits under the cover; it needs less room here than on the Portfolio page */
+.case .divider{
+    padding-top: 0;
+    margin: var(--space-xl) 0;
+}
+
+/* Each later section opens with a thin gold rule and a diamond, a small echo of the divider */
+.case__section{
+    position: relative;
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-2xl);
+    background: linear-gradient(to right, transparent, var(--ornament) 30%, var(--ornament) 70%, transparent) top / 100% 1px no-repeat;
+}
+.case__section::before{
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 10px;
+    background: var(--ornament);
+    rotate: 45deg;
+    box-shadow: 0 0 0 5px var(--bg);
+}
+/* The first section follows the big divider, so it skips the small one */
+.divider + .case__section{
+    margin-top: 0;
+    padding-top: 0;
+    background: none;
+}
+.divider + .case__section::before{
+    content: none;
+}
+.case__section h2{
+    font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+}
+
+/* "What I did": gold diamonds instead of bullets */
+.case__list{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.case__list li{
+    position: relative;
+    padding-left: 1.6rem;
+}
+.case__list li::before{
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.6em;
+    width: 7px;
+    height: 7px;
+    background: var(--ornament);
+    rotate: 45deg;
+}
+.case__list li + li{
+    margin-top: var(--space-sm);
+}
+.muted{
+    color: var(--muted-text);
+}
+
+/* Progress log: a gold rail with a diamond for each update, newest at the top.
+   Each update is a card like the case-study cards. */
+.log{
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 2.25rem;
+    list-style: none;
+}
+.log::before{
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    width: 5px;
+    border-inline: 1px solid var(--ornament);   /* a double rule, like the divider */
+}
+.log__entry{
+    position: relative;
+    padding: var(--space-md) var(--space-lg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+.log__entry + .log__entry{
+    margin-top: var(--space-md);
+}
+.log__entry::before{
+    content: "";
+    position: absolute;
+    left: calc(-2.25rem + 4px);
+    top: 1.35rem;
+    width: 11px;
+    height: 11px;
+    background: var(--ornament);
+    rotate: 45deg;
+    box-shadow: 0 0 0 4px var(--bg);
+}
+/* The newest update: a filled diamond in the project's color and a "Latest" tag */
+.log__entry:first-child::before{
+    background: var(--c1, var(--teal));
+    outline: 1.5px solid var(--ornament);
+}
+.log__when{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+    margin: 0;
+}
+.log__when .slate{
+    color: var(--eyebrow);
+}
+.log__latest{
+    padding: 0.15rem 0.55rem;
+    border-radius: var(--radius);
+    background: var(--c1, var(--teal-dark));
+    font-size: 0.6875rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--cream);
+}
+.log__entry p:not(.log__when){
+    margin: var(--space-xs) 0 0;
+}
+.log__image{
+    max-width: 28rem;
+    margin: var(--space-sm) 0 0;
+}
+
+/* Film pages: who published it, and a button to watch it on YouTube */
+.case__credit{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm) var(--space-md);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--line);
+}
+.case__credit p{
+    margin: 0;
+}
+.case__credit .slate{
+    margin-right: 0.4rem;
+    color: var(--eyebrow);
+}
+
+/* The GitHub panel's look lives in repo-panel.css */

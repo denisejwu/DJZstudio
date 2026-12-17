@@ -2,25 +2,142 @@
 permalink: portfolio.html
 layout: layouts/base.njk
 title: Portfolio | DJZ Studios
+description: Every project by Denise Wu Mendez in one place — tech case studies, photography, and film.
 styles:
+  - work.css
   - portfolio.css
+scripts:
+  - work.js
 ---
-  <main>
-    <h1>My Portfolio</h1>
-    <p class="search-link">Looking for something specific? <a href="explore.html">Search my projects</a>.</p>
+{% from "macros.njk" import caseCard, filmFrame, photoPlate, divider, socialIcon %}
 
-    <section class="grid">
-        <h2>Projects</h2>
+  <main id="main" class="portfolio">
+    <!-- Everything I've made, all in one place. -->
+    <header class="page-head wrap">
+      <p class="slate">Portfolio</p>
+      <h1>The work.</h1>
+      <p>Every project, all together. Each craft stands on its own, and they connect when a project calls for it.</p>
 
+      <!-- A plain GET form: pressing Enter opens explore.html?keyword=..., which runs the search there.
+           No JavaScript needed on this page. -->
+      <form class="search-bar" action="explore.html" method="get" role="search">
+        <label class="visually-hidden" for="portfolio-search">Search my projects</label>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="portfolio-search" name="keyword" placeholder="Search my projects, like “UX” or “game”" minlength="2" required autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+
+      <nav class="jump" aria-label="Portfolio sections">
+        <a href="#tech" style="--tone: var(--tech);">Tech</a>
+        <a href="#photography" style="--tone: var(--photo);">Photography</a>
+        <a href="#film" style="--tone: var(--film);">Film</a>
+      </nav>
+    </header>
+
+    <!-- 01: Tech. Each section opens with a gold divider carrying its craft emblem. -->
+    {{ divider("tech") }}
+    <section class="room wrap" id="tech" aria-labelledby="tech-title">
+      <div class="section-head">
+        <p class="slate">01 — Tech</p>
+        <h2 id="tech-title">Case studies.</h2>
+        <p>UX research and Figma prototypes through to front-end and back-end code. Open a card for the full case study.</p>
+      </div>
+      <div class="case-grid">
         {% for project in projects %}
-        <article>
-            <h3>{{ project.title }}</h3>
-            <p><project-type>{{ project.type }}</project-type> {{ project.when }}</p>
-            <p>{{ project.summary }}</p>
-            <a class="more-info" href="project-{{ project.slug }}.html"
-            aria-label="More information about {{ project.title }}">More information</a>
-        </article>
+          {{ caseCard(project) }}
         {% endfor %}
+      </div>
     </section>
-</main>
-        
+
+    <!-- 02: Photography -->
+    {{ divider("photo") }}
+    <section class="room wrap" id="photography" aria-labelledby="photo-title">
+      <div class="section-head">
+        <p class="slate">02 — Photography</p>
+        <h2 id="photo-title">The gallery.</h2>
+        <p>Portrait work, planned around the light and finished in Lightroom and Photoshop. Click a photo to see it large.</p>
+      </div>
+
+      <!-- work.js shows these buttons; without JavaScript every photo is visible anyway -->
+      <div class="filters" role="group" aria-label="Filter photos" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        {% for filter in photography.filters %}
+          <button type="button" data-filter="{{ filter.slug }}" data-summary="{{ filter.summary }}" aria-pressed="false">{{ filter.title }}</button>
+        {% endfor %}
+      </div>
+      <!-- Not shown on screen; tells screen reader users how many photos a filter shows -->
+      <p class="filter-note visually-hidden" role="status"></p>
+
+      <div class="masonry">
+        {% for photo in photography.photos %}
+          {{ photoPlate(photo, photography.filters) }}
+        {% endfor %}
+      </div>
+
+      <!-- Shows once "instagram" has a url in _data/social.json -->
+      {% if social.instagram.url %}
+      <p class="room__more">
+        <a class="btn btn--outline" href="{{ social.instagram.url }}" target="_blank" rel="noopener">{{ socialIcon("instagram") }} More photos on Instagram <span class="arrow" aria-hidden="true">→</span></a>
+      </p>
+      {% endif %}
+    </section>
+
+    <!-- 03: Film -->
+    {{ divider("film") }}
+    <section class="room" id="film" aria-labelledby="film-title">
+      <div class="section-head wrap">
+        <p class="slate">03 — Film</p>
+        <h2 id="film-title">The strip.</h2>
+        <p>Concept to final cut: concept development, locations, camera, lighting, sound, and music.
+          <span class="for-hover">Hover a frame for the detail, click to open the project.</span>
+          <span class="for-touch">Swipe the strip, then tap a frame to open the project.</span></p>
+      </div>
+      {#- Featured films ride the strip; any film with "featured": false goes in the grid below it -#}
+      {%- set featuredFilms = films | featuredOnly -%}
+      {%- set otherFilms = films | notFeatured -%}
+
+      <div class="strip-bar wrap">
+        <h3 class="strip-bar__title">Featured</h3>
+        <!-- work.js shows these arrows only when there are more frames than fit on screen -->
+        <div class="strip-controls" data-for="featured-track" hidden>
+          <button type="button" data-step="-1" aria-label="Scroll the film strip left">←</button>
+          <button type="button" data-step="1" aria-label="Scroll the film strip right">→</button>
+        </div>
+      </div>
+      <div class="strip">
+        <p class="strip__edge" aria-hidden="true"><span>Featured</span><span>24 FPS</span><span>Click a frame to open</span></p>
+        <div class="perf" aria-hidden="true"></div>
+        <ol class="strip__track" id="featured-track">
+          {% for film in featuredFilms %}
+            {{ filmFrame(film, loop.index) }}
+          {% endfor %}
+        </ol>
+        <div class="perf" aria-hidden="true"></div>
+        <p class="strip__edge" aria-hidden="true"><span>{{ featuredFilms.length }} frames</span><span>Film · Photo · Tech</span><span>DJZ</span></p>
+      </div>
+
+      {% if otherFilms.length %}
+      <div class="wrap other-films">
+        <h3>Other films</h3>
+        <ul class="film-grid">
+          {% for film in otherFilms %}
+          <li class="film-card">
+            <a href="film-{{ film.slug }}.html">
+              <img src="{{ film.cover }}" alt="" width="960" height="540" loading="lazy">
+              <span class="film-card__title">{{ film.title }}</span>
+              <span class="slate">{{ film.kicker }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <!-- Shows once "youtube" has a url in _data/social.json -->
+      {% if social.youtube.url %}
+      <p class="room__more wrap">
+        <a class="btn btn--outline" href="{{ social.youtube.url }}" target="_blank" rel="noopener">{{ socialIcon("youtube") }} More films on YouTube <span class="arrow" aria-hidden="true">→</span></a>
+      </p>
+      {% endif %}
+    </section>
+  </main>

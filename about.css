@@ -1,23 +1,253 @@
-/* About page styles. Colors, fonts, header, nav, and footer live in main.css */
+/* About page styles. Colors, fonts, header, and footer live in main.css */
 
-.about-me{
-    margin: var(--space-lg);
+/* ---------- About DJZ: the big dark teal box (the header's color, like the official logo) ---------- */
+.studio{
+    padding-top: var(--space-2xl);
 }
-/* Descendant combinator: the headshot inside the About Me section */
-.about-me img{
-    display: block;
-    margin: 0 auto;
-}
-.bio{
+.studio__box{
+    display: grid;
+    gap: var(--space-xl) var(--space-2xl);
+    align-items: center;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border-radius: 24px;
     background-color: var(--teal-dark);
+    color: var(--cream);
+    box-shadow: var(--shadow-md);
 }
-.bio-text{
-    margin: var(--space-lg);
-    padding-top: var(--space-lg);
-    padding-bottom: var(--space-lg);
+@media (min-width: 860px){
+    .studio__box{
+        grid-template-columns: 0.9fr 1.1fr;
+    }
+}
+.studio__box :focus-visible{
+    outline-color: var(--gold);
+}
+.studio__box .slate,
+.studio__box h2{
     color: var(--gold);
 }
-/* Links on the dark teal bio: cream keeps them readable (the site's teal link color would disappear) */
-.bio-text a{
+.studio__mark{
+    display: grid;
+    justify-items: center;
+    gap: var(--space-md);
+    text-align: center;
+}
+.studio__mark img{
+    width: min(100%, 22rem);
+}
+.studio__text > p:not(.slate):not(.rail__note){
     color: var(--cream);
+}
+
+/* Capability rail: four crafts, each with its own dot, joined by an optional dashed line */
+.rail{
+    position: relative;
+    display: grid;
+    gap: var(--space-sm);
+    margin: var(--space-xl) 0 var(--space-sm);
+    padding-left: 2rem;
+    list-style: none;
+}
+.rail::before{
+    content: "";
+    position: absolute;
+    left: 0.45rem;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    border-left: 2px dashed color-mix(in srgb, var(--gold) 45%, transparent);
+}
+.rail li{
+    position: relative;
+    color: color-mix(in srgb, var(--cream) 85%, transparent);
+}
+.rail li::before{
+    content: "";
+    position: absolute;
+    left: -1.9rem;
+    top: 0.45em;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--tone);
+    box-shadow: 0 0 0 3px var(--teal-dark), 0 0 0 4.5px color-mix(in srgb, var(--cream) 55%, transparent);
+}
+.rail b{
+    display: inline-block;
+    min-width: 7.5rem;
+    color: var(--gold);
+}
+.rail__note{
+    margin: 0;
+    font-style: italic;
+    color: var(--gold);
+}
+
+/* ---------- About me ---------- */
+.me{
+    display: grid;
+    gap: var(--space-xl) var(--space-2xl);
+    align-items: start;
+    padding-top: clamp(2rem, 5vw, 4rem);
+}
+@media (min-width: 860px){
+    .me{
+        grid-template-columns: 20rem 1fr;
+    }
+}
+.me__card{
+    padding: var(--space-lg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    text-align: center;
+}
+.me__card img{
+    width: 11rem;
+    margin: 0 auto var(--space-md);
+    border-radius: 50%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px var(--gold);
+}
+.me__name{
+    margin: 0 0 var(--space-sm);
+    font-size: 1.75rem;
+    line-height: 1.15;
+    color: var(--heading);
+}
+.soft-tags{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 0 var(--space-md);
+    padding: 0;
+    list-style: none;
+}
+.soft-tags li{
+    padding: 0.2rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background: var(--accent-wash);
+    font-size: 0.875rem;
+}
+.me__role{
+    font-size: 0.9375rem;
+    color: var(--muted-text);
+}
+.me__progress{
+    display: grid;
+    gap: 0.25rem;
+    margin-bottom: 0;
+    font-size: 0.875rem;
+}
+.me__progress progress{
+    width: 100%;
+    accent-color: var(--teal-dark);
+}
+.me__text h1{
+    font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+/* ---------- Experience: a timeline, newest at the top ---------- */
+.experience{
+    padding-top: var(--space-2xl);
+}
+.timeline{
+    margin: 0;
+    padding: 0 0 0 1.75rem;
+    border-left: 2px solid var(--line);
+    list-style: none;
+}
+.timeline__item{
+    position: relative;
+    padding-bottom: var(--space-xl);
+}
+.timeline__item:last-child{
+    padding-bottom: 0;
+}
+/* The dot on the line; a role I'm in now gets a filled teal dot */
+.timeline__item::before{
+    content: "";
+    position: absolute;
+    left: calc(-1.75rem - 8px);
+    top: 0.3rem;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--teal);
+    border-radius: 50%;
+    background: var(--bg);
+}
+.timeline__item.is-current::before{
+    background: var(--teal);
+}
+.timeline__item .slate{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    margin: 0;
+}
+.timeline__item h3{
+    margin: 0.25rem 0 0;
+}
+.timeline__org{
+    margin: 0 0 var(--space-xs);
+    font-style: italic;
+    color: var(--muted-text);
+}
+.timeline__item ul{
+    margin: 0;
+    padding-left: 1.2rem;
+}
+.timeline__item li + li{
+    margin-top: 0.3rem;
+}
+
+/* ---------- Education and skills ---------- */
+.details{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-lg);
+    padding-top: var(--space-2xl);
+}
+.detail-card{
+    padding: var(--space-lg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--gold);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+.detail-card ul{
+    margin: 0;
+    padding-left: 1.1rem;
+}
+.detail-card li + li{
+    margin-top: var(--space-xs);
+}
+.muted{
+    color: var(--muted-text);
+}
+
+/* ---------- Closing call to action ---------- */
+.cta{
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+    text-align: center;
+}
+.cta p{
+    color: var(--muted-text);
+}
+.cta__actions{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+}
+
+/* Phones: each craft's description goes under its name instead of beside it */
+@media (max-width: 480px){
+    .rail b{
+        display: block;
+    }
 }

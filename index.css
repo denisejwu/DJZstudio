@@ -1,134 +1,399 @@
-/* Home page styles. Colors, fonts, header, nav, and footer live in main.css */
+/* Home page styles. Colors, fonts, header, and footer live in main.css;
+   the case-study cards, gallery, and film strip live in work.css. */
 
-dialog{
-    border: 3px solid var(--teal-dark);
+.home{
+    overflow-x: clip;   /* nothing pokes past the screen edge on phones */
+}
+
+/* ---------- Hero ---------- */
+.hero{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+    align-items: center;
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding-bottom: var(--space-2xl);
+}
+@media (min-width: 900px){
+    .hero{
+        grid-template-columns: 1.1fr 1fr;
+    }
+}
+.job-titles{
+    margin: 0 0 var(--space-md);
+    color: var(--muted-text);
+}
+.job-titles span{
+    margin: 0 0.35em;
+    color: var(--gold);
+}
+.hero__line{
+    max-width: 30ch;
+    margin: 0 0 var(--space-xl);
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    line-height: 1.35;
+    color: var(--heading);
+}
+
+/* My photo as a tilted polaroid that straightens up on hover */
+.hero__me{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-lg) var(--space-xl);
+}
+.hero__me > div{
+    flex: 1 1 16rem;
+}
+.polaroid{
+    flex: none;
+    width: 9.5rem;
+    padding: 0.5rem 0.5rem 0;
+    background: #ffffff;
+    border-radius: 3px;
+    rotate: -4deg;
+    box-shadow: var(--shadow-md);
+    transition: rotate .4s var(--ease), scale .4s var(--ease);
+}
+.polaroid:hover{
+    rotate: 1deg;
+    scale: 1.04;
+}
+.polaroid img{
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+.polaroid figcaption{
+    padding: 0.35rem 0 0.5rem;
+    font-style: italic;
+    font-size: 0.9375rem;
+    text-align: center;
+    color: var(--text-color);   /* the polaroid stays white in both themes, so its text stays dark */
+}
+.hero__sub{
+    margin: 0 0 var(--space-lg);
+}
+.hero__actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin: 0;
+}
+
+/* ---------- The three craft cards ---------- */
+.crafts{
+    display: grid;
+    justify-items: center;
+    gap: var(--space-md);
+    container-type: inline-size;   /* lets the card text scale with the space it has (the cqi units below) */
+}
+.crafts__label{
+    margin: 0;
+}
+/* Every card sits in the middle column, and data-pos slides it most of a card's width left or right,
+   so the cards are all the same size and overlap a little at the edges.
+   home.js moves data-pos as the row turns; the chosen card is always in the middle, on top. */
+.crafts__stack{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: min(100%, 31rem);
+}
+.craft{
+    grid-area: 1 / 2;
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    justify-items: start;
+    min-width: 0;
+    aspect-ratio: 3 / 4;
+    padding: clamp(0.6rem, 3cqi, 1.1rem);
     border-radius: var(--radius-lg);
-    padding: var(--space-lg);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--tone), white 10%), color-mix(in srgb, var(--tone), black 20%));
+    color: var(--cream);
+    text-decoration: none;
+    box-shadow: var(--shadow-md);
+    transition: transform .7s var(--ease), opacity .45s var(--ease), filter .5s var(--ease), box-shadow .3s;
 }
-.dialog-text{
-    font-size: 1rem;
-    color: var(--text);
+.craft__no{
+    font-size: clamp(0.6875rem, 2cqi, 0.8125rem);
+    color: color-mix(in srgb, var(--cream) 75%, transparent);
 }
-form{
+.craft__icon{
+    align-self: center;
+    justify-self: center;
+    width: clamp(2.25rem, 11cqi, 3.75rem);
+    height: clamp(2.25rem, 11cqi, 3.75rem);
+}
+.craft__name{
+    font-size: clamp(0.95rem, 4.4cqi, 1.4rem);
+    line-height: 1.15;
+}
+.craft__count{
+    font-size: clamp(0.6875rem, 2cqi, 0.8125rem);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--cream) 80%, transparent);
+}
+/* 93%: the cards overlap by a sliver, never enough to cover the words */
+.craft[data-pos="left"]{
+    transform: translateX(-93%);
+}
+.craft[data-pos="right"]{
+    transform: translateX(93%);
+}
+/* The side cards sit behind and are a little quieter; the chosen one is on top with a gold edge */
+.craft:not([data-pos="front"]){
+    z-index: 1;
+    filter: saturate(.7) brightness(.9);
+}
+.craft:not([data-pos="front"]):hover{
+    filter: none;
+}
+.craft[data-pos="front"]{
+    z-index: 2;
+    box-shadow: var(--shadow-lg), inset 0 0 0 2px var(--gold);
+}
+/* A card moving from one end of the row to the other fades out on the way, so it never slides over the others */
+.craft[data-wrap]{
+    z-index: 0;
+    opacity: 0;
+}
+.craft:focus-visible{
+    outline-offset: 4px;
+}
+
+/* ---------- Projects: a dark teal band, like the original Featured Projects section ---------- */
+.work{
+    padding: var(--space-2xl) 0;
+    background-color: var(--teal-dark);
+    color: var(--gold);
+}
+.work h2,
+.work .panel__title,
+.work .section-head .slate{
+    color: var(--gold);
+}
+.work .panel__title .slate{
+    color: var(--cream);
+}
+/* Outlined buttons on the band: cream outline that fills with teal (the original "See all projects" button) */
+.work .btn--outline{
+    border-color: var(--cream);
+    color: var(--cream);
+}
+.work .btn--outline:hover{
+    border-color: var(--teal);
+    background: var(--teal);
+}
+.work :focus-visible{
+    outline-color: var(--gold);
+}
+/* The film strip's sprocket holes show the band behind them */
+.work .perf{
+    --hole: var(--teal-dark);
+}
+/* Home only shows a preview of the tech work, so its cards are shorter than on the Portfolio page:
+   a wide picture instead of 4:3, a smaller letter, and tighter spacing */
+.work .case-card__art{
+    aspect-ratio: 16 / 9;
+}
+.work .case-art__mark{
+    right: 6%;
+    font-size: clamp(4rem, 30cqi, 10rem);
+}
+.work .case-card__body{
+    gap: var(--space-xs);
+    padding: var(--space-md) var(--space-lg) var(--space-lg);
+}
+.work .case-card__title{
+    font-size: 1.25rem;
+}
+.work .case-card__body > p:not(.case-card__foot){
+    font-size: 0.9375rem;
+}
+.panel{
+    margin-bottom: var(--space-xl);
+}
+.panel:last-child{
+    margin-bottom: 0;
+}
+.panel__title{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    font-size: 1.75rem;
+}
+.panel__more{
+    margin: var(--space-xl) 0 0;
+    text-align: center;
+}
+/* When home.js turns the cards into tabs, the chosen panel fades up into place */
+.panel[role="tabpanel"]:not([hidden]){
+    animation: panel-in .5s var(--ease);
+}
+@keyframes panel-in{
+    from{
+        opacity: 0;
+        translate: 0 12px;
+    }
+}
+
+/* ---------- Right now: written out on the page, no cards ---------- */
+.now{
+    padding-top: var(--space-2xl);
+}
+/* Each project in progress: a picture on the side, the intro, then what I'm doing.
+   Phones stack them; tablets put the picture beside both; wide screens use three columns. */
+.now-item{
+    display: grid;
+    gap: var(--space-lg) var(--space-xl);
+    padding-block: var(--space-md);
+}
+.now-item + .now-item{
+    margin-top: var(--space-lg);
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-xl);
+}
+@media (min-width: 48rem){
+    .now-item{
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+    .now-item__art{
+        grid-row: span 2;
+    }
+}
+@media (min-width: 68rem){
+    .now-item{
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .now-item__art{
+        grid-row: auto;
+    }
+}
+
+/* The picture: a cover image, or the drawn panel from the case-study cards (work.css) */
+.now-item__art{
+    position: relative;
+    align-self: start;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+/* Camera viewfinder corners over the picture */
+.viewfinder{
+    --corner: color-mix(in srgb, var(--cream) 85%, transparent);
+    position: absolute;
+    inset: 7%;
+    pointer-events: none;
+    background:
+        linear-gradient(var(--corner), var(--corner)) top left / 22px 2px no-repeat,
+        linear-gradient(var(--corner), var(--corner)) top left / 2px 22px no-repeat,
+        linear-gradient(var(--corner), var(--corner)) top right / 22px 2px no-repeat,
+        linear-gradient(var(--corner), var(--corner)) top right / 2px 22px no-repeat,
+        linear-gradient(var(--corner), var(--corner)) bottom left / 22px 2px no-repeat,
+        linear-gradient(var(--corner), var(--corner)) bottom left / 2px 22px no-repeat,
+        linear-gradient(var(--corner), var(--corner)) bottom right / 22px 2px no-repeat,
+        linear-gradient(var(--corner), var(--corner)) bottom right / 2px 22px no-repeat;
+}
+/* "● REC" in the lower left, like a camera that's rolling */
+.now-item__rec{
+    position: absolute;
+    left: calc(7% + 12px);
+    bottom: calc(7% + 10px);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--cream);
+    text-shadow: 0 1px 3px rgb(0 0 0 / .4);
+}
+.now-item__rec::before{
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--burgundy);
+    box-shadow: 0 0 0 2px var(--cream);
+}
+.now-item p{
+    margin: 0;
+}
+.now-item__intro{
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
 }
-.dialog-btn{
-    background-color: var(--teal);
-    color: var(--cream);
-    padding: 0.625em 1em;   /* em so the padding scales with the button text */
-    border: none;
-    border-radius: var(--radius);
-    font-family: inherit;
-    font-size: 1rem;
-    cursor: pointer;
+.now-item h3{
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2rem);
 }
-.dialog-btn:hover{
-    background-color: var(--teal-dark);
+.now-item__intro > p:not(.slate){
+    max-width: 34rem;
+    color: var(--muted-text);
 }
-
-/* intro section */
-.my-pic{
-    display: block;
-    margin: 0 auto;
+.now-item .tags{
+    margin-top: var(--space-xs);
 }
-/* Descendant combinator: the h1 inside the intro section, plus the intro text lines */
-#intro h1,
-.intro-text,
-.job-titles{
-    text-align: center;
+.now-item h4{
+    margin: 0 0 var(--space-sm);
+    font-size: 1.0625rem;
+    color: var(--heading);
 }
-.intro-actions,
-.project-action{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    align-items: center;
-    gap: var(--space-sm);
-    padding-right: 10rem;   
+.now-list{
+    margin: 0;
+    padding-left: 1.2rem;
 }
-/* Descendant combinator: the outlined links in the intro */
-.intro-actions a{
-    color: var(--link);
-    border: 2px solid var(--link);
-    padding: 0.625em 1.125em;
-    border-radius: var(--radius);
-    text-decoration: none;
+.now-list li + li{
+    margin-top: 0.5rem;
 }
-.project-action a{
-    color: var(--cream);
-    border: 2px solid var(--cream);
-    padding: 0.625em 1.125em;
-    border-radius: var(--radius);
-    text-decoration: none;
-}
-.intro-actions a:hover,
-.project-action a:hover{
-    background-color: var(--teal);
-    color: var(--cream);
-    text-decoration: none;
-}
-.intro-actions button{
-    background-color: var(--bg);
-    color: var(--link);
-    border: 2px solid var(--link);
-    padding: 0.625em 1.125em;
-    border-radius: var(--radius);
-    font-family: inherit;
-    font-size: 1rem;
-    cursor: pointer;
-}
-.intro-actions button:hover{
-    background-color: var(--teal);
-    color: var(--cream);
-}
-
-/* featured section */
-#featured{
-    margin-top: var(--space-lg);
-    padding: var(--space-xl);
-    background-color: var(--teal-dark);
-    color: var(--gold);
-}
-#featured h2{
-    text-align: center;
-}
-/* Project cards: as many columns as fit, one column on phones */
-.featured-grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
-    gap: var(--space-lg);
-    margin-bottom: var(--space-lg);
-}
-.featured-grid article{
-    background-color: var(--teal-card);
-    border-radius: var(--radius-lg);
-    padding: var(--space-md);
-}
-.featured-grid h3{
-    margin-top: 0;
-}
-
-/* Project type tag: em so the pill scales with the heading it sits in */
-project-type{
-    display: inline-block;
-    padding: 0.25em 0.75em;
-    border-radius: var(--radius-pill);
-    background-color: var(--cream);
+.now-list li::marker{
     color: var(--teal);
-    font-size: 0.85em;
-    font-weight: bold;
 }
-
-/* Narrow screens: center the button rows and tighten the dark sections */
-@media (max-width: 600px){
-    .intro-actions,
-    .project-action{
-        justify-content: center;
-        padding-right: 0;
-    }
-    #featured{
-        padding: var(--space-md);
-    }
+/* Dated updates, newest first: the same gold rail and diamonds as the progress log on project pages */
+.now-log{
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 1.75rem;
+    list-style: none;
+}
+.now-log::before{
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 5px;
+    border-inline: 1px solid var(--ornament);
+}
+.now-log li{
+    position: relative;
+    padding-bottom: var(--space-md);
+}
+.now-log li::before{
+    content: "";
+    position: absolute;
+    left: calc(-1.75rem + 2px);
+    top: 0.45rem;
+    width: 11px;
+    height: 11px;
+    background: var(--ornament);
+    rotate: 45deg;
+    box-shadow: 0 0 0 4px var(--bg);
+}
+.now-log li:first-child::before{
+    background: var(--c1, var(--teal));
+    outline: 1.5px solid var(--ornament);
+}
+.now-log time{
+    font-family: var(--font-slate);
+    font-size: 0.8125rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--eyebrow);
+}
+.now-log p{
+    margin: 0.2rem 0 0;
+}
+.now-log img{
+    margin-top: var(--space-xs);
+    border-radius: var(--radius);
 }

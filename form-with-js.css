@@ -1,74 +1,159 @@
+/* Contact page styles. Colors, fonts, header, footer, and buttons live in main.css */
+
+/* Two columns on wide screens: the heading and contact card, then the form */
+.contact{
+    display: grid;
+    align-items: start;
+    gap: var(--space-xl) var(--space-2xl);
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) var(--space-xl);
+}
+@media (min-width: 56rem){
+    .contact{
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+}
+.contact__lede{
+    max-width: 26rem;
+    color: var(--muted-text);
+}
+
+/* ---------- Contact card: the dark teal of the header and the DJZ box ---------- */
+.contact-card{
+    margin-top: var(--space-lg);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    background: var(--teal-dark);
+    color: var(--cream);
+    box-shadow: var(--shadow-md);
+}
+.contact-card__title{
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: normal;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+.contact-card__name{
+    margin: 0.35rem 0 var(--space-md);
+    font-size: 1.5rem;
+    color: var(--cream);
+}
+.contact-card__links{
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.contact-card__links a{
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 0.6rem;
+    border-radius: var(--radius);
+    color: var(--cream);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background-color .2s;
+}
+.contact-card__links a:hover{
+    background: var(--teal-card);
+}
+.contact-card__links a:focus-visible{
+    outline-color: var(--gold);   /* gold reads on the dark card in both themes */
+}
+.contact-card__icon{
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+}
+/* "Email", "LinkedIn", "GitHub" above each value */
+.contact-card__label{
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+/* ---------- The form, in its own card ---------- */
+.message{
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+}
+.message h2{
+    margin: 0 0 var(--space-lg);
+    font-size: 1.75rem;
+}
 form{
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    max-width: 500px;
-    margin: 0 auto;
 }
-
-main{
-    padding: 1.5rem;
+.field{
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: var(--space-md);
 }
-
-/* Heading, contact details, and form share one centered column */
-main > h1,
-main > h2,
-#contact-info{
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* LinkedIn and GitHub as outlined buttons */
-#info-links{
+/* Comments: the label and the length hint share one line */
+.field__top{
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-sm);
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 var(--space-sm);
 }
-#info-links a{
-    color: var(--link);
-    border: 2px solid var(--link);
-    padding: 0.625em 1.125em;
-    border-radius: var(--radius);
-    text-decoration: none;
+label{
+    font-weight: bold;
+    color: var(--heading);
 }
-#info-links a:hover{
-    background-color: var(--teal);
-    color: var(--cream);
+.field__req,
+.field__hint{
+    font-size: 0.875rem;
+    font-weight: normal;
+    color: var(--muted-text);
+}
+.field__hint{
+    margin: 0;
 }
 
-/* Normal state: every field gets the same 2px border so nothing shifts later */
-input, textarea{
-    border: 2px solid var(--field-border);
+/* Normal state: every field gets the same border so nothing shifts later */
+input,
+textarea{
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid var(--field-border);
+    border-radius: var(--radius);
     background-color: var(--field-bg);
     color: var(--field-text);
+    font: inherit;
 }
-
-input, textarea, button{
-    font-family: inherit;
-    font-size: inherit;
-    padding: 0.5rem;
-}
-
 textarea{
+    min-height: 9rem;
     resize: vertical;
 }
-
-/* Valid: only after the user has interacted with the field */
-input:user-valid, textarea:user-valid{
-    border-color: var(--link);
+form .btn{
+    align-self: flex-start;
+    margin-top: var(--space-xs);
 }
 
-/* Invalid: only after the user has interacted with the field or tried to submit */
-input:user-invalid, textarea:user-invalid{
-    border-color: var(--error-text);
-    background-color:var(--error-bg);
-}
-
-.error {
-  margin: 0;                  /* empty paragraphs take up no space */
-  color: var(--error-text);
-  font-weight: bold;
+/* Characters left, right under the comments box */
+#char-count{
+    margin: 0;
+    font-size: 0.875rem;
+    text-align: right;
+    color: var(--muted-text);
 }
 #char-count.warning{
     color: var(--warning-text);
@@ -77,4 +162,31 @@ input:user-invalid, textarea:user-invalid{
 #char-count.at-limit{
     color: var(--error-text);
     font-weight: bold;
+}
+
+/* Valid: only after the user has interacted with the field */
+input:user-valid,
+textarea:user-valid{
+    border-color: var(--valid);
+}
+
+/* Invalid: only after the user has interacted with the field or tried to submit */
+input:user-invalid,
+textarea:user-invalid{
+    border-color: var(--error-text);
+    background-color: var(--error-bg);
+}
+
+/* Error messages: empty paragraphs take up no space; filled ones get a red edge */
+.error{
+    margin: 0;
+    color: var(--error-text);
+    font-weight: bold;
+}
+.error:not(:empty){
+    margin-bottom: var(--space-xs);
+    padding: 0.5rem 0.75rem;
+    border-left: 3px solid var(--error-text);
+    border-radius: 4px;
+    background: var(--error-bg);
 }

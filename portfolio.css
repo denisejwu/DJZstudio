@@ -1,63 +1,65 @@
-/* Portfolio page styles. Colors, fonts, header, nav, and footer live in main.css */
+/* Portfolio page styles. Colors, fonts, header, footer, and the search bar live in main.css;
+   the case-study cards, gallery, and film strip live in work.css. */
 
-/* "Search my projects" line under the page heading */
-.search-link{
+/* Page title, search bar, and jump links, all centered */
+.page-head{
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding-bottom: var(--space-lg);
     text-align: center;
 }
-.search-link a{
-    color: var(--link);
+.page-head > p:not(.slate){
+    max-width: 40rem;
+    margin-inline: auto;
+    color: var(--muted-text);
 }
-/* Project grid: min() lets a card shrink below 260px on very small phones */
-.grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-    gap: var(--space-lg);
-    background-color: var(--teal-dark);
-    color: var(--gold);
-    padding: 5%;
+.page-head .search-bar{
+    margin: var(--space-lg) auto 0;
 }
-.grid h2{
-    grid-column: 1 / -1;
-    text-align: center;
-}
-.grid article{
-    background-color: var(--teal-dark);
-    color: var(--gold);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
+.jump{
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-xs);
+    margin-top: var(--space-lg);
 }
-
-/* Text spacing inside the card */
-.grid p{
-    margin: var(--space-xs) var(--space-md) 0;
-}
-/* "More information" navigates to a page, so it's a link styled to look like a button */
-.grid .more-info{
-    margin: auto var(--space-md) var(--space-md);   /* auto on top pushes it to the bottom of the card */
-    align-self: flex-start;                          /* only as wide as its text */
-    color: var(--cream);
-    border: 2px solid var(--cream);
-    padding: 0.625em 1.125em;
+.jump a{
+    padding: 0.5rem 1.1rem;
+    border: 1.5px solid var(--tone);
     border-radius: var(--radius);
+    color: var(--text);
     text-decoration: none;
+    transition: background-color .2s, color .2s;
 }
-.grid .more-info:hover{
-    background-color: var(--teal);
+.jump a:hover{
+    background: var(--tone);
+    color: var(--cream);
+}
+/* The craft colors are dark, so lift the borders a little on the dark background */
+:root[data-theme="dark"] .jump a{
+    border-color: color-mix(in srgb, var(--tone), white 30%);
 }
 
-/* Project type tag: em so the pill scales with the text it sits in */
-project-type{
-    display: inline-block;
-    padding: 0.15em 0.75em;
-    border: 1px solid var(--cream);
-    border-radius: var(--radius-lg);
-    background-color: var(--teal);
-    font-size: 0.85em;
-    font-weight: bold;
+/* Each craft is a "room"; the divider above it does the separating */
+.room{
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
 }
-/* Card titles link to each project page: cream stays readable on the dark teal cards */
-.grid h3 a{
-    color: var(--cream);
+
+/* "More photos on Instagram" / "More films on YouTube" under a section */
+.room__more{
+    margin-top: var(--space-xl);
+    text-align: center;
+}
+
+/* Film: the strip runs edge to edge while the heading stays in the column */
+#film .strip{
+    border-radius: 0;
+}
+
+/* Hover hints only on screens that can hover, swipe hints only on touch */
+@media (hover: none){
+    .for-hover{ display: none; }
+}
+@media (hover: hover){
+    .for-touch{ display: none; }
 }

@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "lucid-office",
+    "title": "LUCID OFFICE",
+    "kicker": "Half Past 10 — Concept Video",
+    "type": "Concept video",
+    "when": "Jan – Jul 2026",
+    "status": "Complete",
+    "featured": true,
+    "publisher": "Half Past 10 Dance Club",
+    "youtube": "pctfSIlU8_A",
+    "cover": "images/films/lucid-office.jpg",
+    "summary": "A dance concept video, from first idea to final cut.",
+    "roles": [
+      "Producer",
+      "Videographer",
+      "Lighting",
+      "Sound"
+    ],
+    "role": "Concept video producer and videographer. I led the video from initial concept to final delivery, coordinated locations and the schedule, and managed lighting and sound on set.",
+    "gallery": [],
+    "updates": []
+  },
+  {
+    "slug": "ink",
+    "title": "Ink",
+    "kicker": "Short film",
+    "type": "Short film",
+    "when": "",
+    "status": "Complete",
+    "featured": true,
+    "publisher": "Cone!",
+    "youtube": "v8ZA-3FDB60",
+    "cover": "images/films/ink.jpg",
+    "summary": "A short film I acted in and helped shoot.",
+    "roles": [
+      "Actor",
+      "Camera",
+      "Sound"
+    ],
+    "role": "Artist and actor. I also helped with camera work and sound.",
+    "gallery": [],
+    "updates": []
+  },
+  {
+    "slug": "hollow",
+    "title": "Hollow",
+    "kicker": "Short film",
+    "type": "Short film",
+    "when": "",
+    "status": "Complete",
+    "featured": true,
+    "publisher": "Cone!",
+    "youtube": "ahh1jd1BEoM",
+    "cover": "images/films/hollow.jpg",
+    "summary": "A short film I composed the music for.",
+    "roles": [
+      "Composer",
+      "Lighting",
+      "Editing"
+    ],
+    "role": "Composer. I wrote the music, handled the lighting, and did some of the editing.",
+    "gallery": [],
+    "updates": []
+  }
+]

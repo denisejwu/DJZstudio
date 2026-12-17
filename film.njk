@@ -1,90 +1,54 @@
 ---
-permalink: film.html
 layout: layouts/base.njk
-title: Film & Photography | DJZ Studios
+pagination:
+  data: films
+  size: 1
+  alias: film
+permalink: "film-{{ film.slug }}.html"
+eleventyComputed:
+  title: "{{ film.title }} | DJZ Studios"
+  description: "{{ film.summary }}"
 styles:
-  - film.css
+  - work.css
+  - project.css
+scripts:
+  - work.js
 ---
-    <main>
-         <h1>Film & Photography</h1>
+{% from "macros.njk" import media, divider %}
+<main id="main" class="case case--film">
+  <div class="wrap case__wrap">
+    <p class="back"><a href="portfolio.html#film"><span aria-hidden="true">←</span> All films</a></p>
 
+    <header class="case__head">
+      <p class="slate">{{ film.type }}{% if film.when %} · {{ film.when }}{% endif %}</p>
+      <h1>{{ film.title }}</h1>
+      <p class="case__summary">{{ film.summary }}</p>
+      <div class="case__meta">
+        <ul class="tags" aria-label="My roles" style="--tone: var(--film);">
+          {% for role in film.roles %}<li class="tag">{{ role }}</li>{% endfor %}
+        </ul>
+        <p class="slate status" data-status="{{ film.status }}">{{ film.status }}</p>
+      </div>
+    </header>
 
-        <section class="grid">
-            <h2>Film</h2>
+    <div class="case__video">
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ film.youtube }}"
+        title="{{ film.title }}, {{ film.kicker }} (video)"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
 
-           <article>
-                <h3>LUCID OFFICE</h3>
-                <iframe width="560" height="315"
-                    src="https://www.youtube-nocookie.com/embed/pctfSIlU8_A"
-                    title="LUCID OFFICE | Half Past Ten Dance Concept Video"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen></iframe>
-                <p>Type: <project-type>Concept video</project-type> <span>Jan. – July 2026</span></p>
-                <p>Published by Half Past 10 Dance Club</p>
-                <p><strong>My role:</strong> Concept video producer and videographer. I led the video from initial concept to final delivery, coordinated locations and the schedule, and managed lighting and sound on set.</p>
-            </article>
+    {{ divider("film", "") }}
 
-            <article>
-                <h3>Ink</h3>
-                <iframe width="560" height="315"
-                    src="https://www.youtube-nocookie.com/embed/v8ZA-3FDB60"
-                    title="Ink"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen></iframe>
-                <p>Type: <project-type>Short Film</project-type></p>
-                <p>Published by Cone!</p>
-                <p><strong>My role:</strong> Artist and actor. I also helped with camera work and sound.</p>
-            </article>
+    <section class="case__section" aria-labelledby="role-title">
+      <h2 id="role-title">My role</h2>
+      <p>{{ film.role }}</p>
+      <div class="case__credit">
+        <p><span class="slate">Published by</span> {{ film.publisher }}</p>
+        <a class="btn btn--outline" href="https://www.youtube.com/watch?v={{ film.youtube }}" target="_blank" rel="noopener">Watch on YouTube <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
 
-            <article>
-                <h3>Hollow</h3>
-                <iframe width="560" height="315"
-                    src="https://www.youtube-nocookie.com/embed/ahh1jd1BEoM"
-                    title="Hollow"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen></iframe>
-                <p>Type: <project-type>Short Film</project-type></p>
-                <p>Published by Cone!</p>
-                <p><strong>My role:</strong> Composer. I wrote the music, handled the lighting, and did some of the editing.</p>
-            </article>
-
-        </section>
-
-        <section class="grid photo-grid">
-            <h2>Photography</h2>
-            <p class="section-intro">Portrait and event photography, edited in Lightroom and Photoshop.</p>
-
-            <figure>
-                <img src="images/photography/beach-splash.jpg" width="1600" height="1067" loading="lazy"
-                    alt="A person in a black dress kneels in the surf and flips their wet hair back, throwing an arc of water into the air.">
-                <figcaption>Beach portrait session: a hair flip timed to catch the arc of water.</figcaption>
-            </figure>
-
-            <figure>
-                <img src="images/photography/graduation-portrait.jpg" width="1067" height="1600" loading="lazy"
-                    alt="A graduate in a white dress and a UC San Diego Class of 2026 stole laughs as they look back over their shoulder, framed by palm trees.">
-                <figcaption>Graduation portrait, UC San Diego Class of 2026.</figcaption>
-            </figure>
-
-            <figure>
-                <img src="images/photography/beach-laughing.jpg" width="1600" height="1446" loading="lazy"
-                    alt="A person kneeling in shallow surf laughs with their eyes closed as their wet hair swings out behind them.">
-                <figcaption>Beach portrait session: laughing mid-flip in the shallow surf.</figcaption>
-            </figure>
-
-            <figure>
-                <img src="images/photography/beach-black-and-white.jpg" width="1600" height="1067" loading="lazy"
-                    alt="Black-and-white photo of a person with long wet hair crouched on the beach, gazing out past the waves.">
-                <figcaption>Beach portrait session, in black and white.</figcaption>
-            </figure>
-
-            <figure>
-                <img src="images/photography/beach-hair-flip.jpg" width="1600" height="1342" loading="lazy"
-                    alt="A person in a black dress kneels at the water's edge with wet hair flung upward against a cloudy sky, reflected in the wet sand.">
-                <figcaption>Beach portrait session: a hair flip against an overcast sky.</figcaption>
-            </figure>
-        </section>
-    </main>
+    {{ media(film) }}
+  </div>
+</main>

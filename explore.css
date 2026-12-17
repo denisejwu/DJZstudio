@@ -1,66 +1,105 @@
-/* Project Search page. The result cards reuse the .grid card styles from portfolio.css */
+/* Project Search page. Colors, fonts, header, footer, and the search bar live in main.css;
+   the result cards are the case-study cards from work.css. */
 
-main > h1,
-#search,
-#results-heading,
-#detail-view{
-    max-width: 50rem;
-    margin-left: auto;
-    margin-right: auto;
-    padding: 0 var(--space-md);
+.search-page{
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) var(--space-xl);
 }
 
-/* Label, field, and button on one row; they wrap on narrow screens */
-#search-form{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-sm);
+/* Title, search bar, and status line, centered like the Portfolio page head */
+.search-head{
+    text-align: center;
 }
-#search-form input{
-    flex: 1 1 12rem;
-    border: 2px solid var(--field-border);
-    background-color: var(--field-bg);
-    color: var(--field-text);
+.search-head > p:not(.slate){
+    max-width: 40rem;
+    margin-inline: auto;
+    color: var(--muted-text);
 }
-#search-form input,
-#search-form button{
-    font-family: inherit;
-    font-size: inherit;
-    padding: 0.5rem;
-    border-radius: var(--radius);
+.search-head .search-bar{
+    margin: var(--space-lg) auto 0;
 }
-#search-form button{
-    background-color: transparent;
-    color: var(--link);
-    border: 2px solid var(--link);
-    padding: 0.5em 1em;
-    border-radius: var(--radius);
-    font: inherit;
-    cursor: pointer;
-}
-#search-form button:hover{
-    background-color: var(--teal);
-    color: var(--cream);
-}
-#search-form button:disabled{
-    opacity: 0.6;
-    cursor: wait;
-}
-
 /* Status line: reserve its height so the page doesn't jump when the text changes */
 #status{
-    min-height: 1.5em;
+    min-height: 1.65em;
+    margin: var(--space-md) auto var(--space-lg);
+    color: var(--muted-text);
 }
 
-/* Detail view */
-#detail-view{
-    padding-bottom: var(--space-xl);
+/* View 1: results */
+#results-heading{
+    margin-bottom: var(--space-lg);
+    font-size: 1.75rem;
 }
-#back-link,
-#detail-link{
-    color: var(--link);
+
+/* View 2: one project, laid out like a wide case-study card */
+#back-link{
+    display: inline-block;
+    margin-bottom: var(--space-md);
+    font-weight: 500;
+    text-decoration: none;
+}
+#back-link:hover{
+    text-decoration: underline;
+}
+.detail{
+    display: grid;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+}
+.detail__art{
+    aspect-ratio: 16 / 9;
+}
+@media (min-width: 52rem){
+    .detail{
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+    .detail__art{
+        aspect-ratio: auto;   /* fills the full height of the card beside the text */
+        min-height: 100%;
+    }
+}
+.detail__body{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+.detail__body p,
+.detail__body h2{
+    margin: 0;
 }
 #detail-meta{
-    font-style: italic;
+    color: var(--eyebrow);
+}
+#detail-summary{
+    color: var(--muted-text);
+}
+/* Tags take the project's own color, like the cards */
+#detail-tags .tag{
+    background: var(--c1);
+}
+.detail__body h3{
+    margin: var(--space-sm) 0 0;
+    font-size: 1.125rem;
+}
+#detail-list{
+    margin: 0;
+    padding-left: 1.2rem;
+}
+#detail-list li + li{
+    margin-top: 0.35rem;
+}
+#detail-list li::marker{
+    color: var(--c1);
+}
+:root[data-theme="dark"] #detail-list li::marker{
+    color: var(--gold);
+}
+#detail-link{
+    margin-top: var(--space-sm);
 }

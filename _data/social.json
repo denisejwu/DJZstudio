@@ -1,0 +1,22 @@
+{
+  "linkedin": {
+    "name": "LinkedIn",
+    "handle": "in/denise-wu-mendez",
+    "url": "https://www.linkedin.com/in/denise-wu-mendez/"
+  },
+  "github": {
+    "name": "GitHub",
+    "handle": "denisejwu",
+    "url": "https://github.com/denisejwu"
+  },
+  "youtube": {
+    "name": "YouTube",
+    "handle": "@djz.studio",
+    "url": "https://www.youtube.com/@djz.studio"
+  },
+  "instagram": {
+    "name": "Instagram",
+    "handle": "@djz.studios",
+    "url": "https://www.instagram.com/djz.studios/"
+  }
+}

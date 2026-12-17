@@ -1,0 +1,32 @@
+[
+  {
+    "role": "UX/UI & Front-End Developer",
+    "org": "Venuhorn",
+    "type": "Internship",
+    "location": "Remote",
+    "when": "Oct. 2026 – Present",
+    "current": true,
+    "points": [
+      "Working on the current product: launching Venuhorn's main website"
+    ]
+  },
+  {
+    "role": "Independent Photographer",
+    "org": "Self-employed",
+    "when": "June 2026 – Present",
+    "current": true,
+    "points": [
+      "Photograph graduation portraits and events, from shoot planning through editing in Lightroom and Photoshop"
+    ]
+  },
+  {
+    "role": "Concept Video Producer",
+    "org": "Half Past 10 Dance Club (Litto Media)",
+    "when": "Jan. – July 2026",
+    "current": false,
+    "points": [
+      "Led a quarter-long concept video from initial concept through final delivery",
+      "Served as videographer, managing lighting and sound on set"
+    ]
+  }
+]

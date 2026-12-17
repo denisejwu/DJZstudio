@@ -1,26 +1,134 @@
-/* The GitHub panel's look. Colors come from custom properties, with fallbacks if a page doesn't set them */
+/* The GitHub panel: a dark teal card like the contact card and the DJZ box on the About page.
+   Colors come from custom properties, with the site's palette as the fallbacks. */
 repo-panel{
+    --repo-bg: var(--teal-dark, #1F4C4C);
+    --repo-text: var(--cream, #F8F4E3);
+    --repo-accent: var(--gold, #E1C89A);
+    --repo-hover: var(--teal-card, #2A5E5E);
     display: block;   /* custom elements are inline by default */
-    background-color: var(--repo-bg, #ffffff);
-    color: var(--repo-text, #333333);
-    border: 2px solid var(--repo-border, #1F4C4C);
-    border-radius: 12px;
-    padding: 1rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius-lg, 16px);
+    background-color: var(--repo-bg);
+    color: var(--repo-text);
+    box-shadow: var(--shadow-md);
+}
+repo-panel h2{
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--repo-text);
 }
 repo-panel a{
-    color: var(--repo-link, #008080);
-    margin-right: 1rem;
+    color: var(--repo-accent);
 }
-repo-panel button{
-    background-color: transparent;
-    color: var(--repo-link, #008080);
-    border: 2px solid var(--repo-link, #008080);
-    padding: 0.5em 1em;
-    border-radius: 8px;
+repo-panel :focus-visible{
+    outline-color: var(--repo-accent);   /* gold reads on the dark card in both themes */
+}
+
+/* Header: GitHub mark in a gold ring, the title and repository name, and the show/hide toggle */
+.repo-panel__head{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm, 0.75rem) var(--space-md, 1rem);
+    padding-bottom: var(--space-md, 1rem);
+    border-bottom: 1px solid color-mix(in srgb, var(--repo-accent) 40%, transparent);
+}
+.repo-panel__icon{
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--repo-accent);
+    border-radius: 50%;
+    color: var(--repo-accent);
+}
+/* Takes the space beside the icon; when there isn't 14rem left, the toggle drops to its own row */
+.repo-panel__titles{
+    flex: 1 1 14rem;
+    min-width: 0;
+}
+.repo-panel__repo{
+    margin: 0.15rem 0 0;
+    font-size: 0.8125rem;
+    letter-spacing: .08em;
+    color: var(--repo-accent);
+    overflow-wrap: anywhere;
+}
+
+/* Last updated / Latest commit: gold labels over cream values, side by side when there's room */
+.repo-panel__facts{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-md, 1rem) var(--space-lg, 1.5rem);
+    margin: var(--space-md, 1rem) 0 0;
+}
+.repo-panel__facts > div[hidden]{
+    display: none;
+}
+.repo-panel__facts dt{
+    font-size: 0.75rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--repo-accent);
+}
+.repo-panel__facts dd{
+    margin: 0.2rem 0 0;
+    overflow-wrap: anywhere;
+}
+
+/* Actions: a gold button to open GitHub, an outlined one to check again, and the status beside them */
+.repo-panel__actions{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm, 0.75rem);
+    margin-top: var(--space-lg, 1.5rem);
+}
+repo-panel .repo-panel__link,
+repo-panel button,
+#details-toggle{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55em 1.1em;
+    border: 1.5px solid var(--repo-accent);
+    border-radius: var(--radius, 8px);
     font: inherit;
+    text-decoration: none;
     cursor: pointer;
+    transition: background-color .2s, color .2s, border-color .2s;
+}
+repo-panel .repo-panel__link{
+    background: var(--repo-accent);
+    color: var(--repo-bg);
+}
+repo-panel .repo-panel__link:hover{
+    border-color: var(--repo-text);
+    background: var(--repo-text);
+}
+repo-panel button,
+#details-toggle{
+    background: transparent;
+    color: var(--repo-text);
+    border-color: color-mix(in srgb, var(--repo-text) 70%, transparent);
+}
+repo-panel button:hover,
+#details-toggle:hover{
+    border-color: var(--repo-text);
+    background: var(--repo-hover);
 }
 repo-panel button:disabled{
     opacity: 0.6;   /* shows the button is waiting while a request is in progress */
     cursor: wait;
+}
+/* The show/hide toggle lives in the header (repo-panel.js moves it there), so it's a smaller button */
+.repo-panel__head #details-toggle{
+    padding: 0.35em 0.85em;
+    font-size: 0.875rem;
+}
+.repo-panel__status{
+    margin: 0;
+    font-size: 0.875rem;
+    color: color-mix(in srgb, var(--repo-text) 75%, transparent);
 }

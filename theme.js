@@ -1,4 +1,6 @@
 const themeButton = document.getElementById("theme-toggle");
+// The button shows a moon or sun icon; this hidden label is what screen readers announce.
+const themeLabel = document.getElementById("theme-label");
 function loadTheme(){
     try{
         return localStorage.getItem("theme");
@@ -18,10 +20,11 @@ function saveTheme(theme){
 function applyTheme(theme){
     document.documentElement.dataset.theme = theme;
     if(theme === "dark"){
-        themeButton.textContent = "Switch to light theme";
+        themeLabel.textContent = "Switch to light theme";
     }else{
-        themeButton.textContent = "Switch to dark theme";
+        themeLabel.textContent = "Switch to dark theme";
     }
+    themeButton.title = themeLabel.textContent;
 }
 
 let currentTheme = "light";

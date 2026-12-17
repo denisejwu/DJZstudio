@@ -1,0 +1,66 @@
+{
+  "filters": [
+    {
+      "slug": "graduation",
+      "title": "Graduation Portraits",
+      "summary": "Portrait sessions for graduating students, planned around the light."
+    },
+    {
+      "slug": "beach",
+      "title": "Beach Portraits",
+      "summary": "A portrait session in the surf, timed to the water."
+    },
+    {
+      "slug": "black-and-white",
+      "title": "Black & White",
+      "summary": "Shot or finished in black and white."
+    },
+    {
+      "slug": "color",
+      "title": "Color",
+      "summary": "Color work, graded in Lightroom."
+    }
+  ],
+  "photos": [
+    {
+      "src": "images/photography/beach-splash.jpg",
+      "width": 1600,
+      "height": 1067,
+      "tags": ["beach", "color"],
+      "alt": "A person in a black dress kneels in the surf and flips their wet hair back, throwing an arc of water into the air.",
+      "caption": "Beach portrait session: a hair flip timed to catch the arc of water."
+    },
+    {
+      "src": "images/photography/graduation-portrait.jpg",
+      "width": 1067,
+      "height": 1600,
+      "tags": ["graduation", "color"],
+      "alt": "A graduate in a white dress and a UC San Diego Class of 2026 stole laughs as they look back over their shoulder, framed by palm trees.",
+      "caption": "Graduation portrait, UC San Diego Class of 2026."
+    },
+    {
+      "src": "images/photography/beach-laughing.jpg",
+      "width": 1600,
+      "height": 1446,
+      "tags": ["beach", "color"],
+      "alt": "A person kneeling in shallow surf laughs with their eyes closed as their wet hair swings out behind them.",
+      "caption": "Beach portrait session: laughing mid-flip in the shallow surf."
+    },
+    {
+      "src": "images/photography/beach-black-and-white.jpg",
+      "width": 1600,
+      "height": 1067,
+      "tags": ["beach", "black-and-white"],
+      "alt": "Black-and-white photo of a person with long wet hair crouched on the beach, gazing out past the waves.",
+      "caption": "Beach portrait session, in black and white."
+    },
+    {
+      "src": "images/photography/beach-hair-flip.jpg",
+      "width": 1600,
+      "height": 1342,
+      "tags": ["beach", "color"],
+      "alt": "A person in a black dress kneels at the water's edge with wet hair flung upward against a cloudy sky, reflected in the wet sand.",
+      "caption": "Beach portrait session: a hair flip against an overcast sky."
+    }
+  ]
+}

@@ -1,54 +1,170 @@
 ---
 layout: layouts/base.njk
 title: Home | DJZ Studios
+description: Denise Wu Mendez — film, photography, and tech under one studio name.
 styles:
+  - work.css
   - index.css
+scripts:
+  - work.js
+  - home.js
 ---
+{% from "macros.njk" import caseCard, filmFrame, photoPlate, craftIcon %}
 
-  <main>
-    <dialog open>
-      <p class="dialog-text">Thanks for visiting! This portfolio is a work in progress, and new projects are added regularly.</p>
-      <form method="dialog">
-        <button class="dialog-btn" type="submit">Close</button>
-      </form>
-    </dialog>
+  <main id="main" class="home">
 
-    <section id="intro">
-      <img class="my-pic" src="images/headshot.jpg" alt="Denise Wu Mendez smiling in front of a white wooden wall" width="300" height="311">
-      <h1>Denise Wu Mendez</h1>
-      <p class="job-titles">UX/Product Designer &amp; Front-End Developer | <span> Seeking Summer 2027 internships</span> | <span> Seeking full-time jobs </span></p>
-      <p class="intro-text">I'm a Computer Science student at UC San Diego (graduating June 2027) who designs and builds user-centered web apps, from user research and prototypes in Figma to front ends in JavaScript and TypeScript.</p>
-      <section class="intro-actions">
-        <a href="about.html">More about me</a>
-        <a href="portfolio.html"> View my projects</a>
-        <a href="form-with-js.html">Contact Me </a>
-      </section>
-      
-    </section>
+    <!-- Hero: who I am on the left, the three crafts on the right -->
+    <section class="hero wrap" aria-labelledby="hero-name">
+      <div class="hero__intro">
+        <h1 id="hero-name">Denise Wu Mendez</h1>
+        <p class="job-titles">UX/Product Designer &amp; Front-End Developer <span aria-hidden="true">|</span> Seeking Summer 2027 internships <span aria-hidden="true">|</span> Seeking full-time jobs</p>
+        <p class="hero__line">Hire me for one craft — or for the handoff between them.</p>
 
-    <section id="featured">
-      <h2>Featured Projects</h2>
-
-      <div class="featured-grid">
-        <article>
-          <h3>MIVO</h3>
-          <p><project-type>UX + Development</project-type></p>
-          <p>An app that solves communication problems for student dance organizations.</p>
-        </article>
-
-        <article>
-          <h3>SuperBlast</h3>
-          <p><project-type>Team Development</project-type></p>
-          <p>A spaceship-themed math game for elementary students.</p>
-        </article>
-
-        <article>
-          <h3>Trinity</h3>
-          <p><project-type>UX Research</project-type></p>
-          <p>A social app for a niche community to trade items.</p>
-        </article>
+        <div class="hero__me">
+          <!-- My photo as a polaroid (the "cute icon" spot) -->
+          <figure class="polaroid">
+            <img src="images/headshot.jpg" alt="Denise Wu Mendez smiling in front of a white wooden wall" width="600" height="621">
+            <figcaption>hi, I'm Denise!</figcaption>
+          </figure>
+          <div>
+            <p class="hero__sub">I'm a Computer Science student at UC San Diego, graduating June 2027. I research, design, and build web apps, and I tell stories with a camera.</p>
+            <p class="hero__actions">
+              <a class="btn btn--primary" href="portfolio.html">See the work</a>
+              <a class="btn btn--outline" href="form-with-js.html">Contact me</a>
+            </p>
+          </div>
+        </div>
       </div>
 
-      <p class="project-action"><a href="portfolio.html">See all projects</a></p>
+      <!-- Without JavaScript these are links to each section below.
+           home.js turns them into tabs that rotate on their own until you pick one. -->
+      <div class="crafts">
+        <p class="slate crafts__label" id="crafts-label">Pick a craft</p>
+        <div class="crafts__stack">
+          <a class="craft" id="tab-film" href="#panel-film" data-pos="left" style="--tone: var(--film);">
+            <span class="craft__no slate" aria-hidden="true">01</span>
+            {{ craftIcon("film", "craft__icon") }}
+            <span class="craft__name">Film</span>
+            <span class="craft__count">{{ films.length }} films</span>
+          </a>
+          <a class="craft" id="tab-tech" href="#panel-tech" data-pos="front" style="--tone: var(--tech);">
+            <span class="craft__no slate" aria-hidden="true">02</span>
+            {{ craftIcon("tech", "craft__icon") }}
+            <span class="craft__name">Tech</span>
+            <span class="craft__count">{{ projects.length }} projects</span>
+          </a>
+          <a class="craft" id="tab-photo" href="#panel-photo" data-pos="right" style="--tone: var(--photo);">
+            <span class="craft__no slate" aria-hidden="true">03</span>
+            {{ craftIcon("photo", "craft__icon") }}
+            <span class="craft__name">Photography</span>
+            <span class="craft__count">{{ photography.photos.length }} photos</span>
+          </a>
+        </div>
+        <button type="button" class="crafts__pause btn btn--small btn--outline" hidden>Pause rotation</button>
+      </div>
+    </section>
+
+    <!-- The project section the craft cards switch between -->
+    <section class="work" id="work" aria-labelledby="work-title">
+     <div class="wrap">
+      <div class="section-head">
+        <p class="slate">Selected work</p>
+        <h2 id="work-title">Projects</h2>
+      </div>
+
+      <div class="panel" id="panel-tech">
+        <h3 class="panel__title">Tech <span class="slate">Case studies</span></h3>
+        <div class="case-grid">
+          {% for project in projects.slice(0, 3) %}
+            {{ caseCard(project, 4) }}
+          {% endfor %}
+        </div>
+        <p class="panel__more"><a class="btn btn--outline" href="portfolio.html#tech">All {{ projects.length }} tech projects <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+
+      <div class="panel" id="panel-photo">
+        <h3 class="panel__title">Photography <span class="slate">The gallery</span></h3>
+        <div class="masonry">
+          {% for photo in photography.photos.slice(0, 4) %}
+            {{ photoPlate(photo, photography.filters) }}
+          {% endfor %}
+        </div>
+        <p class="panel__more"><a class="btn btn--outline" href="portfolio.html#photography">See the full gallery <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+
+      <div class="panel" id="panel-film">
+        <h3 class="panel__title">Film <span class="slate">The strip</span></h3>
+        <div class="strip">
+          <div class="perf" aria-hidden="true"></div>
+          <ol class="strip__track">
+            {% for film in films | featuredOnly %}
+              {{ filmFrame(film, loop.index) }}
+            {% endfor %}
+          </ol>
+          <div class="perf" aria-hidden="true"></div>
+        </div>
+        <p class="panel__more"><a class="btn btn--outline" href="portfolio.html#film">Open the film room <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+     </div>
+    </section>
+
+    <!-- Right now: every project marked "In progress", written out right on the page (no cards).
+         Add dated entries to a project's "updates" list in _data/projects.json and they show here. -->
+    <section class="now wrap" aria-labelledby="now-title">
+      <div class="section-head">
+        <p class="slate">Right now</p>
+        <h2 id="now-title">What I'm working on</h2>
+      </div>
+      {% for project in projects %}
+        {% if project.status == "In progress" %}
+        <article class="now-item" aria-labelledby="now-{{ project.slug }}" style="--c1: {{ project.palette[0] }}; --c2: {{ project.palette[1] }}; --c3: {{ project.palette[2] }};">
+          {#- The picture on the side: the project's "cover" image once there is one,
+              until then a panel drawn in its colors. Viewfinder corners and REC mark either way. -#}
+          <div class="now-item__art case-card__art" aria-hidden="true">
+            {% if project.cover %}
+              <img src="{{ project.cover }}" alt="" loading="lazy">
+            {% else %}
+              <span class="case-art">
+                <span class="case-art__bar"></span>
+                <span class="case-art__bar case-art__bar--short"></span>
+                <span class="case-art__mark">{{ project.title | first }}</span>
+              </span>
+            {% endif %}
+            <span class="viewfinder"></span>
+            <span class="now-item__rec slate">Rec</span>
+          </div>
+
+          <div class="now-item__intro">
+            <p class="slate status" data-status="{{ project.status }}">{{ project.type }} · {{ project.status }}</p>
+            <h3 id="now-{{ project.slug }}">{{ project.title }}</h3>
+            <p>{{ project.summary }}</p>
+            <ul class="tags" aria-label="Tags" style="--tone: {{ project.palette[0] }};">
+              {% for tag in project.tags %}<li class="tag">{{ tag }}</li>{% endfor %}
+            </ul>
+          </div>
+
+          <div class="now-item__detail">
+            {% set updates = project.updates | newestFirst %}
+            {% if updates.length %}
+              <h4>Latest updates</h4>
+              <ol class="now-log">
+                {% for update in updates.slice(0, 3) %}
+                <li>
+                  <time datetime="{{ update.date }}">{{ update.date | readableDate }}</time>
+                  <p>{{ update.text }}</p>
+                  {% if update.image %}<img src="{{ update.image }}" alt="{{ update.alt }}" loading="lazy">{% endif %}
+                </li>
+                {% endfor %}
+              </ol>
+            {% else %}
+              <h4>What I'm doing</h4>
+              <ul class="now-list">
+                {% for item in project.details %}<li>{{ item }}</li>{% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        </article>
+        {% endif %}
+      {% endfor %}
     </section>
   </main>

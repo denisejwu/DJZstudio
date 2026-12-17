@@ -7,49 +7,74 @@ styles:
 scripts:
   - form.js
 ---
+{% from "macros.njk" import socialIcon %}
 
-  <main>
-    <h1>Contact</h1>
+  <main id="main" class="contact">
+    <!-- Left: the heading and the ways to reach me -->
+    <div class="contact__side">
+      <p class="slate">Contact</p>
+      <h1>Let's talk.</h1>
+      <p class="contact__lede">Have a project, a question, or an opportunity? Send me a message, or reach me directly.</p>
 
-    <section id="contact-info">
-      <p>Denise Wu Mendez<br>
-        Email: <a href="mailto:dwumendez@ucsd.edu">dwumendez@ucsd.edu</a></p>
-      <p id="info-links">
-        <a href="https://www.linkedin.com/in/denisewumendez/" target="_blank">LinkedIn</a>
-        <a href="https://github.com/denisejwu" target="_blank">GitHub</a>
-      </p>
+      <section id="contact-info" class="contact-card" aria-labelledby="reach-title">
+        <h2 id="reach-title" class="contact-card__title">Reach me directly</h2>
+        <p class="contact-card__name">Denise Wu Mendez</p>
+        <!-- Email, then every link in _data/social.json that has a url -->
+        <ul id="info-links" class="contact-card__links">
+          <li>
+            <a href="mailto:dwumendez@ucsd.edu">
+              <span class="contact-card__icon" aria-hidden="true">{{ socialIcon("email") }}</span>
+              <span><span class="contact-card__label">Email</span> dwumendez@ucsd.edu</span>
+            </a>
+          </li>
+          {%- for key, link in social %}{% if link.url %}
+          <li>
+            <a href="{{ link.url }}" target="_blank" rel="noopener">
+              <span class="contact-card__icon" aria-hidden="true">{{ socialIcon(key) }}</span>
+              <span><span class="contact-card__label">{{ link.name }}</span> {{ link.handle or link.name }}</span>
+            </a>
+          </li>
+          {%- endif %}{% endfor %}
+        </ul>
+      </section>
+    </div>
+
+    <!-- Right: the message form. form.js checks each field and counts the characters left. -->
+    <section class="message" aria-labelledby="message-title">
+      <h2 id="message-title">Send me a message</h2>
+      <form action="https://httpbin.org/post" method="post">
+        <div class="field">
+          <label for="name">Name <span class="field__req">(required)</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" minlength="1" maxlength="100" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="field__req">(required)</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+        </div>
+
+        <div class="field">
+          <div class="field__top">
+            <label for="comments">Comments <span class="field__req">(required)</span></label>
+            <p id="comment-instructions" class="field__hint">Enter 10 to 1000 characters</p>
+          </div>
+          <textarea id="comments" name="comments" rows="6" aria-describedby="comment-instructions comments-error char-count" minlength="10" maxlength="1000" required></textarea>
+          <!-- form.js shows the characters left here -->
+          <div id="info-area" hidden>
+            <p id="char-count"></p>
+          </div>
+        </div>
+
+        <input type="hidden" name="possible_bot" value="true">
+        <input type="hidden" id="form-errors" name="form-errors" value="">
+
+        <div id="error-area" aria-live="polite">
+          <p id="name-error" class="error"></p>
+          <p id="email-error" class="error"></p>
+          <p id="comments-error" class="error"></p>
+        </div>
+
+        <button type="submit" class="btn btn--primary">Send message</button>
+      </form>
     </section>
-
-    <h2>Send me a message</h2>
-    <form action="https://httpbin.org/post" method="post">
-      <label for="name" >Name: (required)</label>
-      <input type="text" id="name" name="name"  autocomplete="name" aria-describedby="name-error" minlength="1" maxlength="100" required>
-       
-
-      <label for="email" >Email: (required)</label>
-      <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
-        
-
-      <label for="comments">Comments: (required)</label>
-      <p id="comment-instructions">Enter 10 to 1000 characters</p>
-      <textarea id="comments" name="comments" aria-describedby="comment-instructions comments-error char-count" minlength="10" maxlength="1000" required></textarea>
-     
-
-      <input type="hidden" name="possible_bot" value="true">
-      <input type="hidden" id="form-errors" name="form-errors" value="">
-
-    <section id="error-area" aria-live="polite">
-        <p id="name-error" class="error"></p>
-        <p id="email-error" class="error"></p>
-        <p id="comments-error" class="error"></p>
-    </section>
-
-    <section id="info-area" hidden>
-      <p id="char-count"></p>
-    </section>
-
-
-
-      <button type="submit">Submit</button>
-    </form>
   </main>

@@ -11,3 +11,9 @@
 
 [build.processing.html]
   pretty_urls = false
+
+# The Film & Photography page moved into the Portfolio page, so old links land in the right section.
+[[redirects]]
+  from = "/film.html"
+  to = "/portfolio.html#film"
+  status = 301

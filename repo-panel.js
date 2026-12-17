@@ -23,35 +23,72 @@ class RepoPanel extends HTMLElement {
         this._repo = this.getAttribute("repo");   // e.g. "denisejwu/COGS123-trinketTrading"
         this.replaceChildren();                     // removes the no-JavaScript fallback
 
+        // Header: GitHub mark, title, and the repository's name
+        const head = document.createElement("div");
+        head.className = "repo-panel__head";
+        const icon = document.createElement("span");
+        icon.className = "repo-panel__icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.innerHTML = '<svg viewBox="0 0 16 16" width="22" height="22" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+        const titles = document.createElement("div");
+        titles.className = "repo-panel__titles";
         const heading = document.createElement("h2");
         heading.textContent = "Code on GitHub";
-        this.appendChild(heading);
+        const repoName = document.createElement("p");
+        repoName.className = "repo-panel__repo";
+        repoName.textContent = this._repo;
+        titles.append(heading, repoName);
+        head.append(icon, titles);
+        this.appendChild(head);
 
-        this._updatedEl = document.createElement("p");
-        this.appendChild(this._updatedEl);
+        // Facts: a label and a value for each, filled in by loadCommit()
+        const facts = document.createElement("dl");
+        facts.className = "repo-panel__facts";
+        this._updatedEl = this.addFact(facts, "Last updated");
+        this._messageEl = this.addFact(facts, "Latest commit");
+        this.appendChild(facts);
 
-        this._messageEl = document.createElement("p");
-        this.appendChild(this._messageEl);
-
+        // Actions: open the repository, or ask GitHub again
+        const actions = document.createElement("div");
+        actions.className = "repo-panel__actions";
         const link = document.createElement("a");
+        link.className = "repo-panel__link";
         link.href = `https://github.com/${this._repo}`;
-        link.textContent = "View the code on GitHub";
         link.target = "_blank";
-        this.appendChild(link);
+        link.rel = "noopener";
+        const arrow = document.createElement("span");
+        arrow.className = "arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "→";
+        link.append("View the code on GitHub ", arrow);
 
         this._button = document.createElement("button");
         this._button.type = "button";
         this._button.textContent = "Check for updates";
-        this.appendChild(this._button);
 
         // role="status" makes screen readers announce loading, success, and error messages
         this._statusEl = document.createElement("p");
+        this._statusEl.className = "repo-panel__status";
         this._statusEl.setAttribute("role", "status");
-        this.appendChild(this._statusEl);
+
+        actions.append(link, this._button, this._statusEl);
+        this.appendChild(actions);
         this._button.addEventListener("click", () => this.loadCommit());
 
         // Start in the right state if the page already set compact before this ran
         this._messageEl.hidden = this.hasAttribute("compact");
+    }
+
+    // Adds one label/value row to the list and returns the row, so its value can be filled in later
+    addFact(list, label){
+        const row = document.createElement("div");
+        const term = document.createElement("dt");
+        term.textContent = label;
+        const value = document.createElement("dd");
+        value.textContent = "—";   // until GitHub answers
+        row.append(term, value);
+        list.appendChild(row);
+        return row;
     }
 
     async loadCommit(){
@@ -75,11 +112,11 @@ class RepoPanel extends HTMLElement {
             }
 
             const date = new Date(latest.commit.author.date);
-            this._updatedEl.textContent = "Last updated: " + date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+            this._updatedEl.querySelector("dd").textContent = date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
             // Show only the first line, since commit messages can have a longer body
             const firstLine = latest.commit.message.split("\n")[0];
-            this._messageEl.textContent = "Latest commit: " + firstLine;
+            this._messageEl.querySelector("dd").textContent = firstLine;
 
             // The time makes each update different, so screen readers announce it again
             this._statusEl.textContent = "Checked at " + new Date().toLocaleTimeString();
@@ -133,6 +170,7 @@ if (toggle && panel) {
         currentMode = "compact";
     }
     applyMode(currentMode);
+    panel.querySelector(".repo-panel__head").appendChild(toggle);   // sits in the panel's top corner
     toggle.hidden = false;   // the button only works with JavaScript, so it starts hidden in the HTML
 
     toggle.addEventListener("click", function(){

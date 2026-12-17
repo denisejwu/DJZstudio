@@ -7,33 +7,70 @@ pagination:
 permalink: "project-{{ project.slug }}.html"
 eleventyComputed:
   title: "{{ project.title }} | DJZ Studios"
+  description: "{{ project.summary }}"
 styles:
+  - work.css
   - project.css
   - repo-panel.css
 scripts:
+  - work.js
   - repo-panel.js
 ---
-<main>
-  <p><a href="portfolio.html">← All projects</a></p>
-  <h1>{{ project.title }}</h1>
-  <p>{{ project.type }} | {{ project.when }}</p>
+{% from "macros.njk" import media, divider %}
+<main id="main" class="case" style="--c1: {{ project.palette[0] }}; --c2: {{ project.palette[1] }}; --c3: {{ project.palette[2] }};">
+  <div class="wrap case__wrap">
+    <p class="back"><a href="portfolio.html#tech"><span aria-hidden="true">←</span> All projects</a></p>
 
-  <section>
-    <h2>Overview</h2>
-    <p>{{ project.summary }}</p>
-  </section>
+    <header class="case__head">
+      <p class="slate">{{ project.type }} · {{ project.when }}</p>
+      <h1>{{ project.title }}</h1>
+      <p class="case__summary">{{ project.summary }}</p>
+      <div class="case__meta">
+        <ul class="tags" aria-label="Tags" style="--tone: {{ project.palette[0] }};">
+          {% for tag in project.tags %}<li class="tag">{{ tag }}</li>{% endfor %}
+        </ul>
+        <p class="slate status" data-status="{{ project.status }}">{{ project.status }}</p>
+      </div>
+    </header>
 
-  <section>
-    <h2>What I did</h2>
-    <ul>
-      {% for item in project.details %}
-      <li>{{ item }} </li>
-      {% endfor %}
-    </ul>
-  </section>
+    {#- A project with "youtube" (a video id) shows its video here instead of the cover;
+        the cover still appears on its card -#}
+    {% if project.youtube %}
+    <div class="case__video">
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ project.youtube }}"
+        title="{{ project.title }} (video)"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+    {% else %}
+    <div class="case__cover">
+      {% if project.cover %}
+        <img src="{{ project.cover }}" alt="">
+      {% else %}
+        <span class="case-art" aria-hidden="true">
+          <span class="case-art__bar"></span>
+          <span class="case-art__bar case-art__bar--short"></span>
+          <span class="case-art__mark">{{ project.title | first }}</span>
+        </span>
+      {% endif %}
+    </div>
+    {% endif %}
 
-  {% if project.repo %}
-    <section>
+    {{ divider("tech", "") }}
+
+    <section class="case__section" aria-labelledby="did-title">
+      <h2 id="did-title">What I did</h2>
+      <ul class="case__list">
+        {% for item in project.details %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    {{ media(project) }}
+
+    {% if project.repo %}
+    <section class="case__section">
       <button type="button" id="details-toggle" hidden>Hide commit message</button>
       <repo-panel repo="{{ project.repo }}">
         <h2>Code on GitHub</h2>
@@ -41,4 +78,5 @@ scripts:
       </repo-panel>
     </section>
     {% endif %}
+  </div>
 </main>

@@ -1,3 +1,11 @@
-<footer>
-    <p>&copy; 2026 DJZ Studios</p>
+{% from "macros.njk" import socialIcon %}
+<footer class="site-footer">
+    <p class="slate">Film · Photography · Tech</p>
+    <!-- One icon per link in _data/social.json that has a url -->
+    <ul class="footer-social" aria-label="Find me online">
+        {%- for key, link in social %}{% if link.url %}
+        <li><a href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.name }}" title="{{ link.name }}">{{ socialIcon(key) }}</a></li>
+        {%- endif %}{% endfor %}
+    </ul>
+    <p>&copy; 2026 DJZ Studios · <a href="mailto:dwumendez@ucsd.edu">dwumendez@ucsd.edu</a></p>
 </footer>

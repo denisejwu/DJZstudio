@@ -2,34 +2,95 @@
 permalink: about.html
 layout: layouts/base.njk
 title: About | DJZ Studios
+description: What DJZ Studios is, and who runs it.
 styles:
   - about.css
 ---
-   
-    <main>
-        <section class="about-me">
-            
-            <h1>About Me</h1>
-            <img src="images/headshot.jpg" alt="Denise Wu Mendez smiling in front of a white wooden wall" width="300" height="311">
-            <h2>Denise Wu Mendez</h2>
-            <p>UX/Product Designer &amp; Front-End Developer | Computer Science, UC San Diego | Graduating June 2027</p>
-            <p>
-                <label for="degree-progress">Degree progress:</label>
-                <progress id="degree-progress" value="3" max="4">3 of 4 years</progress>
-            </p>
+
+    <main id="main" class="about">
+
+        <!-- About me -->
+        <section class="me wrap" aria-label="About me">
+            <div class="me__card">
+                <img src="images/headshot.jpg" alt="Denise Wu Mendez smiling in front of a white wooden wall" width="600" height="621">
+                <p class="me__name">Denise Wu Mendez</p>
+                <ul class="soft-tags">
+                    <li>Product designer</li>
+                    <li>Visual storyteller</li>
+                    <li>Creative technologist</li>
+                </ul>
+                <p class="me__role">UX/Product Designer &amp; Front-End Developer · Computer Science, UC San Diego · Graduating June 2027</p>
+                <p class="me__progress">
+                    <label for="degree-progress">Degree progress</label>
+                    <progress id="degree-progress" value="3" max="4">3 of 4 years</progress>
+                </p>
+            </div>
+
+            <div class="me__text">
+                <p class="slate">About me</p>
+                <h1>Behind a camera as much as in a code editor.</h1>
+                <p>I'm a Computer Science student at UC San Diego, graduating in June 2027. I work where design meets code: I research what people need, prototype in Figma, and then build it in JavaScript and TypeScript.</p>
+                <p>This fall I designed and built <a href="project-mivo.html">MIVO</a>, an app that helps student dance organizations communicate, and worked with a team of seven on <a href="project-superblast.html">SuperBlast</a>, an educational math game for elementary students. On another team, I did user research for <a href="project-trinity.html">Trinity</a>, a social app, and turned what we learned into design recommendations.</p>
+                <p>Outside of code, I tell stories with a camera and with music. I produced and filmed a concept video for Half Past 10 Dance Club, acted in and helped film the short film <cite>Ink</cite>, and composed the music for the short film <cite>Hollow</cite>. I also photograph graduation portraits and events as an independent photographer.</p>
+                <p>What I'm actually good at is figuring out how to make something happen with whatever's available: a borrowed light, a free afternoon, a first draft of a feature. That's the thread through all of it.</p>
+            </div>
         </section>
 
-        <section class="bio">
-            <section class="bio-text">
-                <h2>Bio</h2>
-                <p>I'm a Computer Science student at UC San Diego, graduating in June 2027. I work where design meets code: I research what people need, prototype in Figma, and then build it in JavaScript and TypeScript.</p>
-                <p>Right now I'm designing and building MIVO, an app that helps student dance organizations communicate, and working with a team of seven on SuperBlast, an educational math game for elementary students. On another team, I'm doing user research for a social app and turning what we learn into design recommendations.</p>
-                <p>Outside of code, I tell stories with a camera and with music. I produced and filmed a concept video for Half Past 10 Dance Club, acted in and helped film the short film <cite>Ink</cite>, and composed the music for the short film <cite>Hollow</cite>. I also photograph graduation portraits and events as an independent photographer.</p>
+        <!-- About DJZ: on the same dark teal as the header, the way the official logo will look -->
+        <section class="studio wrap" aria-labelledby="studio-title">
+            <div class="studio__box">
+                <div class="studio__mark">
+                    <img src="images/djz-logo.png" alt="DJZ Studios logo: a gold monogram with a camera aperture in the D, a film strip through the J, and circuit traces in the Z" width="620" height="251">
+                    <p class="slate">Founded 2026 · San Diego</p>
+                </div>
+                <div class="studio__text">
+                    <p class="slate">About DJZ</p>
+                    <h2 id="studio-title">What DJZ Studios is for.</h2>
+                    <p>DJZ Studios is the name I put on my own work: where the film, the photography, the design, and the code stop being separate hobbies and start being one practice. Right now it's me. The point of naming it was to hold the work to a standard, and to give it somewhere to grow.</p>
 
+                    <!-- Each craft stands alone; the dashed line is an optional connection between them -->
+                    <ul class="rail">
+                        <li style="--tone: var(--film);"><b>Film</b> concept · shoot · edit</li>
+                        <li style="--tone: var(--photo);"><b>Photography</b> portraits · events</li>
+                        <li style="--tone: var(--gold);"><b>Design</b> research · UI · Figma</li>
+                        <li style="--tone: var(--teal);"><b>Code</b> front end · back end</li>
+                    </ul>
+                    <p class="rail__note">Each stands on its own — connected when a project calls for it.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience: built from _data/experience.json, newest first. "current": true marks a role I'm in now. -->
+        <section class="experience wrap" aria-labelledby="experience-title">
+            <div class="section-head">
+                <p class="slate">Experience</p>
+                <h2 id="experience-title">Where I've worked.</h2>
+            </div>
+            <ol class="timeline">
+                {% for job in experience %}
+                <li class="timeline__item{% if job.current %} is-current{% endif %}">
+                    <p class="slate">{{ job.when }}{% if job.current %} <span class="status" data-status="In progress">Current</span>{% endif %}</p>
+                    <h3>{{ job.role }}</h3>
+                    <p class="timeline__org">{{ job.org }}{% if job.type %} · {{ job.type }}{% endif %}{% if job.location %} · {{ job.location }}{% endif %}</p>
+                    {% if job.points and job.points.length %}
+                    <ul>
+                        {% for point in job.points %}<li>{{ point }}</li>{% endfor %}
+                    </ul>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ol>
+        </section>
+
+        <!-- The details -->
+        <section class="details wrap" aria-label="Education and skills">
+            <article class="detail-card">
                 <h3>Education</h3>
-                <p><strong>University of California, San Diego</strong>, B.S. Computer Science, expected June 2027</p>
-                <p>Relevant coursework: Data Structures &amp; Algorithms, Software Engineering (CSE 110), Human-Computer Interaction, Database Systems</p>
+                <p><strong>University of California, San Diego</strong><br>B.S. Computer Science, expected June 2027</p>
+                <p class="muted">Relevant coursework: Data Structures &amp; Algorithms, Software Engineering (CSE 110), Human-Computer Interaction, Database Systems</p>
+            </article>
 
+            <article class="detail-card">
                 <h3>Skills</h3>
                 <ul>
                     <li><strong>Programming languages:</strong> JavaScript, TypeScript, Python, Java, C, C++, HTML, CSS, Assembly</li>
@@ -38,14 +99,16 @@ styles:
                     <li><strong>Creative:</strong> Adobe Photoshop, Adobe Lightroom, Canva</li>
                     <li><strong>Spoken languages:</strong> English, Spanish, Mandarin</li>
                 </ul>
+            </article>
 
-                <h3>Leadership &amp; Creative Experience</h3>
-                <ul>
-                    <li><strong>Concept Video Producer</strong>, Half Past 10 Dance Club (Litto Media), Jan. – July 2026. Led a quarter-long concept video from initial concept through final delivery, and served as videographer, managing lighting and sound on set.</li>
-                    <li><strong>Independent Photographer</strong>, June 2026 – Present. Photograph graduation portraits and events, from shoot planning through editing in Lightroom and Photoshop.</li>
-                </ul>
+        </section>
 
-                <p>See my <a href="portfolio.html">projects</a> and <a href="film.html">film and photography</a>, or <a href="form-with-js.html">get in touch</a>.</p>
-            </section>
+        <section class="cta wrap" aria-labelledby="cta-title">
+            <h2 id="cta-title">Let's talk.</h2>
+            <p>If any of that overlaps with what you're building, I'd rather hear about it early.</p>
+            <p class="cta__actions">
+                <a class="btn btn--primary" href="form-with-js.html">Start a conversation <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn btn--outline" href="portfolio.html">See the work</a>
+            </p>
         </section>
     </main>

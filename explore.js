@@ -12,6 +12,8 @@ const resultView = document.querySelector("#results-view");
 const resultHeading = resultView.querySelector("h2");
 const detailView = document.querySelector("#detail-view");
 const detailTitle = document.querySelector("#detail-title");
+const detailArt = document.querySelector("#detail-art");
+const detailTags = document.querySelector("#detail-tags");
 const detailMeta = document.querySelector("#detail-meta");
 const detailSummary = document.querySelector("#detail-summary");
 const detailList = document.querySelector("#detail-list");
@@ -77,25 +79,7 @@ async function searchKeyword(keyword) {
     resultHeading.textContent = `Results for "${data.inputs.keyword}"`;
     resultsList.replaceChildren();   // clear the old cards
     for (const project of matchingProjects) {
-      const article = document.createElement("article");
-      const h3 = document.createElement("h3");
-      h3.textContent = project.title;
-      const p = document.createElement("p");
-      p.textContent = project.summary;
-      const moreInfo = document.createElement("a");
-      moreInfo.className = "more-info";
-      moreInfo.href = `explore.html?project=${encodeURIComponent(project.slug)}`;
-      moreInfo.textContent = "More info";
-      moreInfo.setAttribute("aria-label", `More info about ${project.title}`);
-      // Open the detail view without reloading the page
-      moreInfo.addEventListener("click", function (event) {
-        event.preventDefault();
-        goTo(moreInfo.href);
-      });
-      article.appendChild(h3);
-      article.appendChild(p);
-      article.appendChild(moreInfo);
-      resultsList.appendChild(article);
+      resultsList.appendChild(buildCard(project));
     }
     statusDiv.textContent = `Found results for "${data.inputs.keyword}"`;
   } catch (error) {
@@ -104,6 +88,106 @@ async function searchKeyword(keyword) {
   } finally {
     searchButton.disabled = false;
   }
+}
+
+// ---------- Building the cards ----------
+// These build the same markup as the caseCard macro in _includes/macros.njk,
+// so a search result looks exactly like the cards on the Portfolio page (styles in work.css).
+
+// One result card. The title link covers the whole card and opens the detail view.
+function buildCard(project) {
+  const article = document.createElement("article");
+  article.className = "case-card";
+  setColors(article, project);
+
+  const art = document.createElement("div");
+  art.className = "case-card__art";
+  art.appendChild(buildArt(project));
+
+  const body = document.createElement("div");
+  body.className = "case-card__body";
+
+  const tags = document.createElement("ul");
+  tags.className = "tags";
+  tags.setAttribute("aria-label", "Tags");
+  fillTags(tags, project);
+
+  const h3 = document.createElement("h3");
+  h3.className = "case-card__title";
+  const link = document.createElement("a");
+  link.href = `explore.html?project=${encodeURIComponent(project.slug)}`;
+  link.textContent = project.title;
+  // Open the detail view without reloading the page
+  link.addEventListener("click", function (event) {
+    event.preventDefault();
+    goTo(link.href);
+  });
+  h3.appendChild(link);
+
+  const summary = document.createElement("p");
+  summary.textContent = project.summary;
+
+  const foot = document.createElement("p");
+  foot.className = "case-card__foot";
+  const status = document.createElement("span");
+  status.className = "slate status";
+  status.dataset.status = project.status;
+  status.textContent = project.status;
+  const go = document.createElement("span");
+  go.className = "case-card__go";
+  go.setAttribute("aria-hidden", "true");   // the title link already says where the card goes
+  const arrow = document.createElement("span");
+  arrow.className = "arrow";
+  arrow.textContent = "→";
+  go.append("More info ", arrow);
+  foot.append(status, go);
+
+  body.append(tags, h3, summary, foot);
+  article.append(art, body);
+  return article;
+}
+
+// The picture panel: the cover image, or a panel drawn in the project's colors
+function buildArt(project) {
+  if (project.cover) {
+    const img = document.createElement("img");
+    img.src = project.cover;
+    img.alt = "";
+    img.loading = "lazy";
+    return img;
+  }
+  const art = document.createElement("span");
+  art.className = "case-art";
+  art.setAttribute("aria-hidden", "true");
+  for (const name of ["case-art__bar", "case-art__bar case-art__bar--short"]) {
+    const bar = document.createElement("span");
+    bar.className = name;
+    art.appendChild(bar);
+  }
+  const mark = document.createElement("span");
+  mark.className = "case-art__mark";
+  mark.textContent = project.title.charAt(0);
+  art.appendChild(mark);
+  return art;
+}
+
+// One tag per item in the project's "tags" list
+function fillTags(list, project) {
+  list.replaceChildren();
+  for (const tag of project.tags || []) {
+    const li = document.createElement("li");
+    li.className = "tag";
+    li.textContent = tag;
+    list.appendChild(li);
+  }
+}
+
+// The project's three colors from "palette" in _data/projects.json
+function setColors(element, project) {
+  const palette = project.palette || ["#1F4C4C", "#008080", "#F8F4E3"];
+  palette.slice(0, 3).forEach(function (color, index) {
+    element.style.setProperty(`--c${index + 1}`, color);
+  });
 }
 
 // Downloads the project list that Eleventy publishes at projects.json
@@ -129,9 +213,12 @@ async function showProject(slug) {
       return;
     }
 
+    setColors(detailView, project);
+    detailArt.replaceChildren(buildArt(project));
     detailTitle.textContent = project.title;
-    detailMeta.textContent = `${project.type} | ${project.when}`;
+    detailMeta.textContent = `${project.type} · ${project.when} · ${project.status}`;
     detailSummary.textContent = project.summary;
+    fillTags(detailTags, project);
     detailList.replaceChildren();
     for (const item of project.details) {
       const li = document.createElement("li");

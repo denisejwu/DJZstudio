@@ -4,8 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ title }}</title>
+  {% if description %}<meta name="description" content="{{ description }}">{% endif %}
+  <meta name="theme-color" content="#1F4C4C">
   <link rel="icon" href="images/favicon.png">
   <link rel="stylesheet" href="main.css">
+  {#- Runs before the page draws, so a saved dark theme doesn't flash light first. theme.js does the rest. -#}
+  <script>try{if(localStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";}}catch(e){}</script>
   {% for sheet in styles %}
   <link rel="stylesheet" href="{{ sheet }}">
   {% endfor %}
@@ -15,6 +19,7 @@
   {% endfor %}
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   {% include "header.njk" %}
   {{ content | safe }}
   {% include "footer.njk" %}

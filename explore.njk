@@ -3,45 +3,54 @@ permalink: explore.html
 layout: layouts/base.njk
 title: Project Search | DJZ Studios
 styles:
-  - portfolio.css
+  - work.css
   - explore.css
 scripts:
   - explore.js
 ---
-<main>
-  <h1>Project Search</h1>
-
-  <section id="search">
+<main id="main" class="search-page">
+  <header class="search-head">
+    <p class="slate">Portfolio</p>
+    <h1>Project Search</h1>
     <p>Search my projects by keyword, such as "UX", "game", or "research". You can also <a href="portfolio.html">browse all projects</a>.</p>
 
     <noscript>
       <p>Search needs JavaScript. <a href="portfolio.html">Browse all projects</a> instead.</p>
     </noscript>
 
-    <form id="search-form">
-      <label for="keyword">Keyword</label>
-      <input type="search" id="keyword" name="keyword" autocomplete="off">
+    <!-- Same search bar as the Portfolio page (styles in main.css) -->
+    <form id="search-form" class="search-bar" role="search">
+      <label class="visually-hidden" for="keyword">Keyword</label>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" id="keyword" name="keyword" autocomplete="off" placeholder="Search my projects, like “UX” or “game”">
       <button type="submit">Search</button>
     </form>
 
     <!-- Loading, error, and validation messages -->
     <p id="status" role="status"></p>
-  </section>
+  </header>
 
-  <!-- View 1: search results. URL: explore.html?keyword=... -->
+  <!-- View 1: search results. URL: explore.html?keyword=...
+       explore.js builds one case-study card per match, the same card as the Portfolio page. -->
   <section id="results-view" hidden>
     <h2 id="results-heading">Results</h2>
-    <!-- JavaScript adds one <article> per matching project here -->
-    <div id="results-list" class="grid"></div>
+    <div id="results-list" class="case-grid"></div>
   </section>
 
   <!-- View 2: one project's details. URL: explore.html?project=... -->
   <section id="detail-view" hidden>
-    <a id="back-link" href="explore.html">← Back to results</a>
-    <h2 id="detail-title"></h2>
-    <p id="detail-meta"></p>
-    <p id="detail-summary"></p>
-    <ul id="detail-list"></ul>
-    <a id="detail-link" href="portfolio.html">See the full project page</a>
+    <a id="back-link" href="explore.html"><span aria-hidden="true">←</span> Back to results</a>
+    <article class="detail">
+      <div class="detail__art case-card__art" id="detail-art"></div>
+      <div class="detail__body">
+        <p id="detail-meta" class="slate"></p>
+        <h2 id="detail-title"></h2>
+        <p id="detail-summary"></p>
+        <ul id="detail-tags" class="tags" aria-label="Tags"></ul>
+        <h3>What I did</h3>
+        <ul id="detail-list"></ul>
+        <a id="detail-link" class="btn btn--primary" href="portfolio.html">Read the full case study <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </article>
   </section>
 </main>
