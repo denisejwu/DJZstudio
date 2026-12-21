@@ -105,5 +105,41 @@
     "cover": "",
     "gallery": [],
     "updates": []
+  },
+  {
+    "slug": "learning-design",
+    "title": "Learning Design",
+    "type": "Design Study",
+    "when": "Fall 2026 – Present",
+    "status": "In progress",
+    "tags": [
+      "Typography",
+      "Visual Design",
+      "HTML & CSS"
+    ],
+    "palette": [
+      "#008080",
+      "#E1C89A",
+      "#F8F4E3"
+    ],
+    "repo": "denisejwu/LearningDesign",
+    "summary": "A design journal site where I'm teaching myself typography, one lesson at a time.",
+    "details": [
+      "Built the basic layout for a typography learning site in HTML and CSS",
+      "Planned six lessons: anatomy of type, type classification, hierarchy, spacing, alignment and line length, and pairing typefaces",
+      "Set up a type specimen that shows every text size the site uses"
+    ],
+    "cover": "",
+    "gallery": [],
+    "updates": [
+      {
+        "date": "2026-11-07",
+        "text": "Started the project. First step: learning typography."
+      },
+      {
+        "date": "2026-11-15",
+        "text": "Built the basic layout: a lessons grid, a type specimen, and a notes section."
+      }
+    ]
   }
 ]

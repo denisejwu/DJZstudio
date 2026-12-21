@@ -3,12 +3,11 @@
   command = "npm run build"
   publish = "_site"
 
-# Serve the pages exactly as Eleventy builds them.
+# Serve the pages as Eleventy builds them.
 # Netlify's "Pretty URLs" post-processing rewrote links like portfolio.html to /portfolio,
-# so the deployed pages no longer matched a build of this repository.
-[build.processing]
-  skip_processing = true
-
+# so the deployed pages no longer matched a build of this repository. Turning off just that
+# step (instead of all post-processing) leaves Netlify's form detection on, which the
+# contact form needs: Netlify finds the form while it processes the deploy.
 [build.processing.html]
   pretty_urls = false
 

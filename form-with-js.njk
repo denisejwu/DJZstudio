@@ -39,10 +39,17 @@ scripts:
       </section>
     </div>
 
-    <!-- Right: the message form. form.js checks each field and counts the characters left. -->
+    <!-- Right: the message form. form.js checks each field, counts the characters left, and sends it.
+         Netlify Forms collects the messages (data-netlify): they show up in the Netlify dashboard under
+         Forms, and Netlify can email each one. Without JavaScript the form still posts, then lands on thanks.html. -->
     <section class="message" aria-labelledby="message-title">
       <h2 id="message-title">Send me a message</h2>
-      <form action="https://httpbin.org/post" method="post">
+      <form name="contact" action="/thanks.html" method="post" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact">
+        <!-- A trap for spam bots: people never see this field, so anything typed in it gets the message rejected -->
+        <p hidden>
+          <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+        </p>
         <div class="field">
           <label for="name">Name <span class="field__req">(required)</span></label>
           <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" minlength="1" maxlength="100" required>
@@ -65,16 +72,25 @@ scripts:
           </div>
         </div>
 
-        <input type="hidden" name="possible_bot" value="true">
-        <input type="hidden" id="form-errors" name="form-errors" value="">
-
         <div id="error-area" aria-live="polite">
           <p id="name-error" class="error"></p>
           <p id="email-error" class="error"></p>
           <p id="comments-error" class="error"></p>
         </div>
 
+        <!-- form.js says here if a message couldn't be sent -->
+        <p id="send-status" role="status"></p>
         <button type="submit" class="btn btn--primary">Send message</button>
       </form>
+
+      <!-- form.js shows this in place of the form once the message is sent -->
+      <div class="sent" id="sent" tabindex="-1" hidden>
+        <span class="sent__badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3 class="sent__title">Message sent!</h3>
+        <p>Thanks, <span id="sent-name"></span>. Your message is on its way to me, and I'll get back to you at <span id="sent-email"></span>.</p>
+        <button type="button" class="btn btn--outline" id="send-another">Send another message</button>
+      </div>
     </section>
   </main>

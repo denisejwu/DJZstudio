@@ -5,15 +5,21 @@ title: Portfolio | DJZ Studios
 description: Every project by Denise Wu Mendez in one place — tech case studies, photography, and film.
 styles:
   - work.css
+  - stickers.css
   - portfolio.css
 scripts:
   - work.js
 ---
-{% from "macros.njk" import caseCard, filmFrame, photoPlate, divider, socialIcon %}
+{% from "macros.njk" import caseCard, filmFrame, photoPlate, divider, socialIcon, stickerArt %}
 
   <main id="main" class="portfolio">
     <!-- Everything I've made, all in one place. -->
     <header class="page-head wrap">
+      <!-- Stickers, just for personality (stickers.css + portfolio.css) -->
+      <span class="sticker sticker--seal" aria-hidden="true">{{ stickerArt("seal") }}</span>
+      <span class="sticker sticker--heart" aria-hidden="true">{{ stickerArt("heart") }}</span>
+      <span class="sticker sticker--star" aria-hidden="true">{{ stickerArt("star") }}</span>
+      <span class="sticker sticker--sparkle" aria-hidden="true">{{ stickerArt("sparkle") }}</span>
       <p class="slate">Portfolio</p>
       <h1>The work.</h1>
       <p>Every project, all together. Each craft stands on its own, and they connect when a project calls for it.</p>
@@ -39,7 +45,8 @@ scripts:
     <section class="room wrap" id="tech" aria-labelledby="tech-title">
       <div class="section-head">
         <p class="slate">01 — Tech</p>
-        <h2 id="tech-title">Case studies.</h2>
+        <h2 id="tech-title">Case studies.
+          <span class="title-stickers" aria-hidden="true"><span class="sticker">{{ stickerArt("code") }}</span><span class="sticker sticker--small">{{ stickerArt("sparkle") }}</span></span></h2>
         <p>UX research and Figma prototypes through to front-end and back-end code. Open a card for the full case study.</p>
       </div>
       <div class="case-grid">
@@ -54,7 +61,8 @@ scripts:
     <section class="room wrap" id="photography" aria-labelledby="photo-title">
       <div class="section-head">
         <p class="slate">02 — Photography</p>
-        <h2 id="photo-title">The gallery.</h2>
+        <h2 id="photo-title">The gallery.
+          <span class="title-stickers" aria-hidden="true"><span class="sticker">{{ stickerArt("snapshot") }}</span><span class="sticker sticker--small">{{ stickerArt("heart") }}</span></span></h2>
         <p>Portrait work, planned around the light and finished in Lightroom and Photoshop. Click a photo to see it large.</p>
       </div>
 
@@ -87,7 +95,8 @@ scripts:
     <section class="room" id="film" aria-labelledby="film-title">
       <div class="section-head wrap">
         <p class="slate">03 — Film</p>
-        <h2 id="film-title">The strip.</h2>
+        <h2 id="film-title">The strip.
+          <span class="title-stickers" aria-hidden="true"><span class="sticker">{{ stickerArt("clapper") }}</span><span class="sticker sticker--small">{{ stickerArt("reel") }}</span></span></h2>
         <p>Concept to final cut: concept development, locations, camera, lighting, sound, and music.
           <span class="for-hover">Hover a frame for the detail, click to open the project.</span>
           <span class="for-touch">Swipe the strip, then tap a frame to open the project.</span></p>

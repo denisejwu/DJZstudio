@@ -34,4 +34,20 @@ export default function (eleventyConfig){
         }
         return [...updates].sort((a, b) => b.date.localeCompare(a.date));
     });
+
+    // The pictures the Home polaroid cycles through when you click the camera sticker:
+    // the first picture (my headshot), then every photo in the gallery, in order.
+    // Each photo's polaroid caption is its "polaroid" text if it has one, otherwise its first filter's name.
+    eleventyConfig.addFilter("polaroidPhotos", function (photography, first){
+        const filterTitles = {};
+        for (const filter of photography.filters || []){
+            filterTitles[filter.slug] = filter.title;
+        }
+        const photos = (photography.photos || []).map(photo => ({
+            src: photo.src,
+            alt: photo.alt,
+            caption: photo.polaroid || (filterTitles[(photo.tags || [])[0]] || "a photo I took").toLowerCase()
+        }));
+        return [first, ...photos];
+    });
 }

@@ -9,8 +9,6 @@ const infoArea = document.getElementById("info-area");
 const charCount = document.getElementById("char-count");
 const warningAt = 50;
 
-const form_errors=[];
-
 
 function getErrorMessage(field, fieldName) {
     if(field.validity.valueMissing) {
@@ -41,13 +39,8 @@ function setupField(field, fieldName, errorElement) {
         checkField(field, fieldName, errorElement);
     });
     field.addEventListener("invalid", function() {
-        const message = checkField(field, fieldName, errorElement);
-        const error = {
-        field: fieldName,    // the variable, no quotes → "Name", "Email", or "Comments"
-        message: message     // the variable from the line above
-        };
-        form_errors.push(error);
-    }); 
+        checkField(field, fieldName, errorElement);
+    });
     field.addEventListener("input", function() {
         if(errorElement.textContent !==  "") {
             checkField(field, fieldName, errorElement);
@@ -91,11 +84,51 @@ commentsField.addEventListener("input", function(){
 
 updateCharCount();
 
-const form = document.querySelector("form");
-const formErrorsField = document.getElementById("form-errors");
-form.addEventListener("submit", function(){
-    formErrorsField.value = JSON.stringify(form_errors);
+// ---------- Sending the message ----------
+// Netlify Forms takes the message (see the form tag in form-with-js.njk). Sending it here, instead of
+// letting the page reload, means the visitor stays on the page and sees "Message sent!" right away.
+const form = document.querySelector("form[name='contact']");
+const sendButton = form.querySelector("button[type='submit']");
+const sendStatus = document.getElementById("send-status");
+const sent = document.getElementById("sent");
 
+form.addEventListener("submit", async function(event){
+    // The browser only gets here once every field is valid, so this message is ready to go
+    event.preventDefault();
+    sendButton.disabled = true;
+    sendButton.textContent = "Sending…";
+    sendStatus.textContent = "";
+
+    try{
+        const response = await fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(new FormData(form)).toString()
+        });
+        if(!response.ok){
+            throw new Error("The form service answered " + response.status);
+        }
+
+        document.getElementById("sent-name").textContent = nameField.value.trim();
+        document.getElementById("sent-email").textContent = emailField.value.trim();
+        form.reset();
+        updateCharCount();
+        form.hidden = true;
+        sent.hidden = false;
+        sent.focus();   // screen readers read the confirmation, and keyboard users land on it
+    }catch(error){
+        // Keep everything they typed, so they can try again
+        sendStatus.textContent = "Your message didn't send. Check your connection and try again, or email me at dwumendez@ucsd.edu.";
+    }finally{
+        sendButton.disabled = false;
+        sendButton.textContent = "Send message";
+    }
+});
+
+document.getElementById("send-another").addEventListener("click", function(){
+    sent.hidden = true;
+    form.hidden = false;
+    nameField.focus();
 });
 
 

@@ -101,6 +101,32 @@ function setUpCrafts(){
         });
     });
 
+    // ----- 3D tilt -----
+    // The chosen card leans toward the pointer, and the glare follows it (mouse and trackpad only).
+    // The card's spot is measured from the row, which never tilts, so the math stays steady.
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    cards.forEach(card => {
+        card.addEventListener("pointermove", function(event){
+            if(card.dataset.pos !== "front" || reduceMotion.matches || !finePointer.matches){
+                return;
+            }
+            const row = stack.getBoundingClientRect();
+            const x = (event.clientX - row.left - row.width / 3) / (row.width / 3);   // 0 at the card's left edge, 1 at its right
+            const y = (event.clientY - row.top) / card.offsetHeight;                  // 0 at the top, 1 at the bottom
+            card.classList.add("is-tilting");
+            card.style.setProperty("--ry", `${((x - 0.5) * 18).toFixed(2)}deg`);
+            card.style.setProperty("--rx", `${((0.5 - y) * 14).toFixed(2)}deg`);
+            card.style.setProperty("--mx", `${Math.round(x * 100)}%`);
+            card.style.setProperty("--my", `${Math.round(y * 100)}%`);
+        });
+        card.addEventListener("pointerleave", function(){
+            card.classList.remove("is-tilting");
+            for(const name of ["--rx", "--ry", "--mx", "--my"]){
+                card.style.removeProperty(name);
+            }
+        });
+    });
+
     // Hovering or focusing the cards holds the row still
     stack.addEventListener("pointerenter", () => { holding = true; });
     stack.addEventListener("pointerleave", () => { holding = false; });
@@ -122,3 +148,86 @@ function setUpCrafts(){
 }
 
 setUpCrafts();
+
+// ---------- The camera sticker ----------
+// Clicking the camera "takes a photo": a quick flash over the polaroid, then it develops the next
+// picture. The pictures are the headshot followed by every photo in _data/photography.json
+// (index.njk writes them into #snap-photos), so new gallery photos join the rotation on their own.
+function setUpCamera(){
+    const camera = document.querySelector(".sticker--camera");
+    const photo = document.querySelector("#snap-photo");
+    const caption = document.querySelector(".polaroid figcaption");
+    const flash = document.querySelector(".polaroid__flash");
+    const status = document.querySelector("#snap-status");
+    const list = document.querySelector("#snap-photos");
+    if(!camera || !photo || !list){
+        return;
+    }
+
+    let photos = [];
+    try{
+        photos = JSON.parse(list.textContent);
+    }catch(error){
+        return;   // no list, no camera
+    }
+    if(photos.length < 2){
+        return;
+    }
+
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let index = 0;
+    let loading = false;
+
+    camera.addEventListener("click", async function(){
+        if(loading){
+            return;
+        }
+        loading = true;
+        index = (index + 1) % photos.length;
+        const next = photos[index];
+
+        try{
+            // Load the picture before the flash, so the polaroid never shows an empty frame.
+            // Wait at most a second: on a slow connection the camera still answers the click.
+            const preload = new Image();
+            preload.src = next.src;
+            await Promise.race([
+                preload.decode().catch(() => {}),   // if it can't decode early, the browser still loads it below
+                wait(1000)
+            ]);
+
+            if(!calm.matches){
+                replay(camera, "is-snapping");
+                replay(flash, "is-flashing");
+                await wait(110);   // swap at the brightest moment
+            }
+            photo.src = next.src;
+            photo.alt = next.alt;
+            caption.textContent = next.caption;
+            if(!calm.matches){
+                replay(photo, "is-developing");
+            }
+            status.textContent = `Photo ${index + 1} of ${photos.length}: ${next.alt}`;
+        }finally{
+            loading = false;   // never leave the camera stuck, even if something above fails
+        }
+    });
+
+    camera.hidden = false;   // the camera only works with JavaScript, so it starts hidden
+}
+
+function wait(ms){
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+// Restarts a CSS animation by removing its class and adding it back
+function replay(element, className){
+    if(!element){
+        return;
+    }
+    element.classList.remove(className);
+    void element.offsetWidth;   // makes the browser notice the class was removed
+    element.classList.add(className);
+}
+
+setUpCamera();

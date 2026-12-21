@@ -1,0 +1,25 @@
+---
+permalink: thanks.html
+layout: layouts/base.njk
+title: Message sent | DJZ Studios
+description: Thanks for your message.
+styles:
+  - form-with-js.css
+---
+  <!-- Where the contact form lands when it's sent without JavaScript (the form's action).
+       With JavaScript, form.js shows the same message on the contact page instead. -->
+  <main id="main" class="thanks">
+    <section class="message">
+      <div class="sent">
+        <span class="sent__badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h1 class="sent__title">Message sent!</h1>
+        <p>Thanks for reaching out. Your message is on its way to me, and I'll get back to you soon.</p>
+        <p class="thanks__actions">
+          <a class="btn btn--primary" href="portfolio.html">See the work</a>
+          <a class="btn btn--outline" href="index.html">Back to home</a>
+        </p>
+      </div>
+    </section>
+  </main>

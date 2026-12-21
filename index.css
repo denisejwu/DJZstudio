@@ -42,8 +42,8 @@
     align-items: center;
     gap: var(--space-lg) var(--space-xl);
 }
-.hero__me > div{
-    flex: 1 1 16rem;
+.hero__me > div:not(.snap){
+    flex: 1 1 16rem;   /* the text column takes the room beside the polaroid */
 }
 .polaroid{
     flex: none;
@@ -59,9 +59,15 @@
     rotate: 1deg;
     scale: 1.04;
 }
+.polaroid__photo{
+    position: relative;
+    display: block;
+    overflow: hidden;
+}
 .polaroid img{
     aspect-ratio: 1;
     object-fit: cover;
+    object-position: 50% 30%;   /* keeps faces in frame when a tall photo is cropped square */
 }
 .polaroid figcaption{
     padding: 0.35rem 0 0.5rem;
@@ -70,6 +76,103 @@
     text-align: center;
     color: var(--text-color);   /* the polaroid stays white in both themes, so its text stays dark */
 }
+
+/* ---------- Stickers around the polaroid ----------
+   The sticker look and the bobbing are shared, in stickers.css; this places them.
+   The camera is a button: home.js flashes the polaroid and develops the next photo. */
+.snap{
+    position: relative;
+    flex: none;
+    margin: 1.25rem 2rem 1.25rem 1.75rem;   /* room for the stickers that hang off the edges */
+}
+.sticker--camera{
+    --size: 3.75rem;
+    --tilt: 12deg;
+    --bob: 3.6s;
+    top: -1.6rem;
+    right: -2.1rem;
+    z-index: 3;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: scale .2s var(--ease);
+}
+.sticker--camera:hover{
+    scale: 1.12;
+}
+.sticker--camera:focus-visible{
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+.sticker--sparkle{
+    --size: 2.4rem;
+    --tilt: -10deg;
+    --bob: 4.4s;
+    --delay: -1.2s;
+    top: -1.35rem;
+    left: -1.5rem;
+}
+.sticker--heart{
+    --size: 1.9rem;
+    --tilt: -16deg;
+    --bob: 3.9s;
+    --delay: -2.4s;
+    top: 42%;
+    left: -1.7rem;
+}
+.sticker--clapper{
+    --size: 2.9rem;
+    --tilt: -12deg;
+    --bob: 4.8s;
+    --delay: -0.6s;
+    bottom: -0.9rem;
+    left: -1.5rem;
+}
+.sticker--code{
+    --size: 2.7rem;
+    --tilt: 9deg;
+    --bob: 4.2s;
+    --delay: -3s;
+    bottom: 0.4rem;
+    right: -1.9rem;
+}
+@media (prefers-reduced-motion: no-preference){
+    .sticker--camera:hover{
+        animation-play-state: paused;   /* holds still so it's easy to click */
+    }
+    /* The click: the camera squishes, the polaroid flashes, then the new photo develops */
+    .sticker--camera.is-snapping svg{
+        animation: snap-press .35s var(--ease);
+    }
+    .polaroid__flash.is-flashing{
+        animation: snap-flash .7s ease-out;
+    }
+    #snap-photo.is-developing{
+        animation: snap-develop 2.2s ease-out;
+    }
+}
+@keyframes snap-press{
+    40%{ scale: .86; }
+    100%{ scale: 1; }
+}
+/* A soft white flash over the photo only, never the whole screen */
+.polaroid__flash{
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+}
+@keyframes snap-flash{
+    0%{ opacity: 0; }
+    12%{ opacity: .95; }
+    100%{ opacity: 0; }
+}
+/* Like a real polaroid: starts pale and washed out, then the color comes in */
+@keyframes snap-develop{
+    0%{ filter: sepia(.6) saturate(.15) brightness(1.75) contrast(.5) blur(1.5px); }
+    100%{ filter: none; }
+}
+
 .hero__sub{
     margin: 0 0 var(--space-lg);
 }
@@ -90,42 +193,151 @@
 .crafts__label{
     margin: 0;
 }
-/* Every card sits in the middle column, and data-pos slides it most of a card's width left or right,
-   so the cards are all the same size and overlap a little at the edges.
-   home.js moves data-pos as the row turns; the chosen card is always in the middle, on top. */
+/* Every card sits in the middle column, and data-pos slides it most of a card's width left or right.
+   The row is 3D: the side cards turn to face the middle and sit further back, like a fanned-out deck.
+   home.js moves data-pos as the row turns; the chosen card is always in the middle, in front. */
 .crafts__stack{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     width: min(100%, 31rem);
+    perspective: 1100px;
+    transform-style: preserve-3d;
 }
 .craft{
+    position: relative;
     grid-area: 1 / 2;
     display: grid;
     grid-template-rows: auto 1fr auto auto;
     justify-items: start;
     min-width: 0;
     aspect-ratio: 3 / 4;
-    padding: clamp(0.6rem, 3cqi, 1.1rem);
+    padding: clamp(0.7rem, 3.4cqi, 1.15rem);
     border-radius: var(--radius-lg);
-    background: linear-gradient(160deg, color-mix(in srgb, var(--tone), white 10%), color-mix(in srgb, var(--tone), black 20%));
+    background:
+        radial-gradient(120% 65% at 50% 0%, color-mix(in srgb, var(--tone), white 20%), transparent 70%),
+        linear-gradient(165deg, color-mix(in srgb, var(--tone), white 6%), color-mix(in srgb, var(--tone), black 32%));
     color: var(--cream);
     text-decoration: none;
-    box-shadow: var(--shadow-md);
+    /* a lit top edge and a darker bottom edge give the card some thickness */
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / .18),
+        inset 0 -3px 0 rgb(0 0 0 / .22),
+        var(--shadow-md);
+    transform-style: preserve-3d;
     transition: transform .7s var(--ease), opacity .45s var(--ease), filter .5s var(--ease), box-shadow .3s;
 }
+.craft > :not(.craft__art, .craft__shine){
+    position: relative;   /* above the art layer */
+}
+
+/* The art layer: a motif for each craft, clipped to the card's rounded corners */
+.craft__art{
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+}
+.craft__art::before,
+.craft__art::after{
+    content: "";
+    position: absolute;
+}
+/* Film: a strip of film running across the card, sprocket holes and all */
+.craft--film .craft__art::before{
+    left: -20%;
+    right: -20%;
+    top: 50%;
+    height: 32%;
+    translate: 0 -50%;
+    rotate: -9deg;
+    --holes: repeating-linear-gradient(90deg, rgb(248 244 227 / .5) 0 7px, transparent 7px 15px);
+    background:
+        var(--holes) left 0 top 6px / 100% 5px no-repeat,
+        var(--holes) left 0 bottom 6px / 100% 5px no-repeat,
+        rgb(25 8 8 / .42);
+}
+/* Tech: a blueprint grid that fades out toward the edges, and three window dots like a browser */
+.craft--tech .craft__art::before{
+    inset: 0;
+    background:
+        linear-gradient(rgb(225 200 154 / .16) 1px, transparent 1px) 0 0 / 14px 14px,
+        linear-gradient(90deg, rgb(225 200 154 / .16) 1px, transparent 1px) 0 0 / 14px 14px;
+    mask-image: radial-gradient(circle at 50% 45%, #000 15%, transparent 72%);
+}
+.craft--tech .craft__art::after{
+    top: clamp(0.85rem, 3.8cqi, 1.3rem);
+    right: clamp(0.7rem, 3.4cqi, 1.15rem);
+    width: 1.9rem;
+    height: 0.5rem;
+    background: radial-gradient(circle, var(--gold) 0 0.19rem, transparent 0.21rem) 0 0 / 0.63rem 0.5rem repeat-x;
+    opacity: .75;
+}
+/* Photography: rule-of-thirds lines, and viewfinder corners around the emblem */
+.craft--photo .craft__art::before{
+    inset: 0;
+    --line: rgb(248 244 227 / .14);
+    background:
+        linear-gradient(90deg, transparent calc(33.3% - 1px), var(--line) 0 33.3%, transparent 0 calc(66.6% - 1px), var(--line) 0 66.6%, transparent 0),
+        linear-gradient(transparent calc(33.3% - 1px), var(--line) 0 33.3%, transparent 0 calc(66.6% - 1px), var(--line) 0 66.6%, transparent 0);
+}
+.craft--photo .craft__art::after{
+    left: 50%;
+    top: 47%;
+    width: 62%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    --c: rgb(225 200 154 / .85);
+    --l: 0.85rem;
+    background:
+        linear-gradient(var(--c), var(--c)) left top / var(--l) 2px,
+        linear-gradient(var(--c), var(--c)) left top / 2px var(--l),
+        linear-gradient(var(--c), var(--c)) right top / var(--l) 2px,
+        linear-gradient(var(--c), var(--c)) right top / 2px var(--l),
+        linear-gradient(var(--c), var(--c)) left bottom / var(--l) 2px,
+        linear-gradient(var(--c), var(--c)) left bottom / 2px var(--l),
+        linear-gradient(var(--c), var(--c)) right bottom / var(--l) 2px,
+        linear-gradient(var(--c), var(--c)) right bottom / 2px var(--l);
+    background-repeat: no-repeat;
+}
+
 .craft__no{
     font-size: clamp(0.6875rem, 2cqi, 0.8125rem);
-    color: color-mix(in srgb, var(--cream) 75%, transparent);
+    color: var(--gold);
 }
-.craft__icon{
+/* The emblem sits in a gold-ringed medallion (like the dividers on the Portfolio page) that floats above the card */
+.craft__medal{
     align-self: center;
     justify-self: center;
-    width: clamp(2.25rem, 11cqi, 3.75rem);
-    height: clamp(2.25rem, 11cqi, 3.75rem);
+    display: grid;
+    place-items: center;
+    width: clamp(3.1rem, 15cqi, 4.6rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--tone), white 16%), color-mix(in srgb, var(--tone), black 38%));
+    box-shadow:
+        0 0 0 1.5px var(--gold),
+        0 0 0 5px color-mix(in srgb, var(--tone), black 35%),
+        0 0 0 6px color-mix(in srgb, var(--gold) 55%, transparent),
+        0 10px 18px rgb(0 0 0 / .35);
+    transition: transform .6s var(--ease);
+}
+.craft__icon{
+    width: 56%;
+    height: 56%;
 }
 .craft__name{
     font-size: clamp(0.95rem, 4.4cqi, 1.4rem);
     line-height: 1.15;
+}
+/* a short gold rule over the name */
+.craft__name::before{
+    content: "";
+    display: block;
+    width: 1.4rem;
+    height: 2px;
+    margin-bottom: 0.4rem;
+    background: var(--gold);
+    opacity: .8;
 }
 .craft__count{
     font-size: clamp(0.6875rem, 2cqi, 0.8125rem);
@@ -133,24 +345,71 @@
     text-transform: uppercase;
     color: color-mix(in srgb, var(--cream) 80%, transparent);
 }
-/* 93%: the cards overlap by a sliver, never enough to cover the words */
+
+/* Glare: a soft light that follows the pointer (home.js sets --mx and --my), plus a gold sheen
+   that sweeps across once each time a card comes to the front */
+.craft__shine{
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--mx, 25%) var(--my, 8%), rgb(255 255 255 / .2), transparent 55%);
+    opacity: 0;
+    transition: opacity .4s;
+}
+.craft__shine::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 38%, rgb(225 200 154 / .3) 50%, transparent 62%) 130% 0 / 250% 100% no-repeat;
+}
+.craft[data-pos="front"] .craft__shine{
+    opacity: 1;
+}
+
+/* Where each card sits. 97%: the turned cards tuck just behind the front one, never enough to cover the words.
+   All three use the same list of steps, so a card glides smoothly from one spot to the next. */
 .craft[data-pos="left"]{
-    transform: translateX(-93%);
+    transform: translateX(-97%) translateZ(-70px) rotateY(28deg) rotateX(0deg);
 }
 .craft[data-pos="right"]{
-    transform: translateX(93%);
+    transform: translateX(97%) translateZ(-70px) rotateY(-28deg) rotateX(0deg);
 }
-/* The side cards sit behind and are a little quieter; the chosen one is on top with a gold edge */
+.craft[data-pos="front"]{
+    transform: translateX(0) translateZ(0) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
+}
+/* The side cards are a little quieter; the chosen one has a gold edge and its medallion lifts off the card */
 .craft:not([data-pos="front"]){
     z-index: 1;
-    filter: saturate(.7) brightness(.9);
+    filter: saturate(.7) brightness(.85);
 }
 .craft:not([data-pos="front"]):hover{
-    filter: none;
+    filter: saturate(.9) brightness(.95);
 }
 .craft[data-pos="front"]{
     z-index: 2;
-    box-shadow: var(--shadow-lg), inset 0 0 0 2px var(--gold);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / .18),
+        inset 0 -3px 0 rgb(0 0 0 / .22),
+        inset 0 0 0 2px var(--gold),
+        var(--shadow-lg);
+}
+.craft[data-pos="front"] .craft__medal{
+    transform: translateZ(36px);
+}
+/* While the pointer tilts the card, follow it closely instead of easing slowly */
+.craft.is-tilting{
+    transition: transform .12s linear, opacity .45s var(--ease), filter .5s var(--ease), box-shadow .3s;
+}
+@media (prefers-reduced-motion: no-preference){
+    .craft[data-pos="front"] .craft__shine::after{
+        animation: craft-sheen 1.3s var(--ease) .25s;
+    }
+}
+@keyframes craft-sheen{
+    from{ background-position: 130% 0; }
+    to{ background-position: -30% 0; }
 }
 /* A card moving from one end of the row to the other fades out on the way, so it never slides over the others */
 .craft[data-wrap]{

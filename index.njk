@@ -4,12 +4,13 @@ title: Home | DJZ Studios
 description: Denise Wu Mendez — film, photography, and tech under one studio name.
 styles:
   - work.css
+  - stickers.css
   - index.css
 scripts:
   - work.js
   - home.js
 ---
-{% from "macros.njk" import caseCard, filmFrame, photoPlate, craftIcon %}
+{% from "macros.njk" import caseCard, filmFrame, photoPlate, craftIcon, stickerArt %}
 
   <main id="main" class="home">
 
@@ -21,11 +22,29 @@ scripts:
         <p class="hero__line">Hire me for one craft — or for the handoff between them.</p>
 
         <div class="hero__me">
-          <!-- My photo as a polaroid (the "cute icon" spot) -->
-          <figure class="polaroid">
-            <img src="images/headshot.jpg" alt="Denise Wu Mendez smiling in front of a white wooden wall" width="600" height="621">
-            <figcaption>hi, I'm Denise!</figcaption>
-          </figure>
+          <!-- My photo as a polaroid with stickers around it. The camera sticker "takes a photo":
+               a flash, then the polaroid develops the next picture (home.js). The others are decoration for now. -->
+          <div class="snap">
+            <figure class="polaroid">
+              <span class="polaroid__photo">
+                <img id="snap-photo" src="images/headshot.jpg" alt="Denise Wu Mendez smiling in front of a white wooden wall" width="600" height="621">
+                <span class="polaroid__flash" aria-hidden="true"></span>
+              </span>
+              <figcaption>hi, I'm Denise!</figcaption>
+            </figure>
+
+            <span class="sticker sticker--sparkle" aria-hidden="true">{{ stickerArt("sparkle") }}</span>
+            <span class="sticker sticker--heart" aria-hidden="true">{{ stickerArt("heart") }}</span>
+            <span class="sticker sticker--clapper" aria-hidden="true">{{ stickerArt("clapper") }}</span>
+            <span class="sticker sticker--code" aria-hidden="true">{{ stickerArt("code") }}</span>
+            <!-- Only works with JavaScript, so it starts hidden -->
+            <button type="button" class="sticker sticker--camera" aria-controls="snap-photo" aria-label="Snap a photo" title="Snap a photo" hidden>{{ stickerArt("camera") }}</button>
+
+            <!-- Tells screen reader users which photo is showing after each snap -->
+            <p class="visually-hidden" id="snap-status" aria-live="polite"></p>
+            <!-- The pictures to cycle through: the headshot, then every photo in _data/photography.json -->
+            <script type="application/json" id="snap-photos">{{ photography | polaroidPhotos({ "src": "images/headshot.jpg", "alt": "Denise Wu Mendez smiling in front of a white wooden wall", "caption": "hi, I'm Denise!" }) | dump | safe }}</script>
+          </div>
           <div>
             <p class="hero__sub">I'm a Computer Science student at UC San Diego, graduating June 2027. I research, design, and build web apps, and I tell stories with a camera.</p>
             <p class="hero__actions">
@@ -41,23 +60,29 @@ scripts:
       <div class="crafts">
         <p class="slate crafts__label" id="crafts-label">Pick a craft</p>
         <div class="crafts__stack">
-          <a class="craft" id="tab-film" href="#panel-film" data-pos="left" style="--tone: var(--film);">
+          <a class="craft craft--film" id="tab-film" href="#panel-film" data-pos="left" style="--tone: var(--film);">
+            <span class="craft__art" aria-hidden="true"></span>
             <span class="craft__no slate" aria-hidden="true">01</span>
-            {{ craftIcon("film", "craft__icon") }}
+            <span class="craft__medal">{{ craftIcon("film", "craft__icon") }}</span>
             <span class="craft__name">Film</span>
             <span class="craft__count">{{ films.length }} films</span>
+            <span class="craft__shine" aria-hidden="true"></span>
           </a>
-          <a class="craft" id="tab-tech" href="#panel-tech" data-pos="front" style="--tone: var(--tech);">
+          <a class="craft craft--tech" id="tab-tech" href="#panel-tech" data-pos="front" style="--tone: var(--tech);">
+            <span class="craft__art" aria-hidden="true"></span>
             <span class="craft__no slate" aria-hidden="true">02</span>
-            {{ craftIcon("tech", "craft__icon") }}
+            <span class="craft__medal">{{ craftIcon("tech", "craft__icon") }}</span>
             <span class="craft__name">Tech</span>
             <span class="craft__count">{{ projects.length }} projects</span>
+            <span class="craft__shine" aria-hidden="true"></span>
           </a>
-          <a class="craft" id="tab-photo" href="#panel-photo" data-pos="right" style="--tone: var(--photo);">
+          <a class="craft craft--photo" id="tab-photo" href="#panel-photo" data-pos="right" style="--tone: var(--photo);">
+            <span class="craft__art" aria-hidden="true"></span>
             <span class="craft__no slate" aria-hidden="true">03</span>
-            {{ craftIcon("photo", "craft__icon") }}
+            <span class="craft__medal">{{ craftIcon("photo", "craft__icon") }}</span>
             <span class="craft__name">Photography</span>
             <span class="craft__count">{{ photography.photos.length }} photos</span>
+            <span class="craft__shine" aria-hidden="true"></span>
           </a>
         </div>
         <button type="button" class="crafts__pause btn btn--small btn--outline" hidden>Pause rotation</button>

@@ -1,0 +1,35 @@
+/* ---------- Stickers ----------
+   The art comes from the stickerArt macro in _includes/macros.njk.
+   Each page places its own stickers (index.css around the polaroid, portfolio.css around the headings).
+   Every sticker floats on its own rhythm (--bob, --delay) around its own tilt (--tilt). */
+.sticker{
+    position: absolute;
+    z-index: 2;
+    display: block;
+    width: var(--size, 2.75rem);
+    height: var(--size, 2.75rem);
+    padding: 0;
+    border: 0;
+    background: none;
+    rotate: var(--tilt, 0deg);
+    pointer-events: none;   /* decoration never blocks a click; the camera turns this back on */
+    /* a white die-cut edge and a soft shadow, like a real sticker */
+    filter:
+        drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+        drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+        drop-shadow(0 4px 5px rgb(58 36 8 / .28));
+}
+.sticker svg{
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+@media (prefers-reduced-motion: no-preference){
+    .sticker{
+        animation: sticker-bob var(--bob, 4s) ease-in-out var(--delay, 0s) infinite;
+    }
+}
+@keyframes sticker-bob{
+    0%, 100%{ translate: 0 0; rotate: var(--tilt, 0deg); }
+    50%{ translate: 0 -6px; rotate: calc(var(--tilt, 0deg) + 5deg); }
+}

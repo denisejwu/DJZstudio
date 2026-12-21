@@ -5,9 +5,9 @@ The portfolio of Denise Wu Mendez (DJZ Studios), a UC San Diego computer science
 | Field | Value |
 |-------|-------|
 | Repository URL | https://github.com/denisejwu/cse134b-hwk6 |
-| Website URL | https://cse134-hwk6.netlify.app/ |
-| Collection index | https://cse134-hwk6.netlify.app/portfolio.html |
-| Web Component page | https://cse134-hwk6.netlify.app/project-trinity.html |
+| Website URL | https://djzstudios.netlify.app/ |
+| Collection index | https://djzstudios.netlify.app/portfolio.html |
+| Web Component page | https://djzstudios.netlify.app/project-trinity.html |
 
 ## Build and preview instructions
 
@@ -81,6 +81,26 @@ Every piece of work lives in a data file in `_data/`. To add or change something
 
 **Add a photo:** add an entry to `photos` in `photography.json` with its `width` and `height` in pixels, and list the filters it belongs to in `tags`, for example `["graduation", "color"]`. Its `caption` is the description that slides up when you hover over the photo. To add a new filter button, such as Event Photography, add it to `filters` and use its `slug` in the photos' tags.
 
+**The polaroid camera on the home page:** clicking the camera sticker beside the polaroid flashes and develops the next photo. It shows your headshot first, then every photo in `photography.json`, so a new photo joins automatically. The handwritten caption under it is the photo's first filter (such as "beach portraits"); to write your own, add an optional `polaroid` field:
+
+```json
+"polaroid": "your caption here"
+```
+
+**Stickers:** every sticker is drawn by the `stickerArt` macro in `_includes/macros.njk` (camera, sparkle, heart, clapper, code, star, reel, snapshot, seal). The sticker look (white die-cut edge, shadow, bobbing) is shared in `stickers.css`; `index.css` places the ones around the polaroid and `portfolio.css` places the ones around the Portfolio headings. Only the camera does something; the rest are decoration for now. The camera is hidden until the script loads, because it only works with JavaScript. The seal uses an `id` for its circular text, so use it once per page.
+
+## Contact form messages
+
+The contact form sends through **Netlify Forms**, so messages arrive without a server or any extra code. After someone sends one, the form is replaced by "Message sent!" (without JavaScript, they land on `thanks.html` instead). If it can't send, the form keeps what they typed and says so.
+
+Netlify only picks up the form on the deployed site. To set it up once:
+
+1. In the Netlify dashboard, open the site, go to **Forms**, and select **Enable form detection**.
+2. Redeploy (push to `main`, or **Deploys > Trigger deploy**). A form named `contact` then shows up under **Forms**.
+3. To get each message by email: **Forms > Submission notifications > Add notification > Email notification**, and enter the address to send them to.
+
+Every message (name, email, comments) is listed under **Forms > contact**. A hidden `bot-field` catches spam bots: anything typed in it gets the message rejected. Don't add `skip_processing = true` back to `netlify.toml`; Netlify finds the form during that processing step.
+
 ## Rebuild checks
 
 ### Part 1: Shared layout
@@ -89,12 +109,12 @@ Every page uses the layout `_includes/layouts/base.njk`, which includes the shar
 
 To check it, change the text in `_includes/footer.njk` (for example, `&copy; 2026 DJZ Studios`) and run `npm run build`. The change appears on every page:
 
-- [Home](https://cse134-hwk6.netlify.app/)
-- [Portfolio](https://cse134-hwk6.netlify.app/portfolio.html)
-- [Film & Photography](https://cse134-hwk6.netlify.app/film.html)
-- [About](https://cse134-hwk6.netlify.app/about.html)
-- [Contact](https://cse134-hwk6.netlify.app/form-with-js.html)
-- Every project page: [MIVO](https://cse134-hwk6.netlify.app/project-mivo.html), [SuperBlast](https://cse134-hwk6.netlify.app/project-superblast.html), [Trinity](https://cse134-hwk6.netlify.app/project-trinity.html), [DJZ Studios Portfolio Website](https://cse134-hwk6.netlify.app/project-portfolio-website.html)
+- [Home](https://djzstudios.netlify.app/)
+- [Portfolio](https://djzstudios.netlify.app/portfolio.html)
+- [Film & Photography](https://djzstudios.netlify.app/film.html)
+- [About](https://djzstudios.netlify.app/about.html)
+- [Contact](https://djzstudios.netlify.app/form-with-js.html)
+- Every project page: [MIVO](https://djzstudios.netlify.app/project-mivo.html), [SuperBlast](https://djzstudios.netlify.app/project-superblast.html), [Trinity](https://djzstudios.netlify.app/project-trinity.html), [DJZ Studios Portfolio Website](https://djzstudios.netlify.app/project-portfolio-website.html)
 
 ### Part 2: Collection
 
@@ -102,8 +122,8 @@ The collection source is `_data/projects.json`. `portfolio.njk` loops through it
 
 To check it, I added the **Trinity** entry by editing only `projects.json`, without changing any template. After running `npm run build`, Trinity appeared as a new card on the index, and its detail page was generated:
 
-- Index: [portfolio.html](https://cse134-hwk6.netlify.app/portfolio.html)
-- New detail page: [project-trinity.html](https://cse134-hwk6.netlify.app/project-trinity.html)
+- Index: [portfolio.html](https://djzstudios.netlify.app/portfolio.html)
+- New detail page: [project-trinity.html](https://djzstudios.netlify.app/project-trinity.html)
 
 To repeat the check, add an object to `projects.json` with `slug`, `title`, `type`, `when`, `summary`, and `details` (a list of strings), plus `repo` (`"owner/name"`) if the project has code on GitHub, then rebuild.
 
@@ -113,7 +133,7 @@ To repeat the check, add an object to `projects.json` with `slug`, `title`, `typ
 
 This site is for recruiters and hiring managers who only have a few minutes to look at my work and decide whether I have the skills and potential to join their team. One task a visitor comes to do is look through my projects to judge what I can do, and then check my actual code.
 
-Starting at the [homepage](https://cse134-hwk6.netlify.app/), the visitor clicks **View my projects** to open the [portfolio page](https://cse134-hwk6.netlify.app/portfolio.html). There, they click **More information** on a project, such as Trinity, to open its [detail page](https://cse134-hwk6.netlify.app/project-trinity.html), where they can read what I did on the project and follow a link to the code on GitHub.
+Starting at the [homepage](https://djzstudios.netlify.app/), the visitor clicks **View my projects** to open the [portfolio page](https://djzstudios.netlify.app/portfolio.html). There, they click **More information** on a project, such as Trinity, to open its [detail page](https://djzstudios.netlify.app/project-trinity.html), where they can read what I did on the project and follow a link to the code on GitHub.
 
 The `<repo-panel>` component is on the project detail pages, but only for projects that have a GitHub repository (the `{% if project.repo %}` check in `project.njk`). MIVO doesn't have one because it's a Figma design, not code. The panel shows when the code was last updated and the latest commit message, with a link to the code. This helps a recruiter see that the project is real and still being worked on, and lets them go straight to the code to see how I use GitHub.
 
@@ -137,7 +157,7 @@ The **Hide commit message** button above the panel hides or shows the commit mes
 
 ### 2. Testing and Failure Recovery
 
-I tested the component on the deployed [Trinity project page](https://cse134-hwk6.netlify.app/project-trinity.html). To block the request, I opened DevTools, went to the **Network** tab, and changed **No throttling** to **Offline**. To turn JavaScript off, I used **Disable JavaScript** from the DevTools command menu (Ctrl+Shift+P).
+I tested the component on the deployed [Trinity project page](https://djzstudios.netlify.app/project-trinity.html). To block the request, I opened DevTools, went to the **Network** tab, and changed **No throttling** to **Offline**. To turn JavaScript off, I used **Disable JavaScript** from the DevTools command menu (Ctrl+Shift+P).
 
 **When the request succeeded:** The panel first said "Checking GitHub for updates..." and then showed "Last updated:" with the date of the newest commit, "Latest commit:" with its message, and "Checked at" with the time. This is handled by the `try` block in `loadCommit()` in `repo-panel.js`. It fetches the newest commit, checks that the response is OK, and writes the date and message into the panel.
 
@@ -216,9 +236,9 @@ I gave an AI assistant the `loadCommit()` method from `repo-panel.js` with the a
 
 ## Extra credit
 
-**Project Search, a single-page app:** https://cse134-hwk6.netlify.app/explore.html
+**Project Search, a single-page app:** https://djzstudios.netlify.app/explore.html
 
-A visitor searches my projects by keyword, opens one project's details, and can share either view by URL, such as [explore.html?keyword=ux](https://cse134-hwk6.netlify.app/explore.html?keyword=ux) or [explore.html?project=trinity](https://cse134-hwk6.netlify.app/explore.html?project=trinity). All the code is in `explore.js`, and the page is `explore.njk`.
+A visitor searches my projects by keyword, opens one project's details, and can share either view by URL, such as [explore.html?keyword=ux](https://djzstudios.netlify.app/explore.html?keyword=ux) or [explore.html?project=trinity](https://djzstudios.netlify.app/explore.html?project=trinity). All the code is in `explore.js`, and the page is `explore.njk`.
 
 - **Submit handler:** `searchForm.addEventListener("submit", ...)`. It calls `event.preventDefault()`, reads and trims the keyword, requires at least 2 letters, and then calls `goTo()` to put the keyword in the URL and run the search.
 - **Method, headers, and body:** `searchKeyword()` calls `fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ inputs: { keyword } }) })`, where `ENDPOINT` is `https://api.oq-134b.site/validate-inputs`. It checks `response.ok` and that `data.inputs.keyword` is a string. If anything fails, the status says "Error fetching data. Please try again later." and the Search button is turned back on in `finally`, so the visitor can retry.

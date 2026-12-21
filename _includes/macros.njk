@@ -173,3 +173,71 @@
 </svg>
 {%- endif -%}
 {% endmacro %}
+
+{#
+  Sticker artwork for the Home hero: "camera", "sparkle", "clapper", "code", "heart".
+  Drawn in the site palette; the sticker look (white die-cut edge, shadow, bobbing) is in index.css.
+#}
+{% macro stickerArt(name) %}
+<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+{%- if name == "camera" %}
+  <rect x="22" y="11" width="20" height="10" rx="3" fill="#5A3E2B"/>
+  <rect x="5" y="17" width="54" height="37" rx="9" fill="#6D1F1F"/>
+  <rect x="5" y="29" width="54" height="5" fill="#5A3E2B" opacity=".5"/>
+  <circle cx="32" cy="36" r="13.5" fill="#E1C89A"/>
+  <circle cx="32" cy="36" r="9" fill="#1F4C4C"/>
+  <circle cx="35.5" cy="32.5" r="2.8" fill="#F8F4E3"/>
+  <rect x="10" y="21" width="9" height="5" rx="1.5" fill="#F8F4E3"/>
+  <circle cx="51" cy="23.5" r="2.5" fill="#E1C89A"/>
+{%- elif name == "sparkle" %}
+  <path d="M30 6c2 13 7 19 20 22-13 3-18 9-20 22-2-13-7-19-20-22 13-3 18-9 20-22z" fill="#E1C89A"/>
+  <path d="M50 40c.9 5 3 7.4 8 8.4-5 1-7.1 3.4-8 8.4-.9-5-3-7.4-8-8.4 5-1 7.1-3.4 8-8.4z" fill="#6D1F1F"/>
+{%- elif name == "clapper" %}
+  <rect x="8" y="24" width="48" height="32" rx="4" fill="#1F4C4C"/>
+  <rect x="14" y="32" width="22" height="3" rx="1.5" fill="#E1C89A"/>
+  <rect x="14" y="40" width="30" height="3" rx="1.5" fill="#F8F4E3" opacity=".7"/>
+  <rect x="14" y="47" width="16" height="3" rx="1.5" fill="#F8F4E3" opacity=".7"/>
+  <g transform="rotate(-12 10 22)">
+    <rect x="8" y="12" width="48" height="11" rx="2.5" fill="#F8F4E3"/>
+    <path d="M15 12h7l-6 11h-7zM29 12h7l-6 11h-7zM43 12h7l-6 11h-7z" fill="#1F4C4C"/>
+  </g>
+{%- elif name == "code" %}
+  <path d="M10 12h44a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H30l-10 9v-9H10a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="#008080"/>
+  <path d="M23 22l-7 7 7 7M41 22l7 7-7 7M35 20l-6 18" fill="none" stroke="#F8F4E3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+{%- elif name == "heart" %}
+  <path d="M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30z" fill="#6D1F1F"/>
+  <path d="M17 22a7 7 0 0 1 7-7" fill="none" stroke="#F8F4E3" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+{%- elif name == "star" %}
+  <path d="M32 6l6.5 17.1 18.2.9-14.2 11.4 4.8 17.6L32 43l-15.3 10 4.8-17.6L7.3 24l18.2-.9z" fill="#E1C89A" stroke="#E1C89A" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="27" cy="30" r="2.2" fill="#5A3E2B"/>
+  <circle cx="37" cy="30" r="2.2" fill="#5A3E2B"/>
+  <path d="M28.5 35.5q3.5 3.5 7 0" fill="none" stroke="#5A3E2B" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="23" cy="35" r="2.4" fill="#6D1F1F" opacity=".3"/>
+  <circle cx="41" cy="35" r="2.4" fill="#6D1F1F" opacity=".3"/>
+{%- elif name == "reel" %}
+  <rect x="28" y="47" width="34" height="11" rx="1.5" fill="#5A3E2B"/>
+  <path d="M33 49h3v2h-3zM41 49h3v2h-3zM49 49h3v2h-3zM57 49h3v2h-3zM33 54h3v2h-3zM41 54h3v2h-3zM49 54h3v2h-3zM57 54h3v2h-3z" fill="#F8F4E3" opacity=".8"/>
+  <circle cx="29" cy="29" r="24" fill="#6D1F1F"/>
+  <circle cx="29" cy="29" r="20" fill="none" stroke="#E1C89A" stroke-width="1.5" opacity=".6"/>
+  <g fill="#F8F4E3">
+    <circle cx="29" cy="16" r="5.5"/><circle cx="41.4" cy="25" r="5.5"/><circle cx="36.6" cy="39.5" r="5.5"/>
+    <circle cx="21.4" cy="39.5" r="5.5"/><circle cx="16.6" cy="25" r="5.5"/>
+  </g>
+  <circle cx="29" cy="29" r="3.5" fill="#E1C89A"/>
+{%- elif name == "snapshot" %}
+  <rect x="10" y="7" width="44" height="51" rx="3" fill="#FFFDF7"/>
+  <rect x="15" y="12" width="34" height="32" fill="#008080"/>
+  <circle cx="40" cy="21" r="5" fill="#E1C89A"/>
+  <path d="M15 44l11-14 8 8 6-5 9 9v2z" fill="#1F4C4C"/>
+  <path d="M32 54.5s-4.5-2.6-4.5-5.4a2.3 2.3 0 0 1 4.5-.8 2.3 2.3 0 0 1 4.5.8c0 2.8-4.5 5.4-4.5 5.4z" fill="#6D1F1F"/>
+{%- elif name == "seal" %}
+  <!-- the id is used once per page; the words go around the ring -->
+  <circle cx="32" cy="32" r="30" fill="#1F4C4C"/>
+  <circle cx="32" cy="32" r="27.5" fill="none" stroke="#E1C89A" stroke-width=".8"/>
+  <circle cx="32" cy="32" r="17.5" fill="none" stroke="#E1C89A" stroke-width=".8"/>
+  <path id="sticker-seal-ring" d="M32 32m-22.3 0a22.3 22.3 0 1 1 44.6 0a22.3 22.3 0 1 1-44.6 0" fill="none"/>
+  <text fill="#E1C89A" font-family="Palatino Linotype, Palatino, Book Antiqua, serif" font-size="5.6" letter-spacing=".9"><textPath href="#sticker-seal-ring">DJZ STUDIOS ✦ FILM · PHOTO · TECH ✦</textPath></text>
+  <text x="32" y="36.2" text-anchor="middle" fill="#F8F4E3" font-family="Palatino Linotype, Palatino, Book Antiqua, serif" font-size="11.5" font-weight="700">DJZ</text>
+{%- endif %}
+</svg>
+{% endmacro %}

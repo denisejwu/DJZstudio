@@ -190,3 +190,93 @@ textarea:user-invalid{
     border-radius: 4px;
     background: var(--error-bg);
 }
+
+/* "Your message didn't send": takes no space until form.js fills it */
+#send-status{
+    margin: 0;
+    color: var(--error-text);
+    font-weight: bold;
+}
+#send-status:not(:empty){
+    margin-bottom: var(--space-sm);
+    padding: 0.6rem 0.8rem;
+    border-left: 3px solid var(--error-text);
+    border-radius: 4px;
+    background: var(--error-bg);
+}
+form .btn:disabled{
+    opacity: .7;
+    cursor: progress;
+}
+
+/* ---------- "Message sent!": replaces the form once it's sent (and the thanks page uses it too) ---------- */
+.sent{
+    display: grid;
+    justify-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-lg) 0 var(--space-sm);
+    text-align: center;
+}
+.sent:focus{
+    outline: none;   /* focus moves here only so screen readers announce it; nothing to click */
+}
+/* A medallion like the dividers on the Portfolio page */
+.sent__badge{
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--teal-dark);
+    color: var(--gold);
+    box-shadow: 0 0 0 4px var(--surface), 0 0 0 5.5px var(--ornament);
+}
+.sent__title{
+    margin: var(--space-xs) 0 0;
+    font-size: 1.6rem;
+}
+.sent p{
+    max-width: 26rem;
+    margin: 0 0 var(--space-sm);
+    color: var(--muted-text);
+}
+.sent #sent-name,
+.sent #sent-email{
+    color: var(--heading);
+    overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference){
+    .sent:not([hidden]){
+        animation: sent-in .5s var(--ease);
+    }
+    .sent:not([hidden]) .sent__badge{
+        animation: sent-pop .6s var(--ease) .1s backwards;
+    }
+}
+@keyframes sent-in{
+    from{ opacity: 0; translate: 0 8px; }
+}
+@keyframes sent-pop{
+    0%{ scale: .4; opacity: 0; }
+    70%{ scale: 1.08; opacity: 1; }
+    100%{ scale: 1; }
+}
+
+/* The thanks page (after sending without JavaScript) */
+.thanks{
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: clamp(3rem, 8vw, 6rem) var(--gutter);
+}
+.thanks .message{
+    padding-top: var(--space-md);
+}
+.thanks .sent__title{
+    font-size: 2rem;
+}
+.thanks__actions{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+}
