@@ -93,18 +93,17 @@
 {% endmacro %}
 
 {#
-  The story's sections get sketchbook margins on wide screens: a doodle on one side, and, if the section
-  has a "note" (a short handwritten aside, like "6 sticky notes to agree on ONE trade"), the note on the other.
-  The sides alternate down the page. On smaller screens the note sits under the heading and the doodles hide.
+  Every story section gets a doodle: beside its heading on phones and small laptops, out in the margin on
+  wider screens. If the section has a "note" (a short handwritten aside, like "6 sticky notes to agree on ONE
+  trade"), it sits under the heading, or in the margin across from the doodle on wide screens. The sides alternate.
 #}
 {% macro story(item) %}
   {% set doodles = ["star", "lightbulb", "braces", "heart", "pencil", "sparkle", "plane", "coffee", "spiral", "cursor", "smiley", "squiggle"] %}
   {% for section in item.sections %}
   {% set noteSide = "right" if loop.index % 2 else "left" %}
   <section class="case__section" aria-labelledby="story-{{ loop.index }}">
-    <h2 id="story-{{ loop.index }}">{{ section.heading }}</h2>
+    <h2 id="story-{{ loop.index }}">{{ section.heading }}<span class="margin-doodle margin-doodle--{{ 'left' if noteSide == 'right' else 'right' }} margin-doodle--tone-{{ loop.index0 % 3 }}" aria-hidden="true">{{ doodle(doodles[(loop.index0 + item.slug.length) % doodles.length]) }}</span></h2>
     {% if section.note %}<p class="margin-note margin-note--{{ noteSide }}">{{ doodle("arrow", "margin-note__arrow") }}<span class="visually-hidden">Side note: </span>{{ section.note }}</p>{% endif %}
-    <span class="margin-doodle margin-doodle--{{ 'left' if noteSide == 'right' else 'right' }} margin-doodle--tone-{{ loop.index0 % 3 }}" aria-hidden="true">{{ doodle(doodles[(loop.index0 + item.slug.length) % doodles.length]) }}</span>
     {% for paragraph in section.body %}<p>{{ paragraph }}</p>{% endfor %}
     {{ storyPicture(section) }}
     {% if section.table %}{{ storyTable(section.table) }}{% endif %}

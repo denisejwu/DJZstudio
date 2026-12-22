@@ -553,7 +553,39 @@
 }
 
 /* ---------- Sketchbook margins: handwritten notes and doodles beside the story (macros.njk) ---------- */
-/* Small screens: the note sits under the heading, with a little arrow pointing at it; no doodles */
+/* Each section's doodle. Phones and small laptops: a little one at the end of the heading. */
+.margin-doodle{
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    margin-left: 0.4em;
+    vertical-align: -0.2em;
+    color: color-mix(in srgb, var(--c1, var(--teal)) 75%, transparent);
+    rotate: var(--tilt, -6deg);
+    pointer-events: none;
+}
+.margin-doodle .doodle{
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.margin-doodle--tone-1{
+    --tilt: 8deg;
+    color: var(--ornament);
+}
+.margin-doodle--tone-2{
+    --tilt: -3deg;
+    color: color-mix(in srgb, var(--burgundy) 65%, transparent);
+}
+/* Dark theme: the project colors are too dark on the dark page, so the doodles use the light accents */
+:root[data-theme="dark"] .margin-doodle--tone-0{
+    color: color-mix(in srgb, var(--gold) 70%, transparent);
+}
+:root[data-theme="dark"] .margin-doodle--tone-2{
+    color: color-mix(in srgb, var(--link) 70%, transparent);
+}
+
+/* The note: under the heading, in handwriting, with a little arrow pointing at it */
 .margin-note{
     position: relative;
     max-width: 30rem;
@@ -574,17 +606,32 @@
     scale: -1 1;   /* the arrow points right, at the note */
     color: var(--ornament);
 }
-.margin-doodle{
-    display: none;
-}
-/* Wide screens: the note and a doodle move out into the empty margins on either side of the column */
-@media (min-width: 78rem){
+
+/* From 1024px wide there's room beside the column: the doodle moves out into the margin */
+@media (min-width: 64rem){
     .case__section{
         --margin-top: 4.6rem;   /* level with the section's heading */
     }
     .divider + .case__section{
         --margin-top: 0.6rem;
     }
+    .margin-doodle{
+        position: absolute;
+        top: calc(var(--margin-top) - 0.4rem);
+        width: 3.75rem;
+        height: 3.75rem;
+        margin: 0;
+    }
+    .margin-doodle--left{
+        right: calc(100% + 1.75rem);
+    }
+    .margin-doodle--right{
+        left: calc(100% + 1.75rem);
+    }
+}
+
+/* From about 1250px wide the margins fit the notes too: the note goes to one side, a bigger doodle to the other */
+@media (min-width: 78rem){
     .margin-note{
         position: absolute;
         top: var(--margin-top);
@@ -617,35 +664,15 @@
         scale: -1 1;   /* points right, at the column */
     }
     .margin-doodle{
-        display: block;
-        position: absolute;
         top: calc(var(--margin-top) - 0.5rem);
         width: 4.75rem;
         height: 4.75rem;
-        color: color-mix(in srgb, var(--c1, var(--teal)) 70%, transparent);
-        rotate: var(--tilt, -6deg);
-        pointer-events: none;
     }
     .margin-doodle--left{
         right: calc(100% + 3.75rem);
     }
     .margin-doodle--right{
         left: calc(100% + 3.75rem);
-    }
-    .margin-doodle--tone-1{
-        --tilt: 8deg;
-        color: var(--ornament);
-    }
-    .margin-doodle--tone-2{
-        --tilt: -3deg;
-        color: color-mix(in srgb, var(--burgundy) 60%, transparent);
-    }
-    /* Dark theme: the project colors are too dark on the dark page, so the doodles use the light accents */
-    :root[data-theme="dark"] .margin-doodle--tone-0{
-        color: color-mix(in srgb, var(--gold) 60%, transparent);
-    }
-    :root[data-theme="dark"] .margin-doodle--tone-2{
-        color: color-mix(in srgb, var(--link) 60%, transparent);
     }
 }
 
