@@ -11,6 +11,12 @@
 [build.processing.html]
   pretty_urls = false
 
+# Trinity's real name is Tradity, so its page moved.
+[[redirects]]
+  from = "/project-trinity.html"
+  to = "/project-tradity.html"
+  status = 301
+
 # The Film & Photography page moved into the Portfolio page, so old links land in the right section.
 [[redirects]]
   from = "/film.html"

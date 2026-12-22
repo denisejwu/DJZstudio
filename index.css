@@ -194,14 +194,15 @@
     margin: 0;
 }
 /* Every card sits in the middle column, and data-pos slides it most of a card's width left or right.
-   The row is 3D: the side cards turn to face the middle and sit further back, like a fanned-out deck.
-   home.js moves data-pos as the row turns; the chosen card is always in the middle, in front. */
+   The cards stay flat in a row, facing forward; the side ones are a little smaller and tuck just behind the middle one.
+   home.js moves data-pos as the row turns; the chosen card is always in the middle, in front.
+   The row itself stays flat (no preserve-3d): if the side cards sat behind it in 3D,
+   the row would catch every click meant for them. */
 .crafts__stack{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     width: min(100%, 31rem);
     perspective: 1100px;
-    transform-style: preserve-3d;
 }
 .craft{
     position: relative;
@@ -368,16 +369,20 @@
     opacity: 1;
 }
 
-/* Where each card sits. 97%: the turned cards tuck just behind the front one, never enough to cover the words.
-   All three use the same list of steps, so a card glides smoothly from one spot to the next. */
+/* Where each card sits. 86%: the side cards overlap the front one slightly, never enough to cover their words.
+   All three use the same list of steps, so a card glides smoothly from one spot to the next
+   (the rotations are 0 on the sides; only the front card tilts, toward the pointer). */
 .craft[data-pos="left"]{
-    transform: translateX(-97%) translateZ(-70px) rotateY(28deg) rotateX(0deg);
+    transform: translateX(-86%) scale(.94) rotateY(0deg) rotateX(0deg);
 }
 .craft[data-pos="right"]{
-    transform: translateX(97%) translateZ(-70px) rotateY(-28deg) rotateX(0deg);
+    transform: translateX(86%) scale(.94) rotateY(0deg) rotateX(0deg);
 }
 .craft[data-pos="front"]{
-    transform: translateX(0) translateZ(0) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
+    transform: translateX(0) scale(1) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
+}
+.craft:not([data-pos="front"]){
+    cursor: pointer;
 }
 /* The side cards are a little quieter; the chosen one has a gold edge and its medallion lifts off the card */
 .craft:not([data-pos="front"]){
@@ -580,6 +585,9 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
+}
+.now-item__more{
+    margin: var(--space-xs) 0 0;
 }
 .now-item h3{
     margin: 0;

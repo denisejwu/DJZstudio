@@ -7,7 +7,7 @@ The portfolio of Denise Wu Mendez (DJZ Studios), a UC San Diego computer science
 | Repository URL | https://github.com/denisejwu/cse134b-hwk6 |
 | Website URL | https://djzstudios.netlify.app/ |
 | Collection index | https://djzstudios.netlify.app/portfolio.html |
-| Web Component page | https://djzstudios.netlify.app/project-trinity.html |
+| Web Component page | https://djzstudios.netlify.app/project-tradity.html |
 
 ## Build and preview instructions
 
@@ -41,7 +41,7 @@ Every piece of work lives in a data file in `_data/`. To add or change something
 "cover": "images/projects/mivo/cover.jpg"
 ```
 
-**Write up a project as a full case study.** Two optional fields turn a project page into a case study (MIVO and SuperBlast are full examples). `facts` is the quick-facts card under the title, with any labels you like. `sections` is the story: each section has a `heading` and any of, in this order, `body` (paragraphs), `table` (a small results table with `head`, `rows`, and an optional `foot` row such as averages), `points` (a diamond list), `steps` (numbered steps), and a picture. Each step has a `title` and any of `text` (a paragraph), `notes` (labeled lines such as "Why" and "What I changed"), and a picture. A picture is either `image` with `alt` and `caption` (add `"size": "tall"` to show a tall drawing smaller), or `images`, a row of pictures side by side for a before and after. Sections appear in order after "What I did", captions show under each picture, and pictures enlarge when clicked. Case study pictures go in `images/projects/<slug>/`:
+**Write up a project as a full case study.** Two optional fields turn a project page into a case study (MIVO and SuperBlast are full examples). `facts` is the quick-facts card under the title, with any labels you like. `sections` is the story: each section has a `heading` and any of, in this order, `body` (paragraphs), a picture, `table` (a small results table with `head`, `rows`, and an optional `foot` row such as averages), `points` (a diamond list), and `steps` (numbered steps). Each step has a `title` and any of `text` (a paragraph), `notes` (labeled lines such as "Why" and "What I changed"), and a picture. A picture is either `image` with `alt` and `caption` (add `"size": "tall"` to show a tall drawing smaller), or `images`, a row of pictures side by side for a before and after. Sections appear in order after "What I did", captions show under each picture, and pictures enlarge when clicked. Case study pictures go in `images/projects/<slug>/`. Two more optional fields: `links` adds buttons under the quick facts (the first one stands out), like `[{ "label": "Try the live prototype", "url": "https://..." }]`, and `galleryTitle` renames the Gallery heading. Two fields change the picture at the top of a project page (the cards keep using `cover`): `screens` shows three screenshots in a flat row, listed left, front, right, each with `src`, `alt` and `caption`. Clicking a side screen brings it to the front, and clicking the front one shows it large (MIVO and Tradity use this). `play` shows the cover with a "Play the game" button that opens the game's own page in a new tab, like `{ "url": "play/superblast/", "note": "Needs a keyboard." }`:
 
 ```json
 "facts": [
@@ -66,6 +66,8 @@ Every piece of work lives in a data file in `_data/`. To add or change something
   } }
 ]
 ```
+
+**Update the playable SuperBlast.** The game at `play/superblast/` is a finished build of our CSE 110 team's game, made from my copy of the repo (the `web-version` branch in `superblast-web`, next to this folder). That branch adds a web build: `npm run build:web` makes the `dist-web` folder, which saves progress in the browser (`src/api/browserServer.ts`) instead of on the Express server. To update the game here, run that command there, then replace everything in `play/superblast/` with what's in `dist-web`. Eleventy copies the `play` folder as it is and never reads it as templates. The build points to its files with full paths starting at `/play/superblast/`, so the game works on the live site with or without a slash at the end of the address. Keep the folder at that spot: moving it means changing `--base` in the `build:web` script.
 
 **Add a link to YouTube or Instagram:** fill in its `url` (and a short `handle` to show on the contact card) in `social.json`. A link with an empty `url` stays hidden everywhere, so nothing appears until it's filled in. The Instagram link also adds "More photos on Instagram" under the gallery, and the YouTube link adds "More films on YouTube" under the film strip:
 
@@ -105,7 +107,7 @@ Every piece of work lives in a data file in `_data/`. To add or change something
 
 **Feature a film:** every film rides the film strip unless it has `"featured": false`, which moves it to the "Other films" grid under the strip. When there are more featured films than fit on screen, the strip scrolls sideways and arrow buttons appear.
 
-**Add a photo:** add an entry to `photos` in `photography.json` with its `width` and `height` in pixels, and list the filters it belongs to in `tags`, for example `["graduation", "color"]`. Its `caption` is the description that slides up when you hover over the photo. To add a new filter button, such as Event Photography, add it to `filters` and use its `slug` in the photos' tags.
+**Add a photo:** add an entry to `photos` in `photography.json` with its `width` and `height` in pixels, and list the filters it belongs to in `tags`, for example `["graduation", "color"]`. Its `caption` is the description that slides up when you hover over the photo. To add a new filter button, such as Event Photography, add it to `filters` and use its `slug` in the photos' tags. For faster pages, also save a copy 800 pixels wide next to it with `-800` added to the name (`beach-splash.jpg` gets `beach-splash-800.jpg`): the gallery shows that lighter copy, and clicking still opens the full photo. Without the copy, the full photo is used everywhere.
 
 **The polaroid camera on the home page:** clicking the camera sticker beside the polaroid flashes and develops the next photo. It shows your headshot first, then every photo in `photography.json`, so a new photo joins automatically. The handwritten caption under it is the photo's first filter (such as "beach portraits"); to write your own, add an optional `polaroid` field:
 
@@ -140,16 +142,16 @@ To check it, change the text in `_includes/footer.njk` (for example, `&copy; 202
 - [Film & Photography](https://djzstudios.netlify.app/film.html)
 - [About](https://djzstudios.netlify.app/about.html)
 - [Contact](https://djzstudios.netlify.app/form-with-js.html)
-- Every project page: [MIVO](https://djzstudios.netlify.app/project-mivo.html), [SuperBlast](https://djzstudios.netlify.app/project-superblast.html), [Trinity](https://djzstudios.netlify.app/project-trinity.html), [DJZ Studios Portfolio Website](https://djzstudios.netlify.app/project-portfolio-website.html)
+- Every project page: [MIVO](https://djzstudios.netlify.app/project-mivo.html), [SuperBlast](https://djzstudios.netlify.app/project-superblast.html), [Tradity](https://djzstudios.netlify.app/project-tradity.html), [DJZ Studios Portfolio Website](https://djzstudios.netlify.app/project-portfolio-website.html)
 
 ### Part 2: Collection
 
 The collection source is `_data/projects.json`. `portfolio.njk` loops through it to build the index (`portfolio.html`), and `project.njk` uses pagination to build one detail page per entry, named `project-<slug>.html`.
 
-To check it, I added the **Trinity** entry by editing only `projects.json`, without changing any template. After running `npm run build`, Trinity appeared as a new card on the index, and its detail page was generated:
+To check it, I added the **Tradity** entry by editing only `projects.json`, without changing any template. After running `npm run build`, Tradity appeared as a new card on the index, and its detail page was generated:
 
 - Index: [portfolio.html](https://djzstudios.netlify.app/portfolio.html)
-- New detail page: [project-trinity.html](https://djzstudios.netlify.app/project-trinity.html)
+- New detail page: [project-tradity.html](https://djzstudios.netlify.app/project-tradity.html)
 
 To repeat the check, add an object to `projects.json` with `slug`, `title`, `type`, `when`, `summary`, and `details` (a list of strings), plus `repo` (`"owner/name"`) if the project has code on GitHub, then rebuild.
 
@@ -159,7 +161,7 @@ To repeat the check, add an object to `projects.json` with `slug`, `title`, `typ
 
 This site is for recruiters and hiring managers who only have a few minutes to look at my work and decide whether I have the skills and potential to join their team. One task a visitor comes to do is look through my projects to judge what I can do, and then check my actual code.
 
-Starting at the [homepage](https://djzstudios.netlify.app/), the visitor clicks **View my projects** to open the [portfolio page](https://djzstudios.netlify.app/portfolio.html). There, they click **More information** on a project, such as Trinity, to open its [detail page](https://djzstudios.netlify.app/project-trinity.html), where they can read what I did on the project and follow a link to the code on GitHub.
+Starting at the [homepage](https://djzstudios.netlify.app/), the visitor clicks **View my projects** to open the [portfolio page](https://djzstudios.netlify.app/portfolio.html). There, they click **More information** on a project, such as Tradity, to open its [detail page](https://djzstudios.netlify.app/project-tradity.html), where they can read what I did on the project and follow a link to the code on GitHub.
 
 The `<repo-panel>` component is on the project detail pages, but only for projects that have a GitHub repository (the `{% if project.repo %}` check in `project.njk`). MIVO doesn't have one because it's a Figma design, not code. The panel shows when the code was last updated and the latest commit message, with a link to the code. This helps a recruiter see that the project is real and still being worked on, and lets them go straight to the code to see how I use GitHub.
 
@@ -169,7 +171,7 @@ The header and footer are written once and shared by every page, so I can update
 - **Page content:** `index.njk`, `portfolio.njk`, `about.njk`, `film.njk`, and `form-with-js.njk`. All the project pages come from one template, `project.njk`, filled in with data from `_data/projects.json`.
 - **Component:** `repo-panel.js` (what the component does) and `repo-panel.css` (how it looks).
 
-When I run `npm run build`, Eleventy turns my templates into finished HTML files in the `_site/` folder and copies over my CSS, JavaScript, and images. It wraps every page in the shared layout, and it uses `project.njk` to loop through the projects in `projects.json` and make one page for each: `project-mivo.html`, `project-superblast.html`, `project-trinity.html`, and `project-portfolio-website.html`. This happens once, before any visitor arrives, so the visitor's browser only receives plain HTML. On a project page, that HTML has just a heading and a link to GitHub inside `<repo-panel>`.
+When I run `npm run build`, Eleventy turns my templates into finished HTML files in the `_site/` folder and copies over my CSS, JavaScript, and images. It wraps every page in the shared layout, and it uses `project.njk` to loop through the projects in `projects.json` and make one page for each: `project-mivo.html`, `project-superblast.html`, `project-tradity.html`, and `project-portfolio-website.html`. This happens once, before any visitor arrives, so the visitor's browser only receives plain HTML. On a project page, that HTML has just a heading and a link to GitHub inside `<repo-panel>`.
 
 In the browser, the component updates only its own panel with the latest information from GitHub, so the visitor never has to reload the whole page. When a project page opens:
 
@@ -183,7 +185,7 @@ The **Hide commit message** button above the panel hides or shows the commit mes
 
 ### 2. Testing and Failure Recovery
 
-I tested the component on the deployed [Trinity project page](https://djzstudios.netlify.app/project-trinity.html). To block the request, I opened DevTools, went to the **Network** tab, and changed **No throttling** to **Offline**. To turn JavaScript off, I used **Disable JavaScript** from the DevTools command menu (Ctrl+Shift+P).
+I tested the component on the deployed [Tradity project page](https://djzstudios.netlify.app/project-tradity.html). To block the request, I opened DevTools, went to the **Network** tab, and changed **No throttling** to **Offline**. To turn JavaScript off, I used **Disable JavaScript** from the DevTools command menu (Ctrl+Shift+P).
 
 **When the request succeeded:** The panel first said "Checking GitHub for updates..." and then showed "Last updated:" with the date of the newest commit, "Latest commit:" with its message, and "Checked at" with the time. This is handled by the `try` block in `loadCommit()` in `repo-panel.js`. It fetches the newest commit, checks that the response is OK, and writes the date and message into the panel.
 
@@ -212,7 +214,7 @@ I would keep the page useful by making sure the visitor always sees the project'
 
 **Technical approach:** Only `repo-panel.js` would change much. Nothing changes in `project.njk` or `projects.json`, so adding a new project works the same as before.
 
-- In the `try` block of `loadCommit()`, after showing the commit, the component would save the date, the commit message, and the time it checked to `localStorage` (with `JSON.stringify()`). It would use a different key for each repository, such as `"repo-panel-" + this._repo`, so the Trinity and SuperBlast pages don't overwrite each other.
+- In the `try` block of `loadCommit()`, after showing the commit, the component would save the date, the commit message, and the time it checked to `localStorage` (with `JSON.stringify()`). It would use a different key for each repository, such as `"repo-panel-" + this._repo`, so the Tradity and SuperBlast pages don't overwrite each other.
 - In the `catch` block, instead of only showing an error, it would read the saved data (with `JSON.parse()`). If saved data exists, it shows it with the "saved info" label. If nothing is saved, for example on a visitor's first visit, it shows the same error message as now, and the "View the code on GitHub" link still works.
 - Both the saving and the loading would be wrapped in `try`/`catch`, the same way my `saveMode()` and `loadMode()` functions already handle `localStorage`, so the panel still works if the browser blocks storage.
 - In `repo-panel.css`, saved info could get a lighter or italic style so it looks different from live info.
@@ -221,7 +223,7 @@ I would keep the page useful by making sure the visitor always sees the project'
 
 **How I would test it:**
 
-1. Open `project-trinity.html` while online. The live commit appears with "Checked at," and in DevTools, under **Application**, then **Local Storage**, the saved entry appears.
+1. Open `project-tradity.html` while online. The live commit appears with "Checked at," and in DevTools, under **Application**, then **Local Storage**, the saved entry appears.
 2. In the **Network** tab, block the GitHub request (right-click it, then **Block request URL**) and reload. The panel should show the saved commit with the "saved info" label.
 3. Clear the site's storage in the **Application** tab and reload, with the request still blocked. The panel should show the error message and the link, without breaking.
 4. Unblock the request and click **Check for updates**. The live commit and "Checked at" should come back, and the saved-info label should go away.
@@ -254,7 +256,7 @@ I gave an AI assistant the `loadCommit()` method from `repo-panel.js` with the a
 
 **What I would test before making the change:**
 
-1. Before changing anything, write down what the Trinity page's panel shows: the "Last updated" date, the "Latest commit" text, and the status.
+1. Before changing anything, write down what the Tradity page's panel shows: the "Last updated" date, the "Latest commit" text, and the status.
 2. After the change, check that exactly the same text appears.
 3. Repeat the Question 2 tests: success, blocked with **Offline**, and retry after unblocking. Setting the Network tab to **Slow 3G** makes it easy to see that the button is disabled while loading and comes back afterward.
 4. Test the HTTP-error path: in the Console, run `document.querySelector("repo-panel")._repo = "denisejwu/does-not-exist"` and click **Check for updates**. The Console should show `GitHub API error: 404`, and the panel should show the friendly error message.
@@ -264,7 +266,7 @@ I gave an AI assistant the `loadCommit()` method from `repo-panel.js` with the a
 
 **Project Search, a single-page app:** https://djzstudios.netlify.app/explore.html
 
-A visitor searches my projects by keyword, opens one project's details, and can share either view by URL, such as [explore.html?keyword=ux](https://djzstudios.netlify.app/explore.html?keyword=ux) or [explore.html?project=trinity](https://djzstudios.netlify.app/explore.html?project=trinity). All the code is in `explore.js`, and the page is `explore.njk`.
+A visitor searches my projects by keyword, opens one project's details, and can share either view by URL, such as [explore.html?keyword=ux](https://djzstudios.netlify.app/explore.html?keyword=ux) or [explore.html?project=tradity](https://djzstudios.netlify.app/explore.html?project=tradity). All the code is in `explore.js`, and the page is `explore.njk`.
 
 - **Submit handler:** `searchForm.addEventListener("submit", ...)`. It calls `event.preventDefault()`, reads and trims the keyword, requires at least 2 letters, and then calls `goTo()` to put the keyword in the URL and run the search.
 - **Method, headers, and body:** `searchKeyword()` calls `fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ inputs: { keyword } }) })`, where `ENDPOINT` is `https://api.oq-134b.site/validate-inputs`. It checks `response.ok` and that `data.inputs.keyword` is a string. If anything fails, the status says "Error fetching data. Please try again later." and the Search button is turned back on in `finally`, so the visitor can retry.

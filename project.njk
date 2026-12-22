@@ -42,11 +42,44 @@ scripts:
         {% endfor %}
       </dl>
       {% endif %}
+      {#- Buttons to see the real thing: a live prototype, a playable game, a video. The first one stands out. -#}
+      {% if project.links and project.links.length %}
+      <p class="case__links">
+        {% for link in project.links %}
+        <a class="btn {{ 'btn--primary' if loop.first else 'btn--outline' }}" href="{{ link.url }}"{% if link.url.startsWith("http") %} target="_blank" rel="noopener"{% endif %}>{{ link.label }}{% if loop.first %} <span class="arrow" aria-hidden="true">→</span>{% endif %}</a>
+        {% endfor %}
+      </p>
+      {% endif %}
     </header>
 
-    {#- A project with "youtube" (a video id) shows its video here instead of the cover;
-        the cover still appears on its card -#}
-    {% if project.youtube %}
+    {#- What shows under the header, instead of the plain cover image (the cover still appears on the project's card):
+          "screens": three screenshots fanned out like the Home craft cards; click a side one to bring it forward
+          "play":    a playable build of the project (a folder in play/), started with a click
+          "youtube": a video id -#}
+    {% if project.screens and project.screens.length %}
+    {% set screenSize = project.screens[1].src | imageSize %}
+    <div class="screens-wrap">
+      <div class="screens" style="--ratio: {{ (screenSize.width / screenSize.height) if screenSize else 0.75 }};">
+        {% for shot in project.screens %}
+        <figure class="plate screens__item" data-pos="{{ ['left', 'front', 'right'][loop.index0] }}">
+          <a class="plate__link" href="{{ shot.src }}"><img src="{{ shot.src }}" alt="{{ shot.alt }}"></a>
+          {% if shot.caption %}<figcaption>{{ shot.caption }}</figcaption>{% endif %}
+        </figure>
+        {% endfor %}
+      </div>
+      <p class="screens__hint" hidden>Click a screen on the side to bring it forward, or the one in front to see it large.</p>
+    </div>
+    {% elif project.play %}
+    {# The game has its own page, so players can bookmark it and their saved progress is waiting there #}
+    {% set posterSize = project.cover | imageSize %}
+    <a class="case__play" href="{{ project.play.url }}" target="_blank" rel="noopener">
+      <img src="{{ project.cover }}" alt="" {% if posterSize %}width="{{ posterSize.width }}" height="{{ posterSize.height }}"{% endif %}>
+      <span class="case__play-label">
+        <span class="btn btn--primary">Play the game <span class="arrow" aria-hidden="true">→</span></span>
+        <span class="case__play-note">{{ project.play.note }}</span>
+      </span>
+    </a>
+    {% elif project.youtube %}
     <div class="case__video">
       <iframe src="https://www.youtube-nocookie.com/embed/{{ project.youtube }}"
         title="{{ project.title }} (video)"

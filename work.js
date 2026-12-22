@@ -53,6 +53,28 @@ lightbox.addEventListener("click", function(event){
     }
 });
 
+// ---------- Case study screens (project pages) ----------
+// Three screenshots fanned out like the Home craft cards. A click on a side screen swaps it with
+// the one in front; a click on the front one opens it large (the photo viewer above).
+// Without JavaScript, every screen is just a link to its picture.
+document.querySelectorAll(".screens").forEach(function(stage){
+    const hint = stage.parentElement.querySelector(".screens__hint");
+    if(hint){
+        hint.hidden = false;
+    }
+    stage.addEventListener("click", function(event){
+        const item = event.target.closest(".screens__item");
+        if(!item || item.dataset.pos === "front"){
+            return;   // the front screen opens large
+        }
+        event.preventDefault();
+        event.stopPropagation();   // keeps the photo viewer from opening
+        const front = stage.querySelector('.screens__item[data-pos="front"]');
+        front.dataset.pos = item.dataset.pos;
+        item.dataset.pos = "front";
+    });
+});
+
 // ---------- 2. Gallery filters ----------
 // Each photo lists its tags in data-tags (for example "beach color"), so one photo can match several filters.
 const filterBar = document.querySelector(".filters");

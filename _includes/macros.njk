@@ -55,13 +55,14 @@
 {#
   The extras on a project or film page, both optional in the data:
     gallery: [{ "src", "alt", "caption" }]            screenshots, stills, behind-the-scenes photos
+                                                      ("galleryTitle" renames its heading, like "The final prototype")
     updates: [{ "date", "text", "image", "alt", "link", "linkText" }]   a dated progress log, newest shown first
   If a list is empty, its section doesn't appear at all.
 #}
 {#
   The case study's story, from a project's "sections" in _data/projects.json. Each section has a heading
-  and any of, in this order: "body" (paragraphs), "table" (a small results table), "points" (a diamond list),
-  "steps" (numbered steps), and a picture.
+  and any of, in this order: "body" (paragraphs), a picture, "table" (a small results table),
+  "points" (a diamond list), and "steps" (numbered steps).
   Each step has a "title" and any of: "text" (a paragraph), "notes" (labeled lines, like
   [{ "label": "Why", "text": "..." }]), and a picture.
   A picture is "image" with "alt" and "caption" (add "size": "tall" for a tall drawing, so it shows smaller),
@@ -72,6 +73,7 @@
   <section class="case__section" aria-labelledby="story-{{ loop.index }}">
     <h2 id="story-{{ loop.index }}">{{ section.heading }}</h2>
     {% for paragraph in section.body %}<p>{{ paragraph }}</p>{% endfor %}
+    {{ storyPicture(section) }}
     {% if section.table %}{{ storyTable(section.table) }}{% endif %}
     {% if section.points %}
     <ul class="case__list">
@@ -99,7 +101,6 @@
       {% endfor %}
     </ol>
     {% endif %}
-    {{ storyPicture(section) }}
   </section>
   {% endfor %}
 {% endmacro %}
@@ -154,7 +155,7 @@
 {% macro media(item) %}
   {% if item.gallery and item.gallery.length %}
   <section class="case__section" aria-labelledby="gallery-title">
-    <h2 id="gallery-title">Gallery</h2>
+    <h2 id="gallery-title">{{ item.galleryTitle or "Gallery" }}</h2>
     <div class="masonry">
       {% for shot in item.gallery %}
       <figure class="plate">
@@ -199,7 +200,8 @@
 {% macro photoPlate(photo, filters = []) %}
 <figure class="plate" data-tags="{{ photo.tags | join(' ') }}">
   <a class="plate__link" href="{{ photo.src }}">
-    <img src="{{ photo.src }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt }}" loading="lazy">
+    {%- set preview = photo.src | preview %}
+    <img src="{{ preview }}" {% if preview != photo.src %}srcset="{{ preview }} 800w, {{ photo.src }} {{ photo.width }}w" sizes="(max-width: 40rem) 92vw, 360px" {% endif %}width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt }}" loading="lazy">
   </a>
   <figcaption>
     {%- set labels = [] -%}

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 // The width and height of a PNG or JPEG in the project, read from the file's header.
 // Returns null if the file is missing or another kind of image.
@@ -39,6 +39,11 @@ export default function (eleventyConfig){
     eleventyConfig.addPassthroughCopy("explore.js");
     eleventyConfig.addPassthroughCopy("home.js");
     eleventyConfig.addPassthroughCopy("work.js");
+
+    // Playable builds of my projects (like SuperBlast, built from its own repo with npm run build:web).
+    // They're finished files, so they're copied as they are, never read as templates.
+    eleventyConfig.addPassthroughCopy("play");
+    eleventyConfig.ignores.add("play/**");
 
     // "2026-12-16" -> "Dec 16, 2026". UTC so the day never shifts with the build machine's time zone.
     eleventyConfig.addFilter("readableDate", function (isoDate){
@@ -84,6 +89,14 @@ export default function (eleventyConfig){
         };
     });
     eleventyConfig.addFilter("imageSize", imageSize);
+
+    // A gallery photo's light preview: "photo.jpg" -> "photo-800.jpg", 800 pixels wide, if that file exists.
+    // The grids show the preview, and the enlarged view still opens the full photo, so pages load faster.
+    // A new photo without a preview just uses the full photo.
+    eleventyConfig.addFilter("preview", function(src){
+        const preview = String(src).replace(/\.(jpe?g)$/i, "-800.$1");
+        return preview !== src && existsSync(preview.replace(/^\//, "")) ? preview : src;
+    });
 
     // The pictures the Home polaroid cycles through when you click the camera sticker:
     // the first picture (my headshot), then every photo in the gallery, in order.

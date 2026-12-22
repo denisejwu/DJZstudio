@@ -166,6 +166,10 @@ scripts:
             <ul class="tags" aria-label="Tags" style="--tone: {{ project.palette[0] }};">
               {% for tag in project.tags %}<li class="tag">{{ tag }}</li>{% endfor %}
             </ul>
+            {#- Every project in progress has a case study, so "Right now" leads straight to it -#}
+            <p class="now-item__more">
+              <a class="btn btn--outline" href="project-{{ project.slug }}.html">Read the case study<span class="visually-hidden">: {{ project.title }}</span> <span class="arrow" aria-hidden="true">→</span></a>
+            </p>
           </div>
 
           <div class="now-item__detail">

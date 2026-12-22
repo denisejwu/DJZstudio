@@ -305,7 +305,7 @@
         "heading": "What's next",
         "body": [
           "I've decided to make MIVO its own app instead of a feature inside Discord. Since it no longer has to sit next to Discord, I'm redoing the colors and maybe the layout.",
-          "I'll also fix the labels from testing and ask more people on dance teams to try it. And I'm looking for a more unique name, since other apps already use “MIVO.” I also want to add:"
+          "Next, I'll build out more of the app, redesign it with the fixes from testing, and test it again. Then I'll ask people who run dance organizations whether it's something they'd want to use and bring to their teams. I'm also looking for a more unique name, since other apps already use “MIVO.” I also want to add:"
         ],
         "points": [
           "Accounts, so each member can log in and out",
@@ -323,6 +323,23 @@
       }
     ],
     "cover": "images/projects/mivo/cover.jpg",
+    "screens": [
+      {
+        "src": "images/projects/mivo/nav-after.png",
+        "alt": "Menu drawer listing Home, Chat, Check-in, Team 1, Links, Media and Leader room, with Home highlighted",
+        "caption": "After: one menu behind a button, with the current screen highlighted."
+      },
+      {
+        "src": "images/projects/mivo/home-after.png",
+        "alt": "Revised Home screen with a greeting, one live announcement for Team 1 with a Check in button, a week calendar and swipeable cards",
+        "caption": "After: one live banner, one calendar and one row of cards."
+      },
+      {
+        "src": "images/projects/mivo/media.png",
+        "alt": "Media screen with Photos, Videos, Music cuts and Posters tabs above a grid of albums",
+        "caption": "Media splits into tabs instead of one long list."
+      }
+    ],
     "gallery": [],
     "updates": []
   },
@@ -350,7 +367,11 @@
       "Saved level progress and high scores on the team's Express backend, with unit tests on both the server and the game side",
       "Reviewed and merged teammates' pull requests, including the ones that brought Minigame 1 into the game, and resolved merge conflicts"
     ],
-    "cover": "",
+    "cover": "images/projects/superblast/cover.jpg",
+    "play": {
+      "url": "play/superblast/",
+      "note": "Opens in a new tab. Needs a computer with a keyboard. Your progress saves in that browser."
+    },
     "gallery": [],
     "updates": [],
     "facts": [
@@ -379,7 +400,8 @@
       {
         "heading": "The game",
         "body": [
-          "A math game for elementary students. In the main game, a spaceship shooter, players pick a topic (multiplication, division, or simplifying fractions) and answer the problem on each piece of falling scrap to blast it before it reaches the line. A wrong answer costs fuel, and each level gets harder. Two minigames, Memory and Powers, sit beside it on the start screen."
+          "A math game for elementary students. In the main game, a spaceship shooter, players pick a topic (multiplication, division, or simplifying fractions) and answer the problem on each piece of falling scrap to blast it before it reaches the line. A wrong answer costs fuel, and each level gets harder. Two minigames, Memory and Powers, sit beside it on the start screen.",
+          "You can play the whole game, minigames included, on its own page. It saves your progress in your browser instead of on our team's server, so you can come back later and pick up where you left off. You type your answers, so it needs a computer with a keyboard."
         ]
       },
       {
@@ -429,15 +451,15 @@
     ]
   },
   {
-    "slug": "trinity",
-    "title": "Trinity",
-    "type": "UX Research",
+    "slug": "tradity",
+    "title": "Tradity",
+    "type": "UX Research + Prototyping",
     "when": "Fall 2026",
     "status": "Complete",
     "tags": [
       "UX research",
-      "User interviews",
-      "AI prototype"
+      "Prototyping",
+      "User testing"
     ],
     "palette": [
       "#5A3E2B",
@@ -445,14 +467,345 @@
       "#F8F4E3"
     ],
     "repo": "denisejwu/COGS123-trinketTrading",
-    "summary": "A social app for a niche community to trade items.",
+    "summary": "A trinket trading app that puts people first: find collectors who share your niche, swap item for item, and join their community boards and live events.",
     "details": [
-      "Worked on a 4-person research team, each investigating different social and computing aspects",
-      "Built a live, AI-assisted prototype to test with real users",
-      "Interviewed users about their take on the app"
+      "Built our first prototype, a FigJam board where testers listed trinkets, joined communities and traded with each other",
+      "Built our second prototype, a live web app, with Claude Code and put it online with Vercel",
+      "Wrote interview questions, ran 1 of our 3 interviews, and analyzed what we heard",
+      "Analyzed the survey feedback from both rounds of testing and drafted our reflection on the prototypes"
     ],
-    "cover": "",
-    "gallery": [],
+    "facts": [
+      {
+        "label": "Class",
+        "value": "COGS 123"
+      },
+      {
+        "label": "My role",
+        "value": "Prototyping, testing and feedback analysis"
+      },
+      {
+        "label": "Team",
+        "value": "4 people"
+      },
+      {
+        "label": "Timeline",
+        "value": "One quarter"
+      },
+      {
+        "label": "Tools",
+        "value": "FigJam, Claude Code, Next.js, Tailwind CSS, Supabase, Vercel, Google Forms"
+      }
+    ],
+    "links": [
+      {
+        "label": "Try the live prototype",
+        "url": "https://cogs-123-trinket-trading.vercel.app/"
+      },
+      {
+        "label": "Watch our final presentation",
+        "url": "https://youtu.be/ksjTsgQXzkg"
+      },
+      {
+        "label": "See our team's site",
+        "url": "https://sites.google.com/ucsd.edu/tradity-portfolio/home"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The problem",
+        "body": [
+          "People who collect small items, or trinkets, love trading them and showing off their collections. But most trading happens on marketplaces, where a trade is a quick transaction, not a way to meet people who love the same things.",
+          "Our class asked us to invent a social app people would actually use. We started with a daily challenge app, but dropped it because games with challenges are common and hard to get right. We switched to trinket trading: an app that builds community around collecting, while keeping trades safe."
+        ]
+      },
+      {
+        "heading": "Research",
+        "body": [
+          "We studied collectors in online communities on Reddit and TikTok, read blogs like Psychology Today's “Why We Collect,” and interviewed 3 collectors. People collect for different reasons: some to share the joy of their collection, others to grow their own collection and sense of who they are.",
+          "Then we compared the apps collectors already use. Marketplaces like Depop, eBay and Mercari let people buy and sell without talking. Collectr helps people track trading cards by their money value. MyFigureCollection lets people show off figures, mostly anime figures. Tradity would be different in three ways:"
+        ],
+        "points": [
+          "It's for every kind of collector, at any level, not just trading cards or anime figures",
+          "It only hosts trades, never sales, so the focus stays on the social side",
+          "It combines trading with community boards and live events. Most apps do one or the other"
+        ]
+      },
+      {
+        "heading": "What collectors told us",
+        "body": [
+          "Our 3 interviews collected pins, bookmarks, blind box figures, coins and figurines. Two had traded before, but only in person or with friends. All three were wary of trading with strangers online, and they told us what would make them feel safe:"
+        ],
+        "points": [
+          "Reviews and a history of past trades",
+          "Photos that show an item's condition",
+          "Direct messages with the other trader",
+          "One also wanted in-person trading events and a way to show off her collection"
+        ]
+      },
+      {
+        "heading": "The ideas behind it",
+        "body": [
+          "Research on online communities shaped our features. People feel connected to a community when they share an interest (common identity), and when they get to know other members (common bond). So we planned boards for each kind of collectible, plus following and direct messages. Small communities can stay active when they offer a unique space for a shared interest, so we focused on collectors who collect to express who they are.",
+          "We also built in reputation. Seeing someone's reviews and past trades helps people trust strangers, and knowing your own trades are visible keeps you accountable. This idea comes from social translucence (Erickson and Kellogg, 2000)."
+        ]
+      },
+      {
+        "heading": "Prototype 1: a FigJam board",
+        "body": [
+          "I built our first prototype in FigJam, to test the social side cheaply before anything was coded. Testers added listing cards, joined color-coded community boards like Blind Boxes and Pokémon Cards, and traded by recoloring cards and leaving sticky notes."
+        ],
+        "image": "images/projects/tradity/figjam.png",
+        "alt": "FigJam board with instructions for adding listings, joining communities and starting a trade, next to sample listing cards for blind box figures",
+        "caption": "Testers posted listings, joined community boards and traded with sticky notes.",
+        "table": {
+          "head": [
+            "What we measured",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Felt the trading process was clear",
+              "3.7 / 5 average"
+            ],
+            [
+              "Comfortable meeting a stranger in person",
+              "2.6 / 5 average"
+            ],
+            [
+              "Want to see reviews before trading",
+              "7 of 7"
+            ],
+            [
+              "Trades that were completed",
+              "2 of 3"
+            ],
+            [
+              "Sticky notes it took to agree on one trade",
+              "6"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "What we changed",
+        "body": [
+          "Testers typed most offers on sticky notes instead of using the cards, and made up 2 new communities on their own. One said: “I didn't know when the trade was confirmed since the ‘chat’ feature was just sticky notes.” So for the second prototype we replaced each workaround with a real feature."
+        ],
+        "table": {
+          "head": [
+            "Prototype 1",
+            "Prototype 2"
+          ],
+          "rows": [
+            [
+              "Recolor a card to accept",
+              "Accept, counter or decline"
+            ],
+            [
+              "Chat with sticky notes",
+              "Chat inside each trade"
+            ],
+            [
+              "A name on a card",
+              "Trader stats on profiles"
+            ],
+            [
+              "Duplicate templates",
+              "Open a blind box"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Prototype 2: a live app",
+        "body": [
+          "I built the second prototype as a working web app with Claude Code in VS Code, using Next.js, Tailwind CSS and Supabase, and put it online with Vercel. Testers used it on their own phones and laptops. Here's how a trade works:"
+        ],
+        "steps": [
+          {
+            "title": "Sign in and open a blind box",
+            "text": "Testers type a name and, if they want, a school, so traders nearby can find them. Then they open a blind box to get four practice trinkets and a collecting goal.",
+            "images": [
+              {
+                "src": "images/projects/tradity/welcome.png",
+                "alt": "Welcome to Tradity screen asking for your name and school or city, with a Start trading button",
+                "caption": "No email or password, just a name."
+              },
+              {
+                "src": "images/projects/tradity/blind-box.png",
+                "alt": "You got 4 trinkets screen showing Satellite Cat, Crown Bunny, Picnic Bunny and Supernova Cat, each marked with how rare it is",
+                "caption": "Four starter trinkets, from common to secret."
+              }
+            ]
+          },
+          {
+            "title": "Make a fair offer",
+            "text": "Testers pick what they'll give and what they want. A balance meter shows whether the trade is fair, so nobody has to guess what things are worth. The other trader can accept, counter or decline, and both chat to plan it before they confirm the swap.",
+            "images": [
+              {
+                "src": "images/projects/tradity/offer.png",
+                "alt": "Make an offer to Mochi screen with a list of trinkets to give and a balance meter that leans toward the person making the offer",
+                "caption": "The balance meter shows who's getting more."
+              },
+              {
+                "src": "images/projects/tradity/confirm.png",
+                "alt": "Deal! Now confirm the swap panel, showing that Mochi confirmed, with Confirm swap and Cancel swap buttons",
+                "caption": "Both traders confirm before items move."
+              }
+            ]
+          },
+          {
+            "title": "Profiles and live events",
+            "text": "Profiles show trading stats, so testers can decide who to trust: completed trades, reviews and friends. In a live event, a host starts a swap meet and everyone in the room trades at the same time.",
+            "images": [
+              {
+                "src": "images/projects/tradity/profile.png",
+                "alt": "Profile for Mochi, a practice trader, showing 36 completed trades, a 4.9 rating from 31 reviews, and Message and Add friend buttons",
+                "caption": "Trading stats help people trust each other."
+              },
+              {
+                "src": "images/projects/tradity/live-event.png",
+                "alt": "Live Swap Meet event page with an I'm going button and three steps: bring an item, get your quest, and meet and trade",
+                "caption": "A host runs a live swap meet."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Testing round 2",
+        "body": [
+          "6 people tested the app and filled out our survey. Finding a trinket rated 4.3 out of 5, up 0.6 from the first prototype, and comfort trading with a stranger rose from 2.6 to 3.7. One tester said: “This feels more like a community trading stuff rather than buying from someone so it is good.”"
+        ],
+        "table": {
+          "head": [
+            "Feature",
+            "Would use it"
+          ],
+          "rows": [
+            [
+              "Trading",
+              "6 of 6"
+            ],
+            [
+              "Reviews",
+              "5 of 6"
+            ],
+            [
+              "Communities",
+              "5 of 6"
+            ],
+            [
+              "Live events",
+              "1 of 6"
+            ]
+          ]
+        },
+        "points": [
+          "3 of 6 got stuck. After joining an event, they didn't know what to do besides wait. After a trade, they weren't sure which chat to use or what they still owned",
+          "Testers couldn't tell when a new offer came in, and were confused when offers were cancelled automatically",
+          "The Confirm swap button didn't work on a phone, and some screens scrolled sideways",
+          "Some worried that one bad review could ruin their reputation"
+        ]
+      },
+      {
+        "heading": "What we learned",
+        "steps": [
+          {
+            "title": "People want the social part",
+            "text": "Every tester's favorite part was messaging the other trader during a trade, and 4 of 6 said community boards or direct messages made trading better. People will put in extra effort to connect instead of having a fully automatic trade."
+          },
+          {
+            "title": "Trade status has to be obvious",
+            "text": "New offers, cancelled offers and finished trades all need to stand out, so people always know where a trade stands and what they own."
+          },
+          {
+            "title": "Events need a reason to join",
+            "text": "Trade matches already did the work of finding a partner, so only 1 of 6 wanted live events. Events would need to offer something trading alone can't."
+          },
+          {
+            "title": "Test with real collectors",
+            "text": "Fewer testers met in person in round 2, partly because the app let them trade virtually and confirm right away. Many of our testers weren't active collectors either, so real traders might value features like events more."
+          }
+        ]
+      },
+      {
+        "heading": "If we kept building it",
+        "body": [
+          "Our team's ideas for a next version:"
+        ],
+        "points": [
+          "Run another round of testing with the updated prototype and more people",
+          "Redesign the app to match our branding",
+          "Add a tutorial that walks new users through the whole app",
+          "Watch how real collectors use the community boards"
+        ]
+      },
+      {
+        "heading": "What I learned",
+        "body": [
+          "I learned to observe people and take critique from others, and to weigh it against our time frame. Part of the work was deciding what we could apply in one quarter and what we couldn't. Testers' sticky-note workarounds became chat inside each trade in the live app, while ideas like a tutorial and a redesign to match our branding stayed on our list.",
+          "I also learned that doing a lot of research and testing with other people really does make a better app. Our interviews and two rounds of testing shaped the features we built, and testing on both phones and the web showed us problems we wouldn't have found on our own, like the Confirm swap button not working on a phone.",
+          "Tradity was a class project, and I don't plan to keep developing it."
+        ]
+      }
+    ],
+    "cover": "images/projects/tradity/cover.jpg",
+    "screens": [
+      {
+        "src": "images/projects/tradity/profile.png",
+        "alt": "Profile for Mochi, a practice trader, showing 36 completed trades, a 4.9 rating from 31 reviews, and Message and Add friend buttons",
+        "caption": "Trading stats help people trust each other."
+      },
+      {
+        "src": "images/projects/tradity/blind-box.png",
+        "alt": "You got 4 trinkets screen showing Satellite Cat, Crown Bunny, Picnic Bunny and Supernova Cat, each marked with how rare it is",
+        "caption": "Four starter trinkets, from common to secret."
+      },
+      {
+        "src": "images/projects/tradity/offer.png",
+        "alt": "Make an offer to Mochi screen with a list of trinkets to give and a balance meter that leans toward the person making the offer",
+        "caption": "The balance meter shows who's getting more."
+      }
+    ],
+    "galleryTitle": "The final prototype",
+    "gallery": [
+      {
+        "src": "images/projects/tradity/final-home.png",
+        "alt": "Final prototype Home tab greeting the trader, with their communities, a row of trinkets and suggested trades",
+        "caption": "Home"
+      },
+      {
+        "src": "images/projects/tradity/final-communities.png",
+        "alt": "Communities tab with boards for Blind Boxes, Pokémon Cards, Enamel Pins, Keychains, Plushies and Trading Cards",
+        "caption": "Communities"
+      },
+      {
+        "src": "images/projects/tradity/final-listing.png",
+        "alt": "A listing for a Cookie Bear trinket with its rarity, condition, a Make an offer button and comments",
+        "caption": "A listing"
+      },
+      {
+        "src": "images/projects/tradity/final-offer.png",
+        "alt": "Make an offer screen with the trader's items on one side, the other trader's items on the other, and a balance meter",
+        "caption": "Making an offer"
+      },
+      {
+        "src": "images/projects/tradity/final-event.png",
+        "alt": "Live Showcase Contest event where traders enter an item and vote, shown in three steps",
+        "caption": "A community event"
+      },
+      {
+        "src": "images/projects/tradity/final-profile.png",
+        "alt": "Profile header with completed trades, rating and friends",
+        "caption": "Profile"
+      },
+      {
+        "src": "images/projects/tradity/final-notifications.png",
+        "alt": "Notifications list with a new review, a finished swap, a message and a new offer",
+        "caption": "Notifications"
+      }
+    ],
     "updates": []
   },
   {
@@ -471,16 +824,190 @@
       "#E1C89A",
       "#F8F4E3"
     ],
-    "repo": "denisejwu/cse134b-hwk6",
-    "summary": "This site: a responsive portfolio built with Eleventy, with pages generated from data and live GitHub info.",
+    "repo": "denisejwu/DJZstudio",
+    "summary": "This site: one portfolio for my tech, photography and film work, built with Eleventy and updated as I go.",
     "details": [
-      "Designed the layout, color palette, and typography for the site",
-      "Built the site with the Eleventy static site generator, generating project pages from data.",
-      "Implemented responsive design for mobile and desktop"
+      "Designed the layout, colors and type, then redesigned the site from my own sketches",
+      "Built it with Eleventy, so every project, film and photo page comes from a data file",
+      "Wrote a web component that shows each project's latest commit from GitHub",
+      "Added personality with stickers, a polaroid camera and clickable craft cards, while keeping the pages fast"
     ],
-    "cover": "",
+    "facts": [
+      {
+        "label": "Started in",
+        "value": "CSE 134B"
+      },
+      {
+        "label": "My role",
+        "value": "Solo: design and development"
+      },
+      {
+        "label": "Timeline",
+        "value": "October 2026 to now"
+      },
+      {
+        "label": "Tools",
+        "value": "HTML, CSS, JavaScript, Eleventy, Nunjucks, Netlify, Claude Code (for the redesign)"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Why I built it",
+        "body": [
+          "This site started as my CSE 134B homework and grew into my real portfolio. It's for recruiters and hiring managers who only have a few minutes to look at my work. I do three kinds of work, tech, photography and film, so I wanted one place where they can see all three and how they connect. That's the line on the home page: “Hire me for one craft — or for the handoff between them.”"
+        ]
+      },
+      {
+        "heading": "How it grew",
+        "steps": [
+          {
+            "title": "October 2026: the first pages",
+            "text": "I built the home, about, portfolio and film pages by hand in HTML and CSS."
+          },
+          {
+            "title": "November 2026: forms, a theme and Netlify",
+            "text": "I connected a contact form, added a light and dark theme, and put the site online with Netlify."
+          },
+          {
+            "title": "Late November 2026: Eleventy",
+            "text": "I moved the site into Eleventy, so the header and footer are written once and every project page comes from one data file. A web component on each project page shows the latest commit from GitHub, and a search page finds projects by keyword."
+          },
+          {
+            "title": "December 2026: the redesign",
+            "text": "After the class ended, I redesigned the site from three sketches I drew on my iPad. I kept the original colors and Palatino type, and brought in features from my DJZ Studios site: a film strip, a photo gallery with filters, and case study cards."
+          },
+          {
+            "title": "December 2026: personality and case studies",
+            "text": "I added stickers, a polaroid camera that develops my photos, and craft cards you can click. Then I wrote full case studies, including one where you can play our class game."
+          }
+        ]
+      },
+      {
+        "heading": "Design decisions",
+        "steps": [
+          {
+            "title": "Recruiters first",
+            "notes": [
+              {
+                "label": "Why",
+                "text": "Recruiters may only have a few minutes for my site."
+              },
+              {
+                "label": "What I did",
+                "text": "There's no intro screen to click through. The camera is a sticker beside my polaroid instead, so the fun is there for anyone who wants it and nobody has to wait."
+              }
+            ]
+          },
+          {
+            "title": "Personality in the details",
+            "notes": [
+              {
+                "label": "Why",
+                "text": "A plain template wouldn't show who I am."
+              },
+              {
+                "label": "What I did",
+                "text": "The stickers, the polaroid and the craft cards all use the site's own colors, so they feel playful without looking busy."
+              }
+            ]
+          },
+          {
+            "title": "Everything connects",
+            "notes": [
+              {
+                "label": "Why",
+                "text": "Visitors shouldn't have to hunt for things."
+              },
+              {
+                "label": "What I did",
+                "text": "Every card leads to its case study, and the “Right now” section on the home page links to the projects I'm working on."
+              }
+            ]
+          },
+          {
+            "title": "Fast pages",
+            "notes": [
+              {
+                "label": "Why",
+                "text": "A slow page can lose a visitor before they see anything."
+              },
+              {
+                "label": "What I did",
+                "text": "I shrank the header logo from 176 KB to 10 KB and gave the gallery lighter photo previews. The home page went from 1.8 MB to 1.0 MB."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "One logo for three crafts",
+        "body": [
+          "The DJZ Studios logo puts all three crafts in one mark: a camera aperture in the D for photography, a film strip through the J for film, and circuit traces in the Z for tech."
+        ],
+        "image": "images/projects/portfolio-website/logo.jpg",
+        "alt": "The DJZ Studios logo in gold on dark teal: a camera aperture in the D, a film strip through the J, and circuit traces in the Z",
+        "caption": "The logo, on the dark teal of the site's header."
+      },
+      {
+        "heading": "How I keep it up to date",
+        "body": [
+          "Every project, film and photo lives in a data file, so adding new work means editing one file instead of the pages. Each project I'm working on has a dated log, and the newest entries show up in the “Right now” section on the home page."
+        ]
+      },
+      {
+        "heading": "What's next",
+        "points": [
+          "Keep logging my progress on MIVO, Learning Design and this site",
+          "Add more photos, films and project media as I make them",
+          "Keep the pages fast as the site grows"
+        ]
+      }
+    ],
+    "cover": "images/projects/portfolio-website/cover.jpg",
+    "screens": [
+      {
+        "src": "images/projects/portfolio-website/phone-portfolio.jpg",
+        "alt": "The Portfolio page on a phone: the heading The work, a search bar, and Tech, Photography and Film buttons",
+        "caption": "The Portfolio page holds all my work together."
+      },
+      {
+        "src": "images/projects/portfolio-website/phone-home.jpg",
+        "alt": "The home page on a phone: my name, the line Hire me for one craft or for the handoff between them, and my polaroid with stickers around it",
+        "caption": "The home page on a phone."
+      },
+      {
+        "src": "images/projects/portfolio-website/phone-case-study.jpg",
+        "alt": "The Tradity case study on a phone, with its title, tags and quick facts",
+        "caption": "Every case study starts with quick facts."
+      }
+    ],
     "gallery": [],
-    "updates": []
+    "updates": [
+      {
+        "date": "2026-10-24",
+        "text": "Finished the first version of the site in HTML and CSS: home, about, portfolio and film pages."
+      },
+      {
+        "date": "2026-11-14",
+        "text": "Connected the contact form, added a light and dark theme, and put the site online with Netlify."
+      },
+      {
+        "date": "2026-11-30",
+        "text": "Moved the site into Eleventy, with every project page generated from one data file."
+      },
+      {
+        "date": "2026-12-16",
+        "text": "Redesigned the site from my sketches, with a film strip, a photo gallery and case study cards."
+      },
+      {
+        "date": "2026-12-21",
+        "text": "Added stickers, the polaroid camera and the first full case studies."
+      },
+      {
+        "date": "2026-12-22",
+        "text": "Made SuperBlast playable from its case study, made the pages load faster, and wrote this case study."
+      }
+    ]
   },
   {
     "slug": "learning-design",
@@ -505,7 +1032,7 @@
       "Planned six lessons: anatomy of type, type classification, hierarchy, spacing, alignment and line length, and pairing typefaces",
       "Set up a type specimen that shows every text size the site uses"
     ],
-    "cover": "",
+    "cover": "images/projects/learning-design/cover.jpg",
     "gallery": [],
     "updates": [
       {
@@ -515,6 +1042,96 @@
       {
         "date": "2026-11-15",
         "text": "Built the basic layout: a lessons grid, a type specimen, and a notes section."
+      }
+    ],
+    "facts": [
+      {
+        "label": "My role",
+        "value": "Solo"
+      },
+      {
+        "label": "Started",
+        "value": "November 2026"
+      },
+      {
+        "label": "Focus",
+        "value": "Typography"
+      },
+      {
+        "label": "Tools",
+        "value": "HTML, CSS"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Why I started",
+        "body": [
+          "Learning Design is my design journal. I'm teaching myself design, and my first step is typography. I'm building the journal as a small website, so I can practice what I learn on the site itself."
+        ]
+      },
+      {
+        "heading": "How it's set up",
+        "body": [
+          "Every typography choice lives in one place at the top of the stylesheet: the typefaces, the sizes, the space between lines, the line length, the colors and the spacing. Changing one value updates the whole site, so I can try an idea and see the result right away. A type specimen shows every text size the site uses, one above the other."
+        ],
+        "image": "images/projects/learning-design/specimen.png",
+        "alt": "Type specimen with The quick brown fox at heading 1, heading 2 and heading 3 sizes, a body paragraph, small text, and the full alphabet and numbers",
+        "caption": "The type specimen: every text size the site uses.",
+        "table": {
+          "head": [
+            "Style",
+            "Size",
+            "Typeface"
+          ],
+          "rows": [
+            [
+              "Heading 1",
+              "48 px",
+              "Georgia"
+            ],
+            [
+              "Heading 2",
+              "32 px",
+              "Georgia"
+            ],
+            [
+              "Heading 3",
+              "20 px",
+              "Georgia"
+            ],
+            [
+              "Body",
+              "17 px",
+              "The device's sans-serif"
+            ],
+            [
+              "Small",
+              "14 px",
+              "The device's sans-serif"
+            ]
+          ]
+        },
+        "points": [
+          "Headings use tighter line spacing (1.15) than paragraphs (1.6)",
+          "Lines of text stop at about 65 characters, so they stay easy to read"
+        ]
+      },
+      {
+        "heading": "The lessons",
+        "body": [
+          "I planned six lessons. Each one has a card on the site, and my notes go there as I finish them."
+        ],
+        "image": "images/projects/learning-design/lessons.png",
+        "alt": "Six lesson cards: Anatomy of type, Type classification, Hierarchy, Spacing (leading, tracking and kerning), Alignment and line length, and Pairing typefaces",
+        "caption": "Six lessons, from the anatomy of type to pairing typefaces."
+      },
+      {
+        "heading": "What's next",
+        "points": [
+          "Write my notes for the first lesson, the anatomy of type",
+          "Try different typeface pairings in the settings and compare them in the specimen",
+          "Write the introduction and list the books, sites and videos I learn from"
+        ]
       }
     ]
   }
