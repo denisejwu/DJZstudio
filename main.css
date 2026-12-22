@@ -25,6 +25,9 @@
     --font-display: var(--font-main);
     --font-body: var(--font-main);
     --font-slate: var(--font-main);
+    /* Handwriting for margin notes and the notepad: fonts devices already have, so nothing extra downloads
+       (Segoe Print on Windows, Bradley Hand on Macs and iPhones, the cursive font on Android) */
+    --font-hand: "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive;
     --line-height: 1.6;
 
     /* Spacing scale (use these instead of one-off values) */
@@ -48,6 +51,7 @@
     color-scheme: light;
     --bg: var(--cream);
     --surface: #ffffff;
+    --paper: #fffdf6;   /* notepad paper */
     --surface-2: color-mix(in srgb, var(--gold) 35%, var(--cream));
     --text: var(--text-color);
     --heading: var(--teal-dark);
@@ -79,6 +83,7 @@
     color-scheme: dark;
     --bg: #121a1a;
     --surface: #1e2a2a;
+    --paper: #1e2a2a;
     --surface-2: #24302f;
     --text: #ece6d6;
     --heading: #ece6d6;

@@ -54,6 +54,7 @@
       },
       {
         "heading": "Research",
+        "note": "5 observation sessions, from Discord to dance studio videos",
         "body": [
           "I ran 5 observation sessions online: videos of dance studios explaining how they communicate, a studio's walkthrough of the BAND app, Discord users talking about running communities, Reddit threads about club communication, and the Discord server of a dance organization I'm in.",
           "In that server, birthday wishes and lost-and-found posts filled the general channel and buried the messages people needed. The week's schedule was written in a Google Doc and pasted into chat, where it scrolled away. On Reddit, people said they muted Discord and then missed announcements. Studios on the BAND app gave each team its own group, so members only saw what applied to them.",
@@ -68,6 +69,7 @@
       },
       {
         "heading": "How I designed it",
+        "note": "23 feature cards → 5 sections",
         "body": [
           "I went from rough ideas to a clickable prototype in seven steps."
         ],
@@ -209,6 +211,7 @@
       },
       {
         "heading": "Testing it with dance team members",
+        "note": "2 dancers, 1 big lesson: use their words",
         "body": [
           "I ran a usability study with 2 student dance team members. Each did 5 tasks in the clickable prototype, then rated how easy each one was, from 1 (very hard) to 7 (very easy)."
         ],
@@ -303,6 +306,7 @@
       },
       {
         "heading": "What's next",
+        "note": "still hunting for a new name!",
         "body": [
           "I've decided to make MIVO its own app instead of a feature inside Discord. Since it no longer has to sit next to Discord, I'm redoing the colors and maybe the layout.",
           "Next, I'll build out more of the app, redesign it with the fixes from testing, and test it again. Then I'll ask people who run dance organizations whether it's something they'd want to use and bring to their teams. I'm also looking for a more unique name, since other apps already use “MIVO.” I also want to add:"
@@ -406,6 +410,7 @@
       },
       {
         "heading": "How we worked",
+        "note": "7 people, 3 sprints, every change through a pull request",
         "body": [
           "The class ran in three sprints: two of about two weeks, then a shorter one of about a week and a half. The seven of us split into three groups: three on the main game, which included me, and two on each minigame.",
           "Every screen and minigame followed the same structure (a model, a view, and a controller), and every change went in through a GitHub pull request."
@@ -413,6 +418,7 @@
       },
       {
         "heading": "Building the main game",
+        "note": "designed in FigJam first",
         "steps": [
           {
             "title": "Designing it",
@@ -438,12 +444,14 @@
       },
       {
         "heading": "Bringing the team's work together",
+        "note": "9 pull requests merged!",
         "body": [
           "Besides my own features, I reviewed five of my teammates' pull requests, commented on eight, and merged nine, including the ones that brought Minigame 1 into the game. When branches clashed, I resolved the merge conflicts."
         ]
       },
       {
         "heading": "The hard part",
+        "note": "fixed by talking it through",
         "body": [
           "Communication. With seven people building three parts of the game, it took effort to keep track of what was left to do. The biggest snag was consistency: the teams were storing things in local storage in different ways. We talked it through across the teams and fixed it."
         ]
@@ -532,6 +540,7 @@
       },
       {
         "heading": "What collectors told us",
+        "note": "3 of 3 were wary of trading with strangers online",
         "body": [
           "Our 3 interviews collected pins, bookmarks, blind box figures, coins and figurines. Two had traded before, but only in person or with friends. All three were wary of trading with strangers online, and they told us what would make them feel safe:"
         ],
@@ -551,6 +560,7 @@
       },
       {
         "heading": "Prototype 1: a FigJam board",
+        "note": "6 sticky notes to agree on ONE trade",
         "body": [
           "I built our first prototype in FigJam, to test the social side cheaply before anything was coded. Testers added listing cards, joined color-coded community boards like Blind Boxes and Pokémon Cards, and traded by recoloring cards and leaving sticky notes."
         ],
@@ -618,6 +628,7 @@
       },
       {
         "heading": "Prototype 2: a live app",
+        "note": "built with Claude Code, Supabase and Vercel",
         "body": [
           "I built the second prototype as a working web app with Claude Code in VS Code, using Next.js, Tailwind CSS and Supabase, and put it online with Vercel. Testers used it on their own phones and laptops. Here's how a trade works:"
         ],
@@ -674,6 +685,7 @@
       },
       {
         "heading": "Testing round 2",
+        "note": "comfort with strangers: 2.6 → 3.7",
         "body": [
           "6 people tested the app and filled out our survey. Finding a trinket rated 4.3 out of 5, up 0.6 from the first prototype, and comfort trading with a stranger rose from 2.6 to 3.7. One tester said: “This feels more like a community trading stuff rather than buying from someone so it is good.”"
         ],
@@ -743,6 +755,7 @@
       },
       {
         "heading": "What I learned",
+        "note": "research + testing = a better app",
         "body": [
           "I learned to observe people and take critique from others, and to weigh it against our time frame. Part of the work was deciding what we could apply in one quarter and what we couldn't. Testers' sticky-note workarounds became chat inside each trade in the live app, while ideas like a tutorial and a redesign to match our branding stayed on our list.",
           "I also learned that doing a lot of research and testing with other people really does make a better app. Our interviews and two rounds of testing shaped the features we built, and testing on both phones and the web showed us problems we wouldn't have found on our own, like the Confirm swap button not working on a phone.",
@@ -859,6 +872,7 @@
       },
       {
         "heading": "How it grew",
+        "note": "from homework to my real portfolio",
         "steps": [
           {
             "title": "October 2026: the first pages",
@@ -884,6 +898,7 @@
       },
       {
         "heading": "Design decisions",
+        "note": "no intro screen to click through",
         "steps": [
           {
             "title": "Recruiters first",
@@ -941,6 +956,7 @@
       },
       {
         "heading": "One logo for three crafts",
+        "note": "photo + film + tech",
         "body": [
           "The DJZ Studios logo puts all three crafts in one mark: a camera aperture in the D for photography, a film strip through the J for film, and circuit traces in the Z for tech."
         ],
@@ -950,6 +966,7 @@
       },
       {
         "heading": "How I keep it up to date",
+        "note": "one data file for each kind of work",
         "body": [
           "Every project, film and photo lives in a data file, so adding new work means editing one file instead of the pages. Each project I'm working on has a dated log, and the newest entries show up in the “Right now” section on the home page."
         ]
@@ -1071,6 +1088,7 @@
       },
       {
         "heading": "How it's set up",
+        "note": "change one value, the whole site changes",
         "body": [
           "Every typography choice lives in one place at the top of the stylesheet: the typefaces, the sizes, the space between lines, the line length, the colors and the spacing. Changing one value updates the whole site, so I can try an idea and see the result right away. A type specimen shows every text size the site uses, one above the other."
         ],
@@ -1118,6 +1136,7 @@
       },
       {
         "heading": "The lessons",
+        "note": "6 lessons planned",
         "body": [
           "I planned six lessons. Each one has a card on the site, and my notes go there as I finish them."
         ],

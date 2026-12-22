@@ -464,75 +464,189 @@
     color: var(--heading);
 }
 
-/* Progress log: a gold rail with a diamond for each update, newest at the top.
-   Each update is a card like the case-study cards. */
+/* Progress log: a page from a notepad taped to the page, newest update at the top.
+   The ruled lines are 1.6rem apart, the same as the text's line height, so the writing sits on them. */
 .log{
     position: relative;
-    margin: 0;
-    padding: 0 0 0 2.25rem;
+    margin: var(--space-lg) 0 0;
+    padding: 2.4rem var(--space-lg) var(--space-lg) 3.75rem;
     list-style: none;
+    font-size: 1rem;
+    line-height: 1.6rem;
+    background:
+        linear-gradient(to right, transparent 2.6rem, color-mix(in srgb, var(--focus) 45%, transparent) 2.6rem calc(2.6rem + 1.5px), transparent calc(2.6rem + 1.5px)),
+        repeating-linear-gradient(to bottom, transparent 0 calc(1.6rem - 1px), var(--line) calc(1.6rem - 1px) 1.6rem) 0 0.8rem / 100% 100% no-repeat,
+        var(--paper);
+    border-radius: 3px 3px 12px 3px;
+    box-shadow: var(--shadow-md);
+    rotate: -0.4deg;
 }
+/* A strip of tape holding the page */
 .log::before{
     content: "";
     position: absolute;
-    left: 7px;
-    top: 0.75rem;
-    bottom: 0.75rem;
-    width: 5px;
-    border-inline: 1px solid var(--ornament);   /* a double rule, like the divider */
+    top: -0.75rem;
+    left: 50%;
+    width: 7.5rem;
+    height: 1.6rem;
+    translate: -50% 0;
+    rotate: -3deg;
+    background: color-mix(in srgb, var(--gold) 55%, transparent);
+    box-shadow: 0 1px 3px rgb(0 0 0 / .1);
 }
 .log__entry{
     position: relative;
-    padding: var(--space-md) var(--space-lg);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
 }
 .log__entry + .log__entry{
-    margin-top: var(--space-md);
+    margin-top: 1.6rem;
 }
+/* A hand-drawn circle in the margin for each update; the newest one is filled in */
 .log__entry::before{
     content: "";
     position: absolute;
-    left: calc(-2.25rem + 4px);
-    top: 1.35rem;
-    width: 11px;
-    height: 11px;
-    background: var(--ornament);
-    rotate: 45deg;
-    box-shadow: 0 0 0 4px var(--bg);
+    left: -2.55rem;
+    top: 0.45rem;
+    width: 0.8rem;
+    height: 0.75rem;
+    border: 2px solid var(--ornament);
+    border-radius: 55% 45% 50% 50% / 50% 55% 45% 50%;
 }
-/* The newest update: a filled diamond in the project's color and a "Latest" tag */
 .log__entry:first-child::before{
+    border-color: var(--c1, var(--teal));
     background: var(--c1, var(--teal));
-    outline: 1.5px solid var(--ornament);
 }
 .log__when{
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-xs);
+    gap: 0 var(--space-xs);
+    min-height: 1.6rem;
     margin: 0;
 }
 .log__when .slate{
+    font-family: var(--font-hand);
+    font-size: 0.95rem;
+    line-height: 1.6rem;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--eyebrow);
 }
 .log__latest{
-    padding: 0.15rem 0.55rem;
+    padding: 0 0.55rem;
     border-radius: var(--radius);
     background: var(--c1, var(--teal-dark));
     font-size: 0.6875rem;
+    line-height: 1.4rem;
     letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--cream);
+    rotate: -3deg;
 }
 .log__entry p:not(.log__when){
-    margin: var(--space-xs) 0 0;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6rem;
 }
 .log__image{
     max-width: 28rem;
     margin: var(--space-sm) 0 0;
+}
+
+/* ---------- Sketchbook margins: handwritten notes and doodles beside the story (macros.njk) ---------- */
+/* Small screens: the note sits under the heading, with a little arrow pointing at it; no doodles */
+.margin-note{
+    position: relative;
+    max-width: 30rem;
+    margin: calc(var(--space-xs) * -1) 0 var(--space-md);
+    padding-left: 2.4rem;
+    font-family: var(--font-hand);
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--eyebrow);
+    rotate: -1deg;
+}
+.margin-note__arrow{
+    position: absolute;
+    left: 0;
+    top: -0.2rem;
+    width: 2rem;
+    height: 2rem;
+    scale: -1 1;   /* the arrow points right, at the note */
+    color: var(--ornament);
+}
+.margin-doodle{
+    display: none;
+}
+/* Wide screens: the note and a doodle move out into the empty margins on either side of the column */
+@media (min-width: 78rem){
+    .case__section{
+        --margin-top: 4.6rem;   /* level with the section's heading */
+    }
+    .divider + .case__section{
+        --margin-top: 0.6rem;
+    }
+    .margin-note{
+        position: absolute;
+        top: var(--margin-top);
+        width: 11rem;
+        margin: 0;
+        padding: 0;
+        font-size: 1.05rem;
+    }
+    .margin-note--right{
+        left: calc(100% + 2.75rem);
+        rotate: 2deg;
+    }
+    .margin-note--left{
+        right: calc(100% + 2.75rem);
+        rotate: -2deg;
+        text-align: right;
+    }
+    .margin-note__arrow{
+        top: -1.9rem;
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+    .margin-note--right .margin-note__arrow{
+        left: -2.25rem;
+        scale: 1 1;   /* points left, at the column */
+    }
+    .margin-note--left .margin-note__arrow{
+        left: auto;
+        right: -2.25rem;
+        scale: -1 1;   /* points right, at the column */
+    }
+    .margin-doodle{
+        display: block;
+        position: absolute;
+        top: calc(var(--margin-top) - 0.5rem);
+        width: 4.75rem;
+        height: 4.75rem;
+        color: color-mix(in srgb, var(--c1, var(--teal)) 70%, transparent);
+        rotate: var(--tilt, -6deg);
+        pointer-events: none;
+    }
+    .margin-doodle--left{
+        right: calc(100% + 3.75rem);
+    }
+    .margin-doodle--right{
+        left: calc(100% + 3.75rem);
+    }
+    .margin-doodle--tone-1{
+        --tilt: 8deg;
+        color: var(--ornament);
+    }
+    .margin-doodle--tone-2{
+        --tilt: -3deg;
+        color: color-mix(in srgb, var(--burgundy) 60%, transparent);
+    }
+    /* Dark theme: the project colors are too dark on the dark page, so the doodles use the light accents */
+    :root[data-theme="dark"] .margin-doodle--tone-0{
+        color: color-mix(in srgb, var(--gold) 60%, transparent);
+    }
+    :root[data-theme="dark"] .margin-doodle--tone-2{
+        color: color-mix(in srgb, var(--link) 60%, transparent);
+    }
 }
 
 /* Film pages: who published it, and a button to watch it on YouTube */
