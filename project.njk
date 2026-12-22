@@ -16,7 +16,7 @@ scripts:
   - work.js
   - repo-panel.js
 ---
-{% from "macros.njk" import media, divider %}
+{% from "macros.njk" import media, divider, story %}
 <main id="main" class="case" style="--c1: {{ project.palette[0] }}; --c2: {{ project.palette[1] }}; --c3: {{ project.palette[2] }};">
   <div class="wrap case__wrap">
     <p class="back"><a href="portfolio.html#tech"><span aria-hidden="true">←</span> All projects</a></p>
@@ -31,6 +31,17 @@ scripts:
         </ul>
         <p class="slate status" data-status="{{ project.status }}">{{ project.status }}</p>
       </div>
+      {#- Quick facts for skimmers: role, team, timeline, tools (any labels work) -#}
+      {% if project.facts and project.facts.length %}
+      <dl class="facts">
+        {% for fact in project.facts %}
+        <div class="facts__item">
+          <dt class="slate">{{ fact.label }}</dt>
+          <dd>{{ fact.value }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+      {% endif %}
     </header>
 
     {#- A project with "youtube" (a video id) shows its video here instead of the cover;
@@ -66,6 +77,8 @@ scripts:
         {% endfor %}
       </ul>
     </section>
+
+    {{ story(project) }}
 
     {{ media(project) }}
 

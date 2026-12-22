@@ -1,6 +1,7 @@
 // Home page: the three craft cards (Film, Tech, Photography).
 // Without JavaScript they are plain links that jump to each section below, and every section shows.
 // With it, they become tabs: the chosen card moves to the middle of the row and only its section shows.
+// Clicking the card already in the middle takes you down to its section.
 // The row turns on its own every few seconds until the visitor picks a card.
 
 const stack = document.querySelector(".crafts__stack");
@@ -15,6 +16,7 @@ function setUpCrafts(){
     const cards = Array.from(stack.querySelectorAll(".craft"));
     const panels = cards.map(card => document.querySelector(card.getAttribute("href")));
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const work = document.querySelector("#work");
 
     let active = Math.max(0, cards.findIndex(card => card.dataset.pos === "front"));
     let timer = null;
@@ -77,8 +79,13 @@ function setUpCrafts(){
     // ----- The visitor takes over -----
     cards.forEach((card, i) => {
         card.addEventListener("click", function(event){
-            event.preventDefault();   // stay here instead of jumping to the section
+            event.preventDefault();   // the page jumps only when asked to, below
             stopForGood();
+            if(i === active){
+                // Already in the middle: go down to its work (the page's smooth scrolling and header room apply)
+                (work || panels[i]).scrollIntoView();
+                return;
+            }
             show(i, false);
         });
         // Arrow keys move between tabs (the standard keyboard pattern for tabs)

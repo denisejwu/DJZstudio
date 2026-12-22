@@ -41,6 +41,32 @@ Every piece of work lives in a data file in `_data/`. To add or change something
 "cover": "images/projects/mivo/cover.jpg"
 ```
 
+**Write up a project as a full case study.** Two optional fields turn a project page into a case study (MIVO and SuperBlast are full examples). `facts` is the quick-facts card under the title, with any labels you like. `sections` is the story: each section has a `heading` and any of, in this order, `body` (paragraphs), `table` (a small results table with `head`, `rows`, and an optional `foot` row such as averages), `points` (a diamond list), `steps` (numbered steps), and a picture. Each step has a `title` and any of `text` (a paragraph), `notes` (labeled lines such as "Why" and "What I changed"), and a picture. A picture is either `image` with `alt` and `caption` (add `"size": "tall"` to show a tall drawing smaller), or `images`, a row of pictures side by side for a before and after. Sections appear in order after "What I did", captions show under each picture, and pictures enlarge when clicked. Case study pictures go in `images/projects/<slug>/`:
+
+```json
+"facts": [
+  { "label": "My role", "value": "UX research and design" },
+  { "label": "Timeline", "value": "10 weeks" }
+],
+"sections": [
+  { "heading": "The problem", "body": ["First paragraph.", "Second paragraph."] },
+  { "heading": "How I built it", "steps": [
+    { "title": "Research", "text": "What I did first.", "image": "images/projects/mivo/sketches.png", "size": "tall", "alt": "Describe the picture", "caption": "Shown under it" },
+    { "title": "A redesign",
+      "notes": [ { "label": "Why", "text": "The reason." }, { "label": "What I changed", "text": "The change." } ],
+      "images": [
+        { "src": "images/projects/mivo/home-before.png", "alt": "Describe it", "caption": "Before" },
+        { "src": "images/projects/mivo/home-after.png", "alt": "Describe it", "caption": "After" }
+      ] }
+  ] },
+  { "heading": "Testing", "table": {
+    "head": ["Task", "Participant 1", "Participant 2"],
+    "rows": [["Find the practice video", "6", "7"]],
+    "foot": ["Average", "6", "7"]
+  } }
+]
+```
+
 **Add a link to YouTube or Instagram:** fill in its `url` (and a short `handle` to show on the contact card) in `social.json`. A link with an empty `url` stays hidden everywhere, so nothing appears until it's filled in. The Instagram link also adds "More photos on Instagram" under the gallery, and the YouTube link adds "More films on YouTube" under the film strip:
 
 ```json

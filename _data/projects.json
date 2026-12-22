@@ -2,26 +2,327 @@
   {
     "slug": "mivo",
     "title": "MIVO",
-    "type": "UX + Development",
+    "type": "UX Design",
     "when": "Fall 2026",
-    "status": "Complete",
+    "status": "In progress",
     "tags": [
-      "UX design",
-      "Product planning",
-      "Development"
+      "UX research",
+      "Prototyping",
+      "Usability testing"
     ],
     "palette": [
       "#1F4C4C",
       "#008080",
       "#F8F4E3"
     ],
-    "summary": "An app that solves communication problems for student dance organizations.",
+    "summary": "One place for a dance team's schedule, announcements and chat, so members stop digging through threads to find out where practice is.",
     "details": [
-      "Designed and built an application that solves communication for student dance organizations",
-      "Translated user needs into requirements and a prioritized feature plan",
-      "Developed and tested features iteratively to improve usability"
+      "Studied how dance teams share schedules and news, in 5 observation sessions across Discord, Reddit and videos from dance studios",
+      "Sorted 23 features into groups and turned them into a site map with five sections",
+      "Went from paper sketches to a clickable Figma prototype, then redesigned Home and the menu after critique from classmates",
+      "Found 7 problems with a heuristic evaluation, ran a usability study with 2 dance team members, and planned 3 fixes from what I saw"
     ],
-    "cover": "",
+    "facts": [
+      {
+        "label": "Class",
+        "value": "CSE 170, Interaction Design"
+      },
+      {
+        "label": "My role",
+        "value": "Solo: research, design, prototyping and testing"
+      },
+      {
+        "label": "Timeline",
+        "value": "One quarter"
+      },
+      {
+        "label": "Tools",
+        "value": "Figma, hand sketches"
+      },
+      {
+        "label": "Methods",
+        "value": "Observation, card sorting, storyboarding, paper prototyping, heuristic evaluation, usability testing"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The problem",
+        "body": [
+          "Dance teams keep their information in chat threads. A team's Discord server can have many channels, and leaders sometimes post in the wrong one. Practice times, video links and photos end up scattered, so members have to dig just to find out where practice is.",
+          "I started with one question: how do dance organization leaders get information to members, and what keeps it from reaching them?"
+        ]
+      },
+      {
+        "heading": "Research",
+        "body": [
+          "I ran 5 observation sessions online: videos of dance studios explaining how they communicate, a studio's walkthrough of the BAND app, Discord users talking about running communities, Reddit threads about club communication, and the Discord server of a dance organization I'm in.",
+          "In that server, birthday wishes and lost-and-found posts filled the general channel and buried the messages people needed. The week's schedule was written in a Google Doc and pasted into chat, where it scrolled away. On Reddit, people said they muted Discord and then missed announcements. Studios on the BAND app gave each team its own group, so members only saw what applied to them.",
+          "I grouped what I saw into four needs. Dance team members need to:"
+        ],
+        "points": [
+          "Find important information without scrolling through old chats",
+          "Get only the messages meant for their own team",
+          "See one clear schedule",
+          "Keep practice videos and photos in one place"
+        ]
+      },
+      {
+        "heading": "How I designed it",
+        "body": [
+          "I went from rough ideas to a clickable prototype in seven steps."
+        ],
+        "steps": [
+          {
+            "title": "Ideas and sketches",
+            "text": "I listed 20 ideas, from a shared calendar to QR code check-in, and drew a mind map around the main problem: it's hard to communicate. I also questioned my assumptions, like the idea that the board always posts updates on time. Then I sketched 11 different layouts for Home.",
+            "image": "images/projects/mivo/sketches.png",
+            "size": "tall",
+            "alt": "Seven hand-drawn phone layouts for Home, each arranging a calendar, announcements, team cards and chat in a different way",
+            "caption": "Seven of my 11 early Home layouts."
+          },
+          {
+            "title": "A scenario and a storyboard",
+            "text": "I wrote a short story about Maya, a dancer with a paper due Friday. She opens the app, spots her next practice in her team's color, and plans her week around it. Then I drew it as a storyboard.",
+            "image": "images/projects/mivo/storyboard.png",
+            "size": "tall",
+            "alt": "Six-panel storyboard: a stressed student wonders when practice is, checks the app's calendar, swipes through teams, and ends up relaxed with time to finish her paper",
+            "caption": "Maya finds her next practice and plans her week around it."
+          },
+          {
+            "title": "Sorting the features",
+            "text": "I wrote 23 features on cards, like practice videos, carpool sign-ups and QR code check-in, and sorted them into groups by what they're for.",
+            "image": "images/projects/mivo/card-sort.png",
+            "size": "tall",
+            "alt": "23 hand-written feature cards, like Practice Videos, QR Code Check-in and Carpool Sign-up, marked in six colors by group",
+            "caption": "23 features in six color-coded groups."
+          },
+          {
+            "title": "A site map",
+            "text": "The groups became a site map with five sections under Home: Scheduling, Communications, Media and Learning, Resources, and Team Management.",
+            "image": "images/projects/mivo/site-map.png",
+            "alt": "Site map with Home at the top and five sections below it: Scheduling, Communications, Media and Learning, Resources, and Team Management, each listing its pages",
+            "caption": "Home and its five sections."
+          },
+          {
+            "title": "A paper prototype",
+            "text": "I drew the main screens at phone size: a live announcement, a week calendar, and the day's practices by team. Tapping a team opens its videos, choreography and members, and a button opens chat.",
+            "image": "images/projects/mivo/paper-prototype.png",
+            "size": "tall",
+            "alt": "Five hand-drawn phone screens joined by arrows: tapping a team opens its details, closing returns to the schedule, and a chat button opens messages",
+            "caption": "Tap a team to see its details, or open chat."
+          },
+          {
+            "title": "The first Figma version",
+            "text": "I picked colors to sit next to Discord's, since MIVO started as a feature for Discord, and gave each team its own color. Then I built Home, a team popup, Chat, Check-in and the Leader room in Figma and linked them so testers could click through.",
+            "image": "images/projects/mivo/first-figma-screens.png",
+            "alt": "Five screens from the first Figma version: Home, a team popup, Chat, Check-in and the Leader room, each with a blue side rail",
+            "caption": "Home, team popup, Chat, Check-in and Leader room."
+          },
+          {
+            "title": "Checking it against usability rules",
+            "text": "I reviewed the prototype against Nielsen's 10 usability heuristics and found 7 problems. For example, checking in showed no success message, so members couldn't tell if they'd been counted, and some buttons looked tappable but did nothing."
+          }
+        ]
+      },
+      {
+        "heading": "Three design decisions",
+        "body": [
+          "I showed the Figma version to classmates for critique, and their feedback led to three big changes."
+        ],
+        "steps": [
+          {
+            "title": "Home shows what's happening now, for me",
+            "notes": [
+              {
+                "label": "Why",
+                "text": "My first Home showed the same information in several places: a banner, a calendar and team cards. A classmate said it felt cluttered. Someone opening the app wants to know what to do next, not browse everything."
+              },
+              {
+                "label": "What I changed",
+                "text": "One live banner with a Check in button, one week calendar, and one row of “Coming up for you” cards you can swipe. I removed the progress bar and the row of profile pictures, because they added noise without helping anyone act."
+              }
+            ],
+            "images": [
+              {
+                "src": "images/projects/mivo/home-before.png",
+                "alt": "First Home screen, with a side rail of icons, a banner, a calendar and a schedule of three team cards",
+                "caption": "Before: a side rail and tabs, with the same information repeated."
+              },
+              {
+                "src": "images/projects/mivo/home-after.png",
+                "alt": "Revised Home screen with a greeting, one live announcement for Team 1 with a Check in button, a week calendar and swipeable cards",
+                "caption": "After: one live banner, one calendar and one row of cards."
+              }
+            ]
+          },
+          {
+            "title": "Navigation moved into a hidden menu",
+            "notes": [
+              {
+                "label": "Why",
+                "text": "The first version had a side rail and a top bar, so two navigation bars competed on one screen. Classmates asked for a menu that folds away, like Discord's."
+              },
+              {
+                "label": "What I changed",
+                "text": "One top bar per screen, with a menu button that opens a drawer: Home, Chat, Check-in, your team, Links, Media and the Leader room. The current screen is highlighted, so people know where they are."
+              }
+            ],
+            "images": [
+              {
+                "src": "images/projects/mivo/nav-before.png",
+                "alt": "Chat screen with a blue side rail and a second column of channels beside the messages",
+                "caption": "Before: a side rail and a top header compete on one screen."
+              },
+              {
+                "src": "images/projects/mivo/nav-after.png",
+                "alt": "Menu drawer listing Home, Chat, Check-in, Team 1, Links, Media and Leader room, with Home highlighted",
+                "caption": "After: one menu behind a button, with the current screen highlighted."
+              }
+            ]
+          },
+          {
+            "title": "Information comes in small, easy-to-scan pieces",
+            "notes": [
+              {
+                "label": "Why",
+                "text": "Cards sat too close together, and the team popup packed in too much. Classmates suggested a carousel and separate pages."
+              },
+              {
+                "label": "What I changed",
+                "text": "Cards swipe sideways with page dots, and links look like links. Media splits into Photos, Videos, Music cuts and Posters tabs. Captains get their own Leader room, so members never see admin tools."
+              }
+            ],
+            "images": [
+              {
+                "src": "images/projects/mivo/media.png",
+                "alt": "Media screen with Photos, Videos, Music cuts and Posters tabs above a grid of albums",
+                "caption": "Media splits into tabs instead of one long list."
+              },
+              {
+                "src": "images/projects/mivo/leader-room.png",
+                "alt": "Leader room with Media, Artistic, Admin and Other tabs, a New announcement button and a sent message from a captain",
+                "caption": "The Leader room keeps captain tools away from members."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Testing it with dance team members",
+        "body": [
+          "I ran a usability study with 2 student dance team members. Each did 5 tasks in the clickable prototype, then rated how easy each one was, from 1 (very hard) to 7 (very easy)."
+        ],
+        "table": {
+          "head": [
+            "Task",
+            "Participant 1",
+            "Participant 2"
+          ],
+          "rows": [
+            [
+              "Let your team know you're at practice",
+              "4",
+              "5"
+            ],
+            [
+              "Find the practice video",
+              "6",
+              "7"
+            ],
+            [
+              "See what's planned on Friday",
+              "7",
+              "7"
+            ],
+            [
+              "Message your team that you're late",
+              "6",
+              "7"
+            ],
+            [
+              "Post an announcement as a captain",
+              "4",
+              "6"
+            ]
+          ],
+          "foot": [
+            "Average",
+            "5.4",
+            "6.4"
+          ]
+        },
+        "points": [
+          "Both found the menu easy to find, and both said swiping through the cards made sense",
+          "One said they'd use it for their clubs and events, because it felt more organized",
+          "The other said it could be useful, but that a lot of apps already do this"
+        ]
+      },
+      {
+        "heading": "Three findings and the fixes",
+        "steps": [
+          {
+            "title": "Labels didn't match what people were doing",
+            "notes": [
+              {
+                "label": "What I saw",
+                "text": "Check-in scored lowest. Participant 1 told the team they'd arrived through Chat instead of Check-in, and participant 2 said the wording didn't fit the task. Both were unsure about “Leader room” and thought announcements could go through Chat."
+              },
+              {
+                "label": "The fix",
+                "text": "Rename “Leader room” to something about announcements, and reword Check-in, using the words people already use, so they reach the right screen the first time."
+              }
+            ]
+          },
+          {
+            "title": "Check-in showed too much too soon",
+            "notes": [
+              {
+                "label": "What I saw",
+                "text": "Participant 1 wanted to see who's still on the way only after tapping a button, not as a list that appears right away."
+              },
+              {
+                "label": "The fix",
+                "text": "Hide the attendance list behind a tap, so the screen stays calm and people who want the details can still get them."
+              }
+            ]
+          },
+          {
+            "title": "Links and Media belong together",
+            "notes": [
+              {
+                "label": "What I saw",
+                "text": "One participant said they're in “the same realm of information.” Participant 1 also found the grey headings in the menu confusing."
+              },
+              {
+                "label": "The fix",
+                "text": "Merge Links and Media into one section with tabs, and clean up the menu headings. Fewer menu items means less to scan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "What's next",
+        "body": [
+          "I've decided to make MIVO its own app instead of a feature inside Discord. Since it no longer has to sit next to Discord, I'm redoing the colors and maybe the layout.",
+          "I'll also fix the labels from testing and ask more people on dance teams to try it. And I'm looking for a more unique name, since other apps already use “MIVO.” I also want to add:"
+        ],
+        "points": [
+          "Accounts, so each member can log in and out",
+          "Dark mode, which a tester asked for",
+          "A more focused, professional feel. Discord is for everything; MIVO is for one job"
+        ]
+      },
+      {
+        "heading": "What I learned",
+        "body": [
+          "I took one idea through the full design process in one quarter: research, sketches, a clickable Figma prototype, critique from classmates, a heuristic evaluation and a usability study.",
+          "My biggest lesson: words that made sense to me didn't make sense to people seeing the app for the first time. Labels should use the words people already use for what they're trying to do.",
+          "MIVO is still growing, and I'm proud it's being shaped by real feedback."
+        ]
+      }
+    ],
+    "cover": "images/projects/mivo/cover.jpg",
     "gallery": [],
     "updates": []
   },
@@ -44,13 +345,88 @@
     "repo": "lorenzollama/CSE-110-Group-6",
     "summary": "A spaceship-themed math game for elementary students.",
     "details": [
-      "Worked on a seven-person development team, each building different parts of the game",
-      "Designed the UI for the spaceship shooter game and the menu page",
-      "Built saving for level progress and high score"
+      "Designed the main game, a spaceship shooter, in FigJam before we built it",
+      "Built the start screen, the popups, the levels screen, and the game's sound system in TypeScript and Konva",
+      "Saved level progress and high scores on the team's Express backend, with unit tests on both the server and the game side",
+      "Reviewed and merged teammates' pull requests, including the ones that brought Minigame 1 into the game, and resolved merge conflicts"
     ],
     "cover": "",
     "gallery": [],
-    "updates": []
+    "updates": [],
+    "facts": [
+      {
+        "label": "Class",
+        "value": "CSE 110, Software Engineering"
+      },
+      {
+        "label": "My role",
+        "value": "Main game: UI, front-end, and saving progress"
+      },
+      {
+        "label": "Team",
+        "value": "7 people: 3 on the main game, 2 on each minigame"
+      },
+      {
+        "label": "Timeline",
+        "value": "About 5 weeks, 3 sprints"
+      },
+      {
+        "label": "Tools",
+        "value": "TypeScript, Konva, Express, Vite, Vitest, FigJam, GitHub"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "The game",
+        "body": [
+          "A math game for elementary students. In the main game, a spaceship shooter, players pick a topic (multiplication, division, or simplifying fractions) and answer the problem on each piece of falling scrap to blast it before it reaches the line. A wrong answer costs fuel, and each level gets harder. Two minigames, Memory and Powers, sit beside it on the start screen."
+        ]
+      },
+      {
+        "heading": "How we worked",
+        "body": [
+          "The class ran in three sprints: two of about two weeks, then a shorter one of about a week and a half. The seven of us split into three groups: three on the main game, which included me, and two on each minigame.",
+          "Every screen and minigame followed the same structure (a model, a view, and a controller), and every change went in through a GitHub pull request."
+        ]
+      },
+      {
+        "heading": "Building the main game",
+        "steps": [
+          {
+            "title": "Designing it",
+            "text": "Before writing any code, I designed the main game in FigJam."
+          },
+          {
+            "title": "Popups and the start screen",
+            "text": "I built the popups for a wrong answer, a finished level, and game over, with a sandbox page to test them on their own. Then I added the start screen where players choose the main game or a minigame, and split the popups into a model, a view, and a controller. Their unit tests in Vitest use a fake view, so they run without a browser."
+          },
+          {
+            "title": "Levels",
+            "text": "I added a levels screen after the menu: winning a level unlocks the next one, unlocked levels change color, and you can go back and replay earlier ones."
+          },
+          {
+            "title": "Saving progress and high scores",
+            "text": "I first saved level progress in the browser's local storage so it survived a refresh, then moved it to the team's Express backend with an /api/progress route. High scores went the same way: one total per topic, saved on the server. Both the server route and the game's side have unit tests."
+          },
+          {
+            "title": "Sound and a new start screen",
+            "text": "I built one shared sound player, so a single mute button silences the whole game, then added background music and a click on every button. Browsers block sound until the player clicks, so I added a “click anywhere to start” screen with a twinkling, starry sky. In the shooter, right and wrong answers got their own sounds, and a wrong answer now breaks the scrap apart and costs a fuel."
+          }
+        ]
+      },
+      {
+        "heading": "Bringing the team's work together",
+        "body": [
+          "Besides my own features, I reviewed five of my teammates' pull requests, commented on eight, and merged nine, including the ones that brought Minigame 1 into the game. When branches clashed, I resolved the merge conflicts."
+        ]
+      },
+      {
+        "heading": "The hard part",
+        "body": [
+          "Communication. With seven people building three parts of the game, it took effort to keep track of what was left to do. The biggest snag was consistency: the teams were storing things in local storage in different ways. We talked it through across the teams and fixed it."
+        ]
+      }
+    ]
   },
   {
     "slug": "trinity",

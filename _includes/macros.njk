@@ -58,6 +58,99 @@
     updates: [{ "date", "text", "image", "alt", "link", "linkText" }]   a dated progress log, newest shown first
   If a list is empty, its section doesn't appear at all.
 #}
+{#
+  The case study's story, from a project's "sections" in _data/projects.json. Each section has a heading
+  and any of, in this order: "body" (paragraphs), "table" (a small results table), "points" (a diamond list),
+  "steps" (numbered steps), and a picture.
+  Each step has a "title" and any of: "text" (a paragraph), "notes" (labeled lines, like
+  [{ "label": "Why", "text": "..." }]), and a picture.
+  A picture is "image" with "alt" and "caption" (add "size": "tall" for a tall drawing, so it shows smaller),
+  or "images": a row of pictures side by side, like a before and after: [{ "src", "alt", "caption" }].
+#}
+{% macro story(item) %}
+  {% for section in item.sections %}
+  <section class="case__section" aria-labelledby="story-{{ loop.index }}">
+    <h2 id="story-{{ loop.index }}">{{ section.heading }}</h2>
+    {% for paragraph in section.body %}<p>{{ paragraph }}</p>{% endfor %}
+    {% if section.table %}{{ storyTable(section.table) }}{% endif %}
+    {% if section.points %}
+    <ul class="case__list">
+      {% for point in section.points %}<li>{{ point }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if section.steps %}
+    <ol class="steps">
+      {% for step in section.steps %}
+      <li class="step">
+        <h3 class="step__title">{{ step.title }}</h3>
+        {% if step.text %}<p>{{ step.text }}</p>{% endif %}
+        {% if step.notes %}
+        <dl class="step__notes">
+          {% for note in step.notes %}
+          <div class="step__note">
+            <dt class="slate">{{ note.label }}</dt>
+            <dd>{{ note.text }}</dd>
+          </div>
+          {% endfor %}
+        </dl>
+        {% endif %}
+        {{ storyPicture(step) }}
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+    {{ storyPicture(section) }}
+  </section>
+  {% endfor %}
+{% endmacro %}
+
+{#
+  A section's or step's picture: one image, or a row of them side by side.
+  In a row, each picture's width follows its shape (--ratio), so they all come out the same height.
+#}
+{% macro storyPicture(item) %}
+  {% if item.image %}{{ storyImage(item.image, item.alt, item.caption, item.size, item.image | imageSize) }}{% endif %}
+  {% if item.images %}
+  {% set row = item.images | pictureRow %}
+  <div class="story__row{% if row.mixed %} story__row--mixed{% endif %}" style="--row-ratio: {{ row.total }}; --count: {{ row.shots.length }};">
+    {% for shot in row.shots %}{{ storyImage(shot.src, shot.alt, shot.caption, "", shot) }}{% endfor %}
+  </div>
+  {% endif %}
+{% endmacro %}
+
+{# One picture in the story; click it to see it large (work.js). Its width and height save its space while it loads. #}
+{% macro storyImage(src, alt, caption, size, dims) %}
+  <figure class="plate story__image{% if size == "tall" %} story__image--tall{% endif %}"{% if dims and dims.ratio %} style="--ratio: {{ dims.ratio }};"{% endif %}>
+    <a class="plate__link" href="{{ src }}"><img src="{{ src }}" alt="{{ alt }}"{% if dims and dims.width %} width="{{ dims.width }}" height="{{ dims.height }}"{% endif %} loading="lazy"></a>
+    {% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
+  </figure>
+{% endmacro %}
+
+{#
+  A small results table: { "caption", "head": [...], "rows": [[...], ...], "foot": [...] }.
+  The first cell of each row labels it; "foot" is an optional last row, like averages.
+#}
+{% macro storyTable(table) %}
+  <div class="story__table">
+    <table>
+      {% if table.caption %}<caption>{{ table.caption }}</caption>{% endif %}
+      <thead>
+        <tr>{% for cell in table.head %}<th scope="col">{{ cell }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for row in table.rows %}
+        <tr>{% for cell in row %}{% if loop.first %}<th scope="row">{{ cell }}</th>{% else %}<td>{{ cell }}</td>{% endif %}{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+      {% if table.foot %}
+      <tfoot>
+        <tr>{% for cell in table.foot %}{% if loop.first %}<th scope="row">{{ cell }}</th>{% else %}<td>{{ cell }}</td>{% endif %}{% endfor %}</tr>
+      </tfoot>
+      {% endif %}
+    </table>
+  </div>
+{% endmacro %}
+
 {% macro media(item) %}
   {% if item.gallery and item.gallery.length %}
   <section class="case__section" aria-labelledby="gallery-title">

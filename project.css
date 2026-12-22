@@ -22,33 +22,51 @@
     text-decoration: underline;
 }
 
-/* Title block centered, like the Portfolio page head */
-.case__head{
-    text-align: center;
-}
+/* Title block, left-aligned with the rest of the case study so it reads top to bottom */
 .case__head h1{
     margin-top: var(--space-xs);
 }
 .case__summary{
-    max-width: 38rem;
-    margin-inline: auto;
+    max-width: 40rem;
     font-family: var(--font-display);
     font-size: clamp(1.25rem, 2.4vw, 1.5rem);
     line-height: 1.4;
     color: var(--heading);
 }
+/* Tags and status share one line, and wrap on small screens */
 .case__meta{
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-sm);
-}
-.case__meta .tags{
-    justify-content: center;
+    gap: var(--space-sm) var(--space-md);
 }
 .case__meta .status{
     margin: 0;
     color: var(--muted-text);
+}
+
+/* Quick facts under the title (role, team, timeline, tools): two columns right on the page,
+   between two thin rules. With an odd number of facts, the last one runs across the bottom. */
+.facts{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md) var(--space-lg);
+    margin: var(--space-lg) 0 0;
+    padding: var(--space-md) 0;
+    border-block: 1px solid var(--line);
+}
+.facts__item:last-child:nth-child(odd){
+    grid-column: 1 / -1;
+}
+.facts dt{
+    margin-bottom: 0.3rem;
+    color: var(--eyebrow);
+}
+.facts dd{
+    margin: 0;
+    font-size: 0.975rem;
+    line-height: 1.4;
+    color: var(--heading);
 }
 
 /* Cover: a screenshot, or the project's drawn panel until there is one */
@@ -140,6 +158,183 @@
 }
 .muted{
     color: var(--muted-text);
+}
+
+/* Numbered steps ("how I built it"): a medallion in the project's color for each step,
+   joined by a thin gold rail */
+.steps{
+    margin: var(--space-lg) 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+.step{
+    position: relative;
+    padding-left: 3.4rem;
+    counter-increment: step;
+}
+.step + .step{
+    margin-top: var(--space-xl);
+}
+.step::before{
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--c1, var(--teal-dark));
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--cream);
+    box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--ornament);
+}
+.step:not(:last-child)::after{
+    content: "";
+    position: absolute;
+    left: calc(1.125rem - 0.5px);
+    top: 2.9rem;
+    bottom: calc(0.6rem - var(--space-xl));
+    width: 1px;
+    background: var(--ornament);
+}
+.step__title{
+    margin: 0;
+    padding-top: 0.2rem;
+    font-size: 1.3rem;
+}
+.step p{
+    margin: var(--space-xs) 0 0;
+}
+/* Labeled lines inside a step, like "Why" and "What I changed": the label sits to the left */
+.step__notes{
+    display: grid;
+    gap: var(--space-sm);
+    margin: var(--space-sm) 0 0;
+}
+.step__note{
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: var(--space-md);
+}
+.step__note dt{
+    padding-top: 0.2rem;
+}
+.step__note dd{
+    margin: 0;
+}
+@media (max-width: 34rem){
+    .step__note{
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+    }
+}
+
+/* Story pictures sit in the middle of the column. Unlike gallery photos, the caption always shows, under the picture. */
+.story__image{
+    max-width: 38rem;
+    margin: var(--space-md) auto 0;
+}
+.story__image img{
+    height: auto;
+}
+.case__section > .story__image,
+.case__section > .story__row{
+    margin-top: var(--space-lg);
+}
+.story__image--tall{
+    max-width: 20rem;
+}
+.story__image figcaption{
+    position: static;
+    display: block;
+    padding: 0.6rem 0.15rem 0;
+    border-radius: 0;
+    background: none;
+    color: var(--muted-text);
+    font-size: 0.9rem;
+    text-align: center;
+    opacity: 1;
+    translate: none;
+}
+/* A row of pictures side by side, like a before and after, centered in the column.
+   Each picture's share of the width matches its shape, so every picture is the same height:
+   up to 26rem tall, or less when the row would be wider than 38rem. It stays side by side on phones,
+   so the two can still be compared; tap one to see it large. */
+.story__row{
+    --row-height: 26rem;
+    --gap: var(--space-md);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap);
+    width: min(100%, 38rem, calc(var(--row-height) * var(--row-ratio) + var(--gap) * (var(--count) - 1)));
+    margin: var(--space-md) auto 0;
+}
+.story__row .story__image{
+    flex: var(--ratio, 1) 1 0;
+    min-width: 0;
+    margin: 0;
+}
+/* Very different shapes side by side: the same width each, tops lined up */
+.story__row--mixed{
+    justify-content: center;
+    width: min(100%, 38rem);
+}
+.story__row--mixed .story__image{
+    flex: 0 1 16rem;
+}
+
+/* A small results table, like usability scores */
+.story__table{
+    max-width: 38rem;
+    margin-top: var(--space-md);
+    overflow-x: auto;
+}
+.story__table + .case__list{
+    margin-top: var(--space-lg);
+}
+.story__table table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.975rem;
+}
+.story__table caption{
+    caption-side: bottom;
+    padding-top: var(--space-xs);
+    text-align: left;
+    color: var(--muted-text);
+    font-size: 0.9rem;
+}
+.story__table th,
+.story__table td{
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.story__table th:first-child{
+    padding-left: 0;
+    text-align: left;
+}
+.story__table thead th{
+    font-size: 0.75rem;
+    font-weight: normal;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--eyebrow);
+}
+.story__table tbody th{
+    font-weight: normal;
+}
+.story__table tfoot th,
+.story__table tfoot td{
+    border-top: 1px solid var(--ornament);
+    border-bottom: 0;
+    font-weight: bold;
+    color: var(--heading);
 }
 
 /* Progress log: a gold rail with a diamond for each update, newest at the top.
