@@ -105,6 +105,8 @@ Every piece of work lives in a data file in `_data/`. To add or change something
 { "role": "Software Engineering Intern", "org": "Company name", "type": "Internship", "location": "San Diego, CA", "when": "Dec. 2026 – Present", "current": true, "points": ["What you did", "Another thing you did"] }
 ```
 
+**The hidden hello for recruiters:** people who open the browser console (right-click, Inspect, Console) see a short note about who I am and what roles I'm looking for, and people who use View Page Source see the same note at the top of every page. The console note is at the end of `theme.js` and the source note is at the top of `_includes/layouts/base.njk`. Update both when the job search changes, like when the Summer 2027 internship search is over.
+
 **Feature a film:** every film rides the film strip unless it has `"featured": false`, which moves it to the "Other films" grid under the strip. When there are more featured films than fit on screen, the strip scrolls sideways and arrow buttons appear.
 
 **Add a photo:** add an entry to `photos` in `photography.json` with its `width` and `height` in pixels, and list the filters it belongs to in `tags`, for example `["graduation", "color"]`. Its `caption` is the description that slides up when you hover over the photo. To add a new filter button, such as Event Photography, add it to `filters` and use its `slug` in the photos' tags. For faster pages, also save a copy 800 pixels wide next to it with `-800` added to the name (`beach-splash.jpg` gets `beach-splash-800.jpg`): the gallery shows that lighter copy, and clicking still opens the full photo. Without the copy, the full photo is used everywhere.

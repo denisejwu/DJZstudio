@@ -43,3 +43,20 @@ themeButton.addEventListener("click", function(){
     applyTheme(currentTheme);
     saveTheme(currentTheme);
 });
+
+// A hello for anyone who opens the browser console, like developers and recruiters who peek.
+// Update it when the job search changes (the same note is at the top of layouts/base.njk).
+console.log(
+    "%cHi! You found the console. \u{1F44B}",
+    "font: bold 18px Palatino, 'Palatino Linotype', serif; color: #F8F4E3; background: #1F4C4C;" +
+    " padding: 6px 12px; border-radius: 4px; border-left: 6px solid #E1C89A;"
+);
+console.log(
+    "%cI'm Denise Wu Mendez, a UX/product designer and front-end developer studying Computer Science" +
+    " at UC San Diego, graduating June 2027. I'm looking for Summer 2027 internships and full-time roles." +
+    " If you like how this site is built, let's talk!\n\n" +
+    "Email: dwumendez@ucsd.edu\n" +
+    "LinkedIn: https://www.linkedin.com/in/denise-wu-mendez/\n" +
+    "This site's code: https://github.com/denisejwu/DJZstudio",
+    "font: 14px Palatino, 'Palatino Linotype', serif; line-height: 1.6;"
+);
